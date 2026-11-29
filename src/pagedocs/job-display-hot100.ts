@@ -53,6 +53,16 @@
  *     a sales argument, and Thu removed the sales section from the board
  *     strips page on 22/11 — "để sales tự nói".
  *
+ * EVERY FILTER IS ITS OWN HUNDRED — added 2026-11-29 from Thu, who checked
+ * Saramin KR. Filtering is not the main hundred with non-matching rows taken
+ * out; that leaves a handful of rows on a narrow category and makes the reader
+ * think the category holds seven jobs. It is a fresh selection over everything
+ * matching, renumbered from 1, so a posting outside the overall top hundred can
+ * lead a filtered board. Verified on KR only as far as a signed-out visitor can
+ * see: clicking a narrow category (공공·복지) renumbers the board from 1, which
+ * is the structural point; the full hundred is behind their login wall, same as
+ * ours, so the COUNT is Thu's observation rather than something checked here.
+ *
  * REVISED AGAIN 2026-11-29, and this one came from the live board. Thu opened
  * production and found one bank holding 8 of the first 10 rows on all three
  * views — unfiltered, entry and experienced — with runs of four and five
@@ -128,7 +138,7 @@ export const HOT100_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'table',
         cols: ['Hạng mục', 'Bảng chạy thế nào'],
         rows: [
-          ['Số dòng', '100 dòng đánh số, cộng 1 dòng Gợi ý nằm trên dòng 1'],
+          ['Số dòng', '100 dòng đánh số, cộng 1 dòng Gợi ý nằm trên dòng 1. Mỗi bộ lọc cũng là một bảng 100 dòng riêng'],
           ['Chốt lúc', '0h mỗi ngày, giờ Việt Nam. Trong ngày bảng không đổi'],
           ['Thứ tự dựa trên', 'Gói của tin, và mức ứng viên quan tâm tới tin trong 7 ngày gần nhất'],
           ['Tin chưa mua gói', 'Vẫn lên được bảng, xếp sau tin có gói'],
@@ -300,18 +310,26 @@ export const HOT100_PAGE_DOCS: Record<string, PageDoc> = {
         ],
       },
       {
+        kind: 'p',
+        text: 'Mỗi bộ lọc cho ra **một bảng 100 dòng của riêng nó**, không phải bảng chính bị cắt bớt.',
+      },
+      {
         kind: 'list',
         heading: 'Khi đang áp bộ lọc',
         items: [
-          'Danh sách đã lọc xếp theo gói rồi tới thời điểm làm mới — không dùng điểm quan tâm.',
-          'Cột mũi tên hiện “-” ở mọi dòng, vì danh sách đã lọc không có bảng hôm qua để so.',
+          'Hệ thống **chọn lại từ đầu** trong toàn bộ tin khớp bộ lọc, lấy đủ 100 tin, **đánh số lại từ 1**.',
+          'Vì vậy một tin không nằm trong 100 tin của bảng chính vẫn lên được bảng đã lọc — tin tốt nhất của một ngành đứng số 1 khi lọc đúng ngành đó.',
+          'Chỉ ít hơn 100 dòng khi thị trường không có đủ tin khớp bộ lọc. Không lấy tin không khớp vào cho đủ dòng.',
+          'Bảng đã lọc xếp theo gói rồi tới thời điểm làm mới — không dùng điểm quan tâm.',
+          'Luật 10% ở mục 5 áp luôn trên bảng đã lọc.',
+          'Cột mũi tên hiện “-” ở mọi dòng, vì bảng đã lọc không có bảng hôm qua để so.',
         ],
       },
       {
         kind: 'list',
         heading: 'Khách chưa đăng nhập',
         items: [
-          'Xem được 10 dòng đầu của bảng đang xem, kể cả khi đã lọc.',
+          'Xem được 10 dòng đầu của bảng đang xem — khi đang lọc thì là 10 dòng đầu của bảng đã lọc, không phải của bảng chính.',
           'Dưới dòng 10 là khối mời đăng nhập. Dòng 11 trở đi không hiện mờ kiểu nhá hàng.',
           'Mũi tên vẫn hiện trên 10 dòng đó.',
           'Chỉ phần hiển thị bị cắt. Hệ thống vẫn tính và lưu đủ 100 vị trí, nếu không thì mũi tên hôm sau sẽ sai.',
