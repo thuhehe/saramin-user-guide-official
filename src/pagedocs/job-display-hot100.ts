@@ -53,9 +53,11 @@
  *     a sales argument, and Thu removed the sales section from the board
  *     strips page on 22/11 — "để sales tự nói".
  *
- * ONE FILTER GROUP AT A TIME — Thu, same day, right after the rule below.
- * The four groups are mutually exclusive tabs; the experience toggle is not one
- * of them and always has a side on. Her reason is worth keeping: combining
+ * ONLY THE OPEN TAB FILTERS — Thu, same day, right after the rule below, then
+ * corrected by her again: it is not that picking elsewhere clears the current
+ * tab, it is that LEAVING A TAB RETURNS IT TO "All" and the selection is not
+ * kept, so coming back means choosing again. The experience toggle is not one
+ * of the four tabs and always has a side on. Her reason is worth keeping: combining
  * groups reaches the thin region where the market cannot fill a hundred rows,
  * so it would break the always-a-hundred rule she had just set. The two rules
  * hold each other up, which is why they are stated together.
@@ -310,14 +312,16 @@ export const HOT100_PAGE_DOCS: Record<string, PageDoc> = {
       },
       {
         kind: 'table',
-        heading: 'Mỗi lúc chỉ một nhóm lọc',
-        note: 'Nên một bảng đã lọc luôn là **một giá trị của một nhóm × một nút kinh nghiệm**. Không có "ngành IT ở Hà Nội". Muốn lọc sâu hơn thì dùng trang tìm kiếm.',
+        heading: 'Chỉ tab đang mở mới lọc',
+        note: 'Nên một bảng đã lọc luôn là **một giá trị của một tab × một nút kinh nghiệm**. Không có "ngành IT ở Hà Nội". Muốn lọc sâu hơn thì dùng trang tìm kiếm.',
         cols: ['Câu hỏi', 'Quy tắc'],
         rows: [
-          ['Bốn nhóm lọc', 'Theo nghề · theo khu vực · theo học vấn · theo quy mô công ty'],
-          ['Chọn được mấy nhóm cùng lúc', 'Đúng một. Chọn giá trị ở nhóm khác thì nhóm đang chọn tự bỏ'],
-          ['Trong một nhóm', 'Đúng một giá trị'],
-          ['Nút kinh nghiệm', 'Không thuộc bốn nhóm. Luôn bật một trong hai và cộng dồn với nhóm đang chọn'],
+          ['Bốn tab lọc', 'Theo nghề · theo khu vực · theo học vấn · theo quy mô công ty'],
+          ['Tab nào đang lọc', 'Chỉ tab đang mở. Ba tab còn lại luôn ở "Tất cả"'],
+          ['Chuyển sang tab khác', 'Tab vừa rời trở về "Tất cả" — lựa chọn cũ không được giữ lại'],
+          ['Quay lại tab cũ', 'Nó đang ở "Tất cả", phải chọn lại từ đầu'],
+          ['Trong một tab', 'Đúng một giá trị'],
+          ['Nút kinh nghiệm', 'Không phải một trong bốn tab. Luôn bật một trong hai và cộng dồn với tab đang lọc'],
         ],
       },
       {
