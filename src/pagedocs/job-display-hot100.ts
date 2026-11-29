@@ -53,6 +53,13 @@
  *     a sales argument, and Thu removed the sales section from the board
  *     strips page on 22/11 — "để sales tự nói".
  *
+ * ONE FILTER GROUP AT A TIME — Thu, same day, right after the rule below.
+ * The four groups are mutually exclusive tabs; the experience toggle is not one
+ * of them and always has a side on. Her reason is worth keeping: combining
+ * groups reaches the thin region where the market cannot fill a hundred rows,
+ * so it would break the always-a-hundred rule she had just set. The two rules
+ * hold each other up, which is why they are stated together.
+ *
  * EVERY FILTER IS ITS OWN HUNDRED — added 2026-11-29 from Thu, who checked
  * Saramin KR. Filtering is not the main hundred with non-matching rows taken
  * out; that leaves a handful of rows on a narrow category and makes the reader
@@ -300,6 +307,18 @@ export const HOT100_PAGE_DOCS: Record<string, PageDoc> = {
         where: 'Jobseeker site',
         caption: 'Khi đã đăng nhập: hai nút **Mới tốt nghiệp · Có kinh nghiệm** nằm giữa bộ lọc nghề và bảng. Luôn có một nút đang bật.',
         note: 'Ảnh môi trường dev ngày 25/11/2026, đã đăng nhập.',
+      },
+      {
+        kind: 'table',
+        heading: 'Mỗi lúc chỉ một nhóm lọc',
+        note: 'Nên một bảng đã lọc luôn là **một giá trị của một nhóm × một nút kinh nghiệm**. Không có "ngành IT ở Hà Nội". Muốn lọc sâu hơn thì dùng trang tìm kiếm.',
+        cols: ['Câu hỏi', 'Quy tắc'],
+        rows: [
+          ['Bốn nhóm lọc', 'Theo nghề · theo khu vực · theo học vấn · theo quy mô công ty'],
+          ['Chọn được mấy nhóm cùng lúc', 'Đúng một. Chọn giá trị ở nhóm khác thì nhóm đang chọn tự bỏ'],
+          ['Trong một nhóm', 'Đúng một giá trị'],
+          ['Nút kinh nghiệm', 'Không thuộc bốn nhóm. Luôn bật một trong hai và cộng dồn với nhóm đang chọn'],
+        ],
       },
       {
         kind: 'list',
