@@ -53,6 +53,23 @@
  *     a sales argument, and Thu removed the sales section from the board
  *     strips page on 22/11 — "để sales tự nói".
  *
+ * REVISED AGAIN 2026-11-29, and this one came from the live board. Thu opened
+ * production and found one bank holding 8 of the first 10 rows on all three
+ * views — unfiltered, entry and experienced — with runs of four and five
+ * adjacent. Two findings came out of checking it:
+ *   - the 23/11 rule WAS NOT BUILT. Adjacent postings are plainly visible, so
+ *     this page had been promising behaviour the product does not have. A
+ *     tester comparing page to product would have been right to file it.
+ *   - "never adjacent" is too weak even once built. It forbids a gap of zero
+ *     and still permits MB, X, MB, X, MB — five of one employer inside the ten
+ *     rows a signed-out visitor sees. A cap counted over a hundred rows is
+ *     satisfied by putting all ten at the top, which is what production does.
+ * So the rule is now a DISTANCE: one posting per company in any ten
+ * consecutive rows, with a climb-down when there are not enough companies.
+ * Ten is the reciprocal of the 10% cap, so the two numbers cannot drift apart.
+ * Changed in all three places the old wording appeared: the summary table in
+ * section 1, the lead-in bullet in section 2, and the table in section 5.
+ *
  * REVERSED 2026-11-23, LATER THE SAME DAY. Thu ruled that HOT 100 applies
  * the full three-part 10% rule after all — cap at 10% (never below 1), never
  * adjacent, and release the rule when there are not enough other companies.
@@ -115,7 +132,7 @@ export const HOT100_PAGE_DOCS: Record<string, PageDoc> = {
           ['Chốt lúc', '0h mỗi ngày, giờ Việt Nam. Trong ngày bảng không đổi'],
           ['Thứ tự dựa trên', 'Gói của tin, và mức ứng viên quan tâm tới tin trong 7 ngày gần nhất'],
           ['Tin chưa mua gói', 'Vẫn lên được bảng, xếp sau tin có gói'],
-          ['Một công ty giữ mấy dòng', 'Nhiều nhất 10 — tức 10% của bảng. Tin cùng công ty không đứng cạnh nhau'],
+          ['Một công ty giữ mấy dòng', 'Nhiều nhất 10 — tức 10% của bảng. Và nhiều nhất 1 tin trong mỗi 10 dòng liên tiếp'],
           ['Mũi tên', '▲ ▼ so với bảng hôm qua'],
           ['Khách chưa đăng nhập', 'Xem được 10 dòng đầu'],
           ['Ai thấy gì', 'Cùng một thời điểm, mọi ứng viên thấy cùng một bảng'],
@@ -129,7 +146,7 @@ export const HOT100_PAGE_DOCS: Record<string, PageDoc> = {
         items: [
           'Tin đang mở và đang hiển thị trên site.',
           'Sắp toàn bộ tin hợp lệ theo gói: gói cao đứng trước. Trong cùng một gói thì tin được làm mới gần đây hơn đứng trước.',
-          'Mỗi công ty nhiều nhất 10 tin trên bảng — tức 10% của 100 dòng. Tin thứ 11 trở đi nhường chỗ cho công ty khác. Đây là vế đầu của luật 10%, xem mục 5.',
+          'Mỗi công ty nhiều nhất 10 tin trên bảng — tức 10% của 100 dòng. Tin thứ 11 trở đi nhường chỗ cho công ty khác. Đây là nửa đầu của luật 10%; nửa sau quyết định các tin đó nằm ở đâu — xem mục 5.',
           'Lấy 101 tin đầu. Một tin trong số đó được nhấc ra làm dòng Gợi ý, nên bảng đánh số vẫn đủ 100 dòng.',
           'Số thứ tự trong danh sách này là **hạng theo gói** của tin — dòng đầu là 1, dòng thứ hai là 2. Đây chỉ là số dòng, không phải một phép tính.',
           'Tin đăng trong ngày chưa lên bảng ngay. Tin vào bảng từ lần chốt 0h kế tiếp.',
@@ -179,7 +196,7 @@ export const HOT100_PAGE_DOCS: Record<string, PageDoc> = {
           'Gói quyết định vùng mà tin đứng. Mức quan tâm quyết định tin nhích lên hay xuống trong vùng đó.',
           'Với tỉ lệ 90/10, một tin dịch nhiều nhất khoảng 11 bậc so với vị trí mà gói của nó mang lại.',
           'Tỉ lệ này là cấu hình, không viết cứng.',
-          'Sau bước này còn một bước cuối: giãn tin cùng công ty ra khỏi hai dòng liền nhau — mục 5.',
+          'Sau bước này còn một bước cuối: giãn tin cùng công ty ra xa nhau — mục 5.',
         ],
       },
       {
@@ -209,23 +226,26 @@ export const HOT100_PAGE_DOCS: Record<string, PageDoc> = {
       { kind: 'h', text: '5. Luật 10% — mỗi công ty được mấy dòng' },
       {
         kind: 'p',
-        text: 'Đây là luật chung cho mọi chỗ hiện việc làm trên site, HOT 100 áp đúng như các section trên ba trang Jobs. Chỉ khác ở chỗ đếm trên cái gì: bên kia đếm trên số thẻ của section, ở đây đếm trên 100 dòng của bảng.',
+        text: 'Đây là luật chung cho mọi chỗ hiện việc làm trên site. HOT 100 áp như các section trên ba trang Jobs; chỉ khác ở chỗ đếm trên cái gì — bên kia đếm trên số thẻ của section, ở đây đếm trên 100 dòng của bảng.\n\nLuật có hai mục, và cả hai dùng chung một con số.',
       },
       {
         kind: 'table',
-        cols: ['Vế', 'Nội dung'],
+        cols: ['Mục', 'Luật'],
         rows: [
-          ['1 — Trần', 'Trong số tin cùng hiện một lúc, mỗi công ty nhiều nhất 10%, thấp nhất 1 tin. Bảng 100 dòng nên trần là 10 tin'],
-          ['2 — Giãn', 'Tin của cùng một công ty không đứng cạnh nhau'],
-          ['3 — Nới', 'Không còn đủ công ty khác để xen vào thì bỏ luật, hiện hết'],
+          ['1 — Trần', 'Mỗi công ty nhiều nhất 10% số dòng của bảng, thấp nhất 1 tin. Bảng 100 dòng nên trần là 10 tin'],
+          ['2 — Khoảng cách', 'Mỗi công ty nhiều nhất **1 tin trong bất kỳ 10 dòng liên tiếp nào**'],
+          ['Khi thiếu công ty', 'Không đủ công ty khác để giữ khoảng cách thì hạ dần — 9, 8, 7… — lấy mức lớn nhất còn giữ được. Chỉ khi 1 cũng không giữ nổi mới có hai tin cùng công ty đứng cạnh nhau'],
         ],
       },
       {
         kind: 'list',
         items: [
-          'Vế 3 là lý do bảng không bao giờ thiếu dòng. Hàng chỉ còn một hai công ty thì giãn tới đâu hay tới đó, phần còn lại hiện theo đúng thứ tự điểm — không bỏ tin nào ra và không để trống dòng nào.',
-          'Vì vế 2, vị trí hiển thị có thể lệch một chút so với thứ tự điểm ở mục 4. Hai tin cùng công ty rơi vào hai dòng liền nhau thì một tin bị đẩy xuống dòng hợp lệ gần nhất.',
+          'Con số 10 ở mục 2 chính là 100 dòng chia cho 10 tin — nghịch đảo của trần ở mục 1. Hạ trần xuống 5% thì khoảng cách tự thành 20 dòng.',
+          'Mục 2 là thứ làm cho mục 1 có ý nghĩa. Trần 10 tin trên 100 dòng vẫn cho phép xếp cả 10 tin lên đầu bảng — mà khách chưa đăng nhập chỉ đọc 10 dòng đầu, nên họ sẽ thấy một công ty chiếm trọn màn hình.',
+          'Bảng không bao giờ thiếu dòng. Hàng chỉ còn một hai công ty thì giãn tới đâu hay tới đó, phần còn lại hiện theo đúng thứ tự điểm — không bỏ tin nào ra và không để trống dòng nào.',
+          'Vì mục 2, vị trí hiển thị lệch một chút so với thứ tự điểm ở mục 4: tin tốt thứ hai của một công ty rơi từ dòng 2 xuống khoảng dòng 11. Đổi lại, đầu bảng là tin tốt nhất của mười công ty khác nhau.',
           'Mũi tên ▲▼ tính trên vị trí sau khi đã giãn, tức đúng vị trí người đọc nhìn thấy.',
+          'Luật áp cho mọi bảng, kể cả bảng đã lọc theo kinh nghiệm.',
         ],
       },
 
