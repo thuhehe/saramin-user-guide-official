@@ -1386,8 +1386,71 @@ export function BoardStripQueueFlow() {
   )
 }
 
+/* ── Company users — xoá tài khoản nhà tuyển dụng ──────────────────────────────
+   Four lanes in the order a support call actually runs: the user tries to delete
+   (①), the check answers one of three ways (②), HQ steps in for the case the
+   user cannot finish (③), and what happens to the account afterwards (④). The
+   red box in ② is the "Vui lòng liên hệ Saramin" dialog; the dashed arrow ties it
+   to the one thing HQ can do that the user cannot. Checked 30/11/2026 against
+   svn-be a10da91a2 (CompanyUserDeletionService.guardCompany / deleteByHq),
+   svn-web 151b07098 (delete-account-dialog, vi.json hiringAccount.deleteAccount),
+   saramin-vn-admin 32f7d3f6 (company-users delete + receipt, Transfer Super admin). */
+export function CompanyUserDeleteFlow() {
+  return (
+    <Frame label="Xoá tài khoản nhà tuyển dụng: người dùng tự xoá, ba kết quả của bước kiểm tra, HQ xoá thay, và chuyện gì xảy ra sau đó" w={1200} h={740}>
+      {/* premise */}
+      <rect x={14} y={10} width={1172} height={56} rx={10} fill="var(--color-canvas)" stroke="var(--color-line)" strokeWidth={1.5} />
+      <text x={32} y={34} fontSize={13} fontWeight={800} fill={INK}>XOÁ TÀI KHOẢN NHÀ TUYỂN DỤNG — xoá cả tài khoản: người này rời MỌI công ty cùng một lúc</text>
+      <text x={32} y={53} fontSize={11} fill={MUT}>
+        Luật giữ cho mọi công ty: <tspan fontWeight={700} fill={INK}>không công ty nào bị bỏ lại mà không còn ai quản lý</tspan> — vì vậy hệ thống kiểm tra trước khi cho người dùng tự xoá.
+      </text>
+
+      {/* ① user deletes */}
+      <Lane y={82} h={118} label="① NGƯỜI DÙNG TỰ XOÁ — site nhà tuyển dụng → Tài khoản → Xoá tài khoản" />
+      <Box x={30} y={112} w={300} h={70} title="1 · Đọc 7 điều cần biết" sub="tick “Tôi đã đọc và hiểu…”" sub2="rồi bấm Tiếp tục" />
+      <Arrow d="M 330 147 L 378 147" />
+      <Box x={380} y={112} w={300} h={70} title="2 · Nhập mật khẩu hiện tại" sub="sai → báo sai, tài khoản chưa đổi gì" sub2="sai 5 lần → chờ khoảng 15 phút" />
+      <Arrow d="M 680 147 L 728 147" />
+      <Box x={730} y={112} w={440} h={70} title="3 · Kiểm tra TỪNG công ty người này thuộc về" sub="đếm: người đang hoạt động + người đã được mời" sub2="người đã bị tắt quyền (Disabled) KHÔNG được đếm" tone="brand" />
+
+      {/* ② three answers */}
+      <Lane y={216} h={196} label="② KẾT QUẢ BƯỚC 3 — một trong ba" />
+      <Arrow d="M 880 182 L 880 208 L 330 208 L 330 246" />
+      <Arrow d="M 880 208 L 600 208 L 600 246" />
+      <Arrow d="M 990 182 L 990 246" />
+      <Box x={30} y={248} w={360} h={56} title="Không phải Super admin" sub="và công ty còn đồng nghiệp khác" />
+      <Box x={420} y={248} w={360} h={56} title="Là Super admin, công ty còn người khác" sub="kể cả người mới được mời, chưa nhận lời" tone="wait" />
+      <Box x={810} y={248} w={360} h={56} title="Là thành viên DUY NHẤT của công ty" sub="không còn ai đang hoạt động hay được mời" tone="stop" />
+      <Arrow d="M 210 304 L 210 324" />
+      <Arrow d="M 600 304 L 600 324" />
+      <Arrow d="M 990 304 L 990 324" tone="stop" />
+      <Box x={30} y={326} w={360} h={70} title="Xoá ngay" sub="đăng xuất · trang “Tài khoản đã được xoá”" sub2="email biên nhận gửi cho chính người đó" tone="money" />
+      <Box x={420} y={326} w={360} h={70} title="Hộp “Hãy chuyển quyền quản trị trước”" sub="chưa xoá gì · nút Đến Quản lý thành viên" sub2="chuyển Super admin cho đồng nghiệp → xoá lại" tone="wait" />
+      <Box x={810} y={326} w={360} h={70} title="Hộp “Vui lòng liên hệ Saramin”" sub="chưa xoá gì · nút Đến Trung tâm hỗ trợ" sub2="Saramin (HQ) xoá thay — xem ③" tone="stop" />
+
+      {/* ③ HQ deletes */}
+      <Lane y={428} h={160} label="③ HQ XOÁ THAY — Admin → Users → Company users → ⋮ → Delete account" />
+      <Arrow d="M 990 396 L 990 460" tone="stop" dashed />
+      <Box x={30} y={462} w={360} h={70} title="HQ bấm Delete account" sub="không cần mật khẩu của khách" sub2="hộp xác nhận nói rõ 72 giờ và ngày email dùng lại" tone="brand" />
+      <Arrow d="M 390 497 L 418 497" />
+      <Box x={420} y={462} w={360} h={70} title="Bị từ chối nếu là Super admin" sub="của một công ty còn người khác" sub2="→ Transfer Super admin trước (hồ sơ công ty → Users)" tone="wait" />
+      <Arrow d="M 210 532 L 210 560 L 990 560 L 990 534" />
+      <Box x={810} y={462} w={360} h={70} title="Thành viên duy nhất → xoá được" sub="biên nhận báo công ty không còn ai" sub2="khách ngừng dùng → archive công ty trong CRM" tone="money" />
+
+      {/* ④ afterwards */}
+      <Lane y={604} h={120} label="④ SAU KHI XOÁ — như nhau cho cả hai đường" />
+      <Box x={30} y={636} w={360} h={70} title="0 – 72 giờ: còn khôi phục được" sub="chỉ HQ · Admin → tab Deleted → Restore" sub2="người đó không đăng nhập được nữa" tone="wait" />
+      <Arrow d="M 390 671 L 418 671" />
+      <Box x={420} y={636} w={360} h={70} title="Sau 72 giờ: huỷ dữ liệu cá nhân" sub="họ tên, email, số điện thoại — không khôi phục" sub2="tên vẫn ghi trên việc đã làm cho công ty" tone="stop" />
+      <Arrow d="M 780 671 L 808 671" />
+      <Box x={810} y={636} w={360} h={70} title="Thêm 30 ngày: email dùng lại được" sub="trước đó, đăng ký hay mời bằng email này" sub2="đều bị từ chối" />
+    </Frame>
+  )
+}
+
 export const DIAGRAMS: Record<string, () => JSX.Element> = {
   'product-chain': ProductFlow,
+  'company-user-delete': CompanyUserDeleteFlow,
   'crm-chain': CrmFlow,
   'crm-intake': CrmIntakeFlow,
   'crm-signup': CrmSignupFlow,
