@@ -37,6 +37,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
       '**New job** → mục **Posting setup**: chọn công ty → chọn **Invoice** (chỉ hiện hoá đơn **đã phát hành, còn quota đăng tin** của chính công ty đó) → chọn **Main product**.',
       'Điền **Job information** — chọn **Job category TRƯỚC** (hoặc dùng **Quick pick** chọn ngành, vị trí, chuyên môn trong một bảng), vì job roles và specialisations bên dưới lấy theo nó.',
       'Chọn **người nhận hồ sơ** ở mục Applications — người đầu tiên là tên ứng viên nhìn thấy.',
+      'Xem mục **Candidate consent file**: công ty chưa có file thì tải lên (PDF hoặc Word, một ngôn ngữ là đủ). **Job mới thiếu file thì không Post được** — xem §2.9.',
       'Viết **Description**, **Requirements** (bản VI bắt buộc) và **Benefits** (tuỳ chọn).',
       'Để trống **Publish at** = đăng ngay; đặt giờ tương lai = Schedule.',
       '**Post.** Kiểm lại slot của công ty ở **CRM → Customers → Products & billing** đã giảm đúng 1.',
@@ -148,7 +149,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'p',
         text:
-          '**Là gì.** Một form, bảy mục: **1** Posting setup · **2** Job information · **3** Applications · **4** Job content · **5** Card artwork · **6** Candidate expectation · **7** Internal (HQ only). Thanh bên phải **tính điểm** — *N of 10 done to post* — với danh sách **Still missing**: chip màu chặn **lưu**, chip xám *· to publish* chặn **Post**.',
+          '**Là gì.** Một form, tám mục, theo thứ tự trên màn hình: **Posting setup** · **Job content** · **Job information** · **Card artwork** (chỉ khi product có bán) · **Candidate expectation** · **Applications** · **Candidate consent file** (§2.9) · **Internal (HQ only)**. Thanh bên phải **đếm tiến độ** — *… done to post* — với danh sách **Still missing**: chip màu chặn **lưu**, chip xám *· to publish* chặn **Post**.',
       },
       {
         kind: 'p',
@@ -266,7 +267,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
         heading: '§2.8 · Lưu nháp và Post',
         cols: ['', 'Save as draft', 'Post'],
         rows: [
-          ['Cần', 'Công ty · Tiêu đề (VI) · Địa điểm làm việc', 'Ba cái đó **cộng** Main product · Job category · Job role · Skill · Lương · Description (VI) · Requirements (VI) — **10 field**'],
+          ['Cần', 'Công ty · Tiêu đề (VI) · Địa điểm làm việc', 'Ba cái đó **cộng** Main product · Job category · Job role · Skill · Lương · Description (VI) · Requirements (VI) — **10 field**. Job mới còn cần công ty có **ít nhất một file đồng ý xử lý dữ liệu** (§2.9)'],
           ['Tốn', 'Không gì cả', '**Một slot** của Main product, trừ ngay khi tin lên Open (hoặc được hẹn lịch)'],
           ['Thất bại thì', '—', 'Nháp được giữ. Hết quota → cấp / bán thêm rồi thử lại ngay trên màn hình đó. Tier hết chỗ → chọn tier khác'],
         ],
@@ -275,6 +276,84 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'p',
         text:
           'Post báo **mọi field còn thiếu cùng lúc**. Trình duyệt còn **tự lưu**: tải lại trang giữa chừng sẽ hiện *Unsaved changes recovered* với *Restore* và *Discard*. Rời trang khi còn chỗ chưa lưu thì form hỏi trước.',
+      },
+
+      /* §2.9 Candidate consent file — the company's own data-processing consent file.
+         Written 01/12/2026 to the newest requirement: Thu's Figma notes of 01/12 on the
+         "[CO] Apply job policy" frame (ONE language is enough, VI or EN — no longer "VI first").
+         On origin/dev that day the build still demanded the Vietnamese file first
+         (svn-be 04db74b9b JobConsentFileRule + CompanyConsentDocument.upload; admin df8b4835
+         company-consent-file-field.tsx; svn-web b0552309f job-consent-file-field.tsx) — the page
+         states the rule, not the gap. Everything else checked against that build: per-company file,
+         every upload a new version in force at once, PDF/DOCX ≤ 10 MB, the publish gate on postings
+         created after V979, Saramin's DOCX template filled with company name + email (CRM company
+         email, else the first contact's) for older postings, the batch-apply line per ticked row.
+         "Only one language → everyone gets it" is inferred from the 01/12 rule; the build so far
+         falls back to VI only. No screenshot yet: the card is being redrawn (drag and drop,
+         "Templates", two lines removed) — shoot it once that ships. */
+      { kind: 'h', text: '§2.9 · File đồng ý xử lý dữ liệu của ứng viên', path: '/recruitment/jobs/new' },
+      {
+        kind: 'p',
+        text:
+          '**Tóm lại:** mỗi công ty có **file đồng ý xử lý dữ liệu cá nhân** của riêng mình — văn bản ứng viên xác nhận đã đọc trước khi nộp hồ sơ. File gắn với **công ty, không gắn với từng job**: tải lên một lần, mọi job của công ty dùng chung. **Job mới chỉ Post được khi công ty đã có ít nhất một file.** Job cũ mà công ty chưa có file thì ứng viên nhận **file mẫu của Saramin**, đã điền sẵn tên và email công ty.',
+      },
+      {
+        kind: 'table',
+        heading: '§2.9a · Tải file lên ở đâu, ai tải được',
+        cols: ['', 'Admin', 'Trang công ty'],
+        rows: [
+          ['**Chỗ tải**', 'Mục **Candidate consent file** trên form tạo job và form sửa job, ngay dưới mục *Applications*. Phải **chọn công ty trước** — chưa chọn thì mục này chỉ nhắc chọn công ty.', 'Mục **File đồng ý xử lý dữ liệu** trên form tạo job và form sửa job, ngay dưới mục *Applications*.'],
+          ['**Ai tải lên được**', 'Người có quyền **tạo hoặc sửa job**.', 'Thành viên có quyền **đăng job**.'],
+          ['**Ai chỉ xem được**', 'Người chỉ có quyền xem job: thấy file, tải về được, **không có nút tải lên**.', 'Thành viên chỉ có quyền xem job: thấy file và lịch sử, không tải lên được.'],
+        ],
+      },
+      {
+        kind: 'list',
+        heading: '§2.9b · Luật của file',
+        items: [
+          '**Mỗi ngôn ngữ một file: Tiếng Việt và Tiếng Anh.** Cần **ít nhất một** ngôn ngữ — Việt hay Anh đều được, không ngôn ngữ nào phải có trước. Có cả hai thì ứng viên nhận đúng ngôn ngữ mình đang xem (§2.9d).',
+          '**Định dạng: PDF hoặc Word (.docx), tối đa 10 MB.** File khác bị từ chối ngay lúc chọn.',
+          '**Hệ thống không đọc nội dung file.** Nội dung là của công ty, công ty tự chịu trách nhiệm.',
+          '**Có sẵn hai file mẫu** (Tiếng Việt, Tiếng Anh) để tải về ngay trong mục này. Công ty chỉ cần điền **tên công ty** và **email công ty** vào mẫu, rồi tải lên lại.',
+          '**Mỗi lần tải lên là một phiên bản mới, có hiệu lực ngay** cho **mọi job** của công ty — kể cả job đang Open. Phiên bản cũ **không sửa, không xoá** được.',
+          '**Lịch sử phiên bản** (nút *Version history* ở góc mục): ngôn ngữ, số phiên bản, tên file, người tải, ngày tải. Phiên bản đang dùng có nhãn *In force*. Bản nào cũng tải về được.',
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '§2.9c · Job nào bắt buộc có file',
+        note: '**Email điền vào file mẫu của Saramin:** email công ty ở *CRM → Companies → Company details*. Ô đó trống thì lấy email của **người liên hệ đầu tiên** của công ty.',
+        cols: ['Job', 'Cần file để Post?', 'Ứng viên nhận file nào'],
+        rows: [
+          ['**Job mới** — tạo từ khi có quy định này', '**Có.** Thiếu file thì *Save as draft* vẫn được, nhưng **Post** (Admin) và **đăng job** (trang công ty) bị từ chối. Form báo ngay trong mục file đồng ý và trong danh sách việc còn thiếu (*Consent file*).', 'File của công ty'],
+          ['**Job cũ** — tạo trước khi có quy định này, kể cả job chuyển từ hệ thống cũ sang', '**Không.** Đăng, mở lại như bình thường.', 'Công ty đã có file → **file của công ty**. Chưa có → **file mẫu của Saramin, điền sẵn tên và email công ty**.'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '§2.9d · Ứng viên thấy gì khi nộp hồ sơ',
+        cols: ['Chỗ', 'Ứng viên thấy'],
+        rows: [
+          ['Panel **Apply** trên trang job', 'Ô “Tôi xác nhận đã đọc kỹ, hiểu rõ các **quy định** và về việc xử lý dữ liệu cá nhân của tôi”. Bấm chữ **quy định** → **tải file về** (mở tab mới); bấm vào đó **không** tự tick ô. Chưa tick thì không nộp được.'],
+          ['Hộp **Batch apply**', 'Tick job nào thì **dòng xác nhận của job đó** mới hiện ngay dưới job, với link **quy định** riêng của job đó (mỗi công ty một file). Không tick thì không hiện. Bấm *Confirm* là xác nhận cho mọi job đã tick.'],
+          ['Ngôn ngữ của file', 'Theo ngôn ngữ ứng viên đang xem site: **Tiếng Việt → file Tiếng Việt**, **Tiếng Anh / Tiếng Hàn → file Tiếng Anh**. Công ty chỉ có một ngôn ngữ thì mọi ứng viên nhận file đó.'],
+          ['Công ty tải phiên bản mới đúng lúc ứng viên đang mở panel', 'Nộp bị từ chối, ô xác nhận tự bỏ tick, panel báo văn bản vừa được cập nhật. Ứng viên đọc lại rồi xác nhận lại.'],
+        ],
+      },
+      {
+        kind: 'p',
+        text:
+          '**Mỗi hồ sơ ghi lại đúng file và đúng phiên bản** ứng viên đã xác nhận. Công ty đổi file sau đó **không** làm thay đổi hồ sơ đã nộp.',
+      },
+      {
+        kind: 'list',
+        heading: 'Thử bằng cách',
+        items: [
+          'Tạo job mới cho một công ty chưa có file → *Save as draft* được, **Post** bị từ chối và form chỉ vào mục file đồng ý. Tải lên một file PDF (một ngôn ngữ bất kỳ) → Post được.',
+          'Chọn một file .png → bị từ chối ngay. Chọn file Word 12 MB → bị từ chối.',
+          'Trên site ứng viên, mở một job cũ của công ty chưa có file → **Apply** → bấm **quy định** → tải về file Word của Saramin, có tên công ty và email công ty.',
+          'Tải lên phiên bản mới → *Version history* thêm một dòng, bản mới mang nhãn *In force*. Mở lại job đó trên site ứng viên → **quy định** tải về file mới.',
+        ],
       },
 
       /* §3 Job detail */
@@ -973,7 +1052,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Nút trên trang tin**', '**Apply** → sau khi nộp đổi thành **Applied** (*Đã ứng tuyển*). Tin đã đóng hoặc hết hạn: nút thay bằng nhãn xám **Closed** (*Đã hết hạn*).', 'Nộp một tin → tải lại trang → nút đọc *Applied*. Bấm *Applied* → panel mở lại dạng biên nhận: *You’ve applied for this job* + **Go to My applications**.'],
           ['**Selected CV** · **Change CV**', 'Liệt kê **cả Saramin CV lẫn CV tải lên** trong thư viện CV của ứng viên (CV tải lên có nhãn *Uploaded*), mỗi dòng ghi giờ lưu (*Saved on 2026.09.10 (Thu) 21:01*). **Chỉ CV gửi được mới chọn được** — CV *Not approved* (bị HQ từ chối) hoặc *Not enough info* hiện mờ. Mặc định chọn **CV gửi được đầu tiên** trong danh sách.', 'Tài khoản chưa có CV nào → panel ghi *You don’t have a CV yet! Finish one to apply.* kèm thẻ **Write one yourself**, không có nút nộp.'],
           ['**Cover letter**', 'Tối đa **5.000 ký tự**. Theo cài đặt của **từng tin** (*Candidate expectation → Cover letter requirement*): *bắt buộc* (tiêu đề ghi *(required)*, chưa điền thì không nộp được) · *ẩn hẳn* · hoặc *tuỳ chọn*.', 'Mở một tin cài cover letter bắt buộc → để trống → **Apply job** không chạy.'],
-          ['**Ô đồng ý**', '*I confirm that I have carefully read and understood the **provisions** regarding the processing of my personal data* — **bắt buộc**; chưa tick thì **Apply job** bị khoá. Đơn ghi lại **đúng phiên bản** văn bản ứng viên đã đọc. Ngôn ngữ nào chưa có văn bản này thì panel báo không nộp được.', 'Bỏ tick → nút xám.'],
+          ['**Ô đồng ý**', '“I confirm that I have carefully read and understood the **provisions** regarding the processing of my personal data” — **bắt buộc**; chưa tick thì **Apply job** bị khoá. Bấm chữ **provisions** (*quy định*) → **tải về file đồng ý xử lý dữ liệu của công ty**; công ty chưa có file thì tải về file mẫu của Saramin đã điền tên và email công ty. Đơn ghi lại **đúng file và phiên bản** ứng viên đã xác nhận. Luật đầy đủ của file: trang **Jobs**, §2.9.', 'Bỏ tick → nút xám. Bấm **provisions** → file tải về, ô **không** tự tick.'],
           ['**Apply job**', 'Nộp. Panel đóng, toast *Your application has been submitted.*, nút trên trang đổi thành *Applied* — rồi hộp Batch apply mở (xem §2).', '—'],
         ],
       },
@@ -1052,6 +1131,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           ['**Sort by**', '**Matching** (mặc định — giữ thứ tự gợi ý) · **By company size** (công ty đông người trước) · **By closing date** (sắp hết hạn trước) · **By registration date** (mới đăng trước).'],
           ['**Ô tick mỗi dòng**', 'Chọn tối đa **5** tin. Đủ 5 thì các ô còn lại khoá, hộp ghi *You can pick at most 5 jobs at a time.* Bấm Batch apply khi chưa chọn gì: *Pick at least one job to apply to.*'],
+          ['**Dòng xác nhận dưới job đã tick**', 'Tick job nào thì câu xác nhận “Tôi xác nhận đã đọc kỹ, hiểu rõ các **quy định**…” của **job đó** hiện ngay dưới nó, link **quy định** tải file đồng ý riêng của job đó. Không tick thì không hiện. Bấm **Confirm** là xác nhận cho mọi job đã tick.'],
           ['**Apply** trên một dòng', 'Nộp **riêng tin đó ngay**, không qua bước xác nhận.'],
           ['**Ngôi sao** · **Save all jobs**', 'Lưu một tin / lưu **mọi tin chưa lưu** trong danh sách — lưu, không nộp.'],
           ['**CV to apply** + cây bút', 'CV vừa dùng cho đơn trước — **cố định**, không đổi được ở đây. Cây bút chỉ đổi **tên hiển thị** của CV.'],
