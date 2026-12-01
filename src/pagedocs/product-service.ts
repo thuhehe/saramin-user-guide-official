@@ -227,7 +227,7 @@ export const PRODUCT_SERVICE_PAGE_DOCS: Record<string, PageDoc> = {
       '**New package** → mục **Package**: **Name** (nội bộ — cách console liệt kê và tìm), **Display name** (khách thấy trên báo giá và site; để trống thì lấy Name), **Notes**.',
       'Mục **Components** → **Add component** — ít nhất **hai** product, mỗi dòng một **Qty**, hoặc bật **No limit**.',
       'Mục **Pricing** → **Package price (VND)** điền sẵn bằng tổng thành phần; sửa về giá bán thật. *Sum of parts* và *Implied discount / Implied markup* cập nhật bên dưới.',
-      'Tick **Premium package** nếu cần (xem cảnh báo bên dưới) → lưu. Package mới tạo là **Active** ngay.',
+      'Ô **Premium package** có thể bỏ qua — nó không còn điều khiển khu Premium (xem cảnh báo bên dưới) → lưu. Package mới tạo là **Active** ngay.',
       'Ngừng bán: **Deactivate** ở cuối dòng. Bán lại: **Activate** — thất bại nếu có thành phần nào đang Inactive.',
     ],
     watch: [
@@ -235,7 +235,7 @@ export const PRODUCT_SERVICE_PAGE_DOCS: Record<string, PageDoc> = {
       '**Tạo hoặc kích hoạt package thất bại nếu một product thành phần đang Inactive.** Kích hoạt product đó trước.',
       'Giá một thành phần đổi sau khi dựng package: form báo *“A product’s price has changed since this package was built”* — lưu lại là **mọi dòng cập nhật theo giá hôm nay**. *Sum of parts* là con số **chụp lại lúc lưu**.',
       '**Deactivate không đụng tới đơn cũ** — chỉ là không báo giá được nữa.',
-      '**Premium package đi theo PRODUCT, không theo người mua** — xem cảnh báo bên dưới, đây là điểm phản trực giác nhất của màn hình.',
+      '**Cờ Premium package không còn đưa tin lên khu Premium** — việc đó nay do placement *Tìm kiếm — Lựa chọn tạo nên sự khác biệt* gắn trên từng sản phẩm. Xem cảnh báo bên dưới.',
       'Mỗi dòng thành phần **chụp lại giá product lúc lưu**. Đổi giá product sau đó **không** tự đổi package cho tới khi có người mở và lưu lại package.',
     ],
     blocks: [
@@ -252,7 +252,7 @@ export const PRODUCT_SERVICE_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'warn',
         text:
-          '**Premium package — hai điều phải test kỹ, vì cả hai đều phản trực giác.** (1) **Nó đi theo các PRODUCT, không theo người mua.** Nếu package chứa một bậc tin bán rộng rãi, thì **mọi** tin ở bậc đó lên khu Premium của trang tìm kiếm — kể cả tin mua lẻ, ngoài package (form ghi: *“including ones bought separately”*). (2) **Nó không do placement điều khiển.** Tin vào được khu Premium là **vì cái tick này**, không phải vì bất kỳ cài đặt *Placement slots* nào — đi tìm khu Premium trên trang Placements sẽ không thấy gì.',
+          '**Khu Premium giờ chạy bằng PLACEMENT, không bằng ô Premium package.** (1) **Tin lên khu Premium khi sản phẩm của tin được gắn placement *Tìm kiếm — Lựa chọn tạo nên sự khác biệt*** — gắn ở **Products → mở sản phẩm → Placement slots**, đúng cách mọi khu khác trên site hoạt động. (2) **Nó đi theo SẢN PHẨM, không theo người mua** — gắn placement cho một bậc tin bán rộng rãi thì **mọi** tin ở bậc đó lên khu Premium, kể cả tin mua lẻ, ngoài package. (3) **Ô *Premium package* vẫn còn trên form nhưng không còn tác dụng với khu Premium** — tick hay không tick đều không đổi gì ở trang tìm kiếm.',
       },
       {
         kind: 'table',
@@ -274,7 +274,7 @@ export const PRODUCT_SERVICE_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Làm', 'Đạt khi'],
         rows: [
           ['Dựng package gồm 3 product → bán → hoá đơn Issued', 'Báo giá hiện **1 dòng**; *Quota usage* của khách hiện **3 dòng product**'],
-          ['Tick *Premium package* trên package chứa bậc X', 'Một tin ở bậc X **mua ngoài package** cũng xuất hiện ở khu Premium'],
+          ['Gắn placement *Tìm kiếm — Lựa chọn tạo nên sự khác biệt* cho bậc X', 'Mọi tin ở bậc X xuất hiện ở khu Premium, kể cả tin mua lẻ'],
           ['Bật *No limit* trên một dòng Job posting', 'Dòng ghi **Unlimited**, không tính vào *Sum of parts*'],
           ['Chuyển một product thành phần sang Inactive → **Activate** package', '**Thất bại**, nêu đúng product đó'],
           ['Tạo package chỉ có **1** component', 'Không lưu được: *“A package must have at least 2 components.”*'],

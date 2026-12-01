@@ -162,7 +162,7 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
           ['Tin ở bậc này hiện ở **vùng nào**?', '**Products** → *Placement slots*', 'Không phải trên *Placements* — vùng không tự chọn bậc. Product khai nó nuôi vùng nào.'],
           ['Thẻ tin được mang **perk** gì (tag, ảnh hover, ảnh banner, mô tả hover)?', '**Placements** — mỗi vùng mang sẵn perk của nó, cố định', 'Bậc bán một perk khi **một vùng nó phủ** có perk đó. Vùng có ảnh thì **mọi tin ở bậc đó phải có ảnh mới Publish được**.'],
           ['Bậc nào **đứng trên** bậc nào?', '**Posting ladder**, hoặc ô *Ladder position* trên form product', 'Chỉ đổi thứ tự *Gợi ý* — không đổi giá, quota hay perk của bậc nào.'],
-          ['Tin có lên **khu Premium** của trang tìm kiếm không?', '**Packages** → cờ *Premium package*', 'Đi theo **product**, không theo người mua: tin mua lẻ ngoài package cũng lên.'],
+          ['Tin có lên **khu Premium** của trang tìm kiếm không?', '**Products** → sản phẩm → *Placement slots* → **Tìm kiếm — Lựa chọn tạo nên sự khác biệt**', 'Đi theo **sản phẩm**, không theo người mua: tin mua lẻ cũng lên. Cờ *Premium package* không còn tác dụng.'],
         ],
       },
       {
@@ -483,10 +483,10 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
         kind: 'list',
         heading: '§4.1 · Premium package',
         items: [
-          'Khi tick, các tin đăng bằng **các product của package này** xuất hiện ở **khu Premium** (khu màu xanh) của trang tìm kiếm công khai.',
-          '**Phản trực giác 1 — nó đi theo PRODUCT, không theo người mua.** Nếu package chứa một bậc tin bán rộng rãi, thì **mọi** tin ở bậc đó đều được đẩy lên — kể cả tin **mua lẻ, ngoài package**.',
-          '**Phản trực giác 2 — nó không do placement điều khiển.** Tin vào khu Premium là **vì cái tick này**, không vì cài đặt *Placement slots* nào. Tester đi tìm khu Premium trên trang *Placements* sẽ không thấy.',
-          'Đây là cách các **gói Unlimited** của hệ thống hiện tại được thể hiện.',
+          '**Ô này không còn điều khiển khu Premium nữa.** Trước đây tick vào đây là cách duy nhất để tin lên khu Premium (khu màu xanh) của trang tìm kiếm. Nay việc đó do **placement** quyết định.',
+          '**Tin lên khu Premium khi sản phẩm của tin được gắn placement *Tìm kiếm — Lựa chọn tạo nên sự khác biệt*.** Gắn ở **Products → mở sản phẩm → Placement slots**. Giống hệt mọi khu khác trên site, không còn luật riêng.',
+          '**Nó vẫn đi theo SẢN PHẨM, không theo người mua.** Gắn placement cho một bậc tin bán rộng rãi thì **mọi** tin ở bậc đó lên khu Premium, kể cả tin mua lẻ.',
+          'Tin chuyển từ hệ thống cũ sang vẫn ở nguyên trong khu Premium theo bảng ánh xạ dữ liệu cũ, không phụ thuộc ô này.',
         ],
       },
       {
@@ -510,7 +510,7 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
         cols: ['Làm', 'Đạt khi'],
         rows: [
           ['Dựng package 3 product → bán → hoá đơn Issued', 'Báo giá hiện **1 dòng**; quota của công ty hiện **3 product**'],
-          ['Tick *Premium package* trên package chứa bậc X', 'Một tin bậc X **mua ngoài package** cũng xuất hiện ở khu Premium'],
+          ['Gắn placement *Tìm kiếm — Lựa chọn tạo nên sự khác biệt* cho bậc X', 'Mọi tin bậc X xuất hiện ở khu Premium, kể cả tin mua lẻ'],
           ['Bật *No limit* trên một product **không có thời hạn**', '**Bị từ chối**: *“A product needs a validity period to be sold unlimited.”*'],
           ['Chuyển một product thành phần sang Inactive → kích hoạt package', '**Thất bại**, nêu đúng tên product đó'],
         ],
@@ -549,7 +549,7 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
           ['Kéo bậc mới lên **đầu** *Posting ladder*', 'Tin của nó dẫn đầu sắp xếp *Gợi ý* trên Search; giá product **không đổi**'],
           ['Tick *Free product* trên bậc Basic; đăng một tin **không chọn hoá đơn**', '*— none (Free job) —* chào nó; đăng được mà **không trừ quota**; nhà tuyển dụng trên site công ty **không bao giờ thấy** nó'],
           ['Tick *Trial product*; mở một báo giá thường, rồi một báo giá có *Discount programme = Trial package*', '**Ẩn** ở báo giá đầu; là thứ **duy nhất** được chào ở báo giá sau'],
-          ['Dựng *Premium package* chứa bậc X; bán **lẻ** bậc X cho một công ty khác', 'Tin bậc X của công ty đó **cũng** lên khu Premium'],
+          ['Gắn placement Premium search cho bậc X; bán **lẻ** bậc X cho một công ty khác', 'Tin bậc X của công ty đó **cũng** lên khu Premium'],
           ['Vùng Job có 30 tin đủ điều kiện, *Items shown* = 8, *Rotation period* = 60 s', 'Đúng **8 thẻ**; tải lại trong cùng phút → **cùng thứ tự**; sang phút sau → **mục đầu chuyển xuống cuối**'],
         ],
         note: 'Notion còn một kịch bản “đổi *Ladder rank* rồi thử *Upgrade tier*” — **đã bỏ**: build không còn Ladder rank lẫn Upgrade tier.',

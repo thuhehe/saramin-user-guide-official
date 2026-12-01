@@ -492,7 +492,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           ['**(1) Top section** — code gọi là *Top search*, tiêu đề *“{từ khoá} jobs for you”*', 'Tin có product phủ vùng **Top search** trong *Placement slots* — đặt trên **product**, không bao giờ trên tin', '**Làm mới gần nhất** (auto-refresh của product), không phải lần sửa cuối', 'Carousel, tối đa 8 tin. **Chỉ có khi gõ từ khoá**, và chỉ theo từ khoá — **không áp các bộ lọc khác**. Không có tin nào thì khu vực không hiện'],
           ['**(2) Danh sách kết quả** (mặc định *Recommended*)', '**Mọi** tin khớp (và qua bộ lọc)', '1 · Nhóm theo **thang bậc product**, cao trước · 2 · Trong nhóm: **điểm khớp có trọng số** — khớp tiêu đề nặng nhất, nội dung nhẹ nhất · 3 · Hoà thì auto-refresh mới nhất trước', '**Super star và Hot job là badge, KHÔNG đổi thứ tự**. Chọn *Latest* / *Date posted* / *Closing soonest* thì bỏ qua bậc hoàn toàn'],
-          ['**(3) Blue zone** — code gọi là *premium band*, tiêu đề *“Lựa chọn tạo nên khác biệt”*', 'Tin khớp mà product nằm trong một **gói Premium** đã duyệt (ô *Premium package* trên Packages)', 'Xen kẽ **theo công ty** (A, B, C, A, B…) để một khách lớn không chiếm hết dải, rồi mới tới làm mới gần nhất', 'Chèn **sau dòng kết quả thứ 3**, **chỉ ở trang 1**, tối đa 12 tin. **Ẩn khi không có tin nào**'],
+          ['**(3) Blue zone** — code gọi là *premium band*, tiêu đề *“Lựa chọn tạo nên khác biệt”*', 'Tin khớp mà sản phẩm của tin được gắn placement **Tìm kiếm — Lựa chọn tạo nên sự khác biệt** (Products → Placement slots). Cờ *Premium package* không còn điều khiển khu này', 'Xen kẽ **theo công ty** (A, B, C, A, B…) để một khách lớn không chiếm hết dải, rồi mới tới làm mới gần nhất', 'Chèn **sau dòng kết quả thứ 3**, **chỉ ở trang 1**, tối đa 12 tin. **Ẩn khi không có tin nào**'],
         ],
       },
       {
@@ -512,7 +512,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
           'Tìm *UX*. Một tin Top job mà product **không** phủ vùng Top search → có trong danh sách kết quả, dưới bậc của nó, nhưng **không** có ở Top section.',
           'Hai tin Top job cùng khớp: tin có từ khoá **trong tiêu đề** thường đứng trên tin chỉ khớp một kỹ năng, kể cả khi tin kia mới được làm mới hơn — vì khớp tiêu đề nặng gấp đôi khớp kỹ năng.',
           'Sửa mô tả một tin khớp → vị trí **không đổi**. Chờ auto-refresh của product → nó nhích lên trong nhóm.',
-          'Một tin gói Premium khớp → Blue zone **đã hiện**, sau dòng thứ 3, chỉ ở trang 1. Thêm tin của công ty khác → các công ty xen kẽ.',
+          'Một tin có placement Premium search khớp → Blue zone **đã hiện**, sau dòng thứ 3, chỉ ở trang 1. Thêm tin của công ty khác → các công ty xen kẽ.',
           'Tìm có từ khoá **kèm** một bộ lọc tỉnh thành → Top section **không** áp bộ lọc đó (vẫn có thể hiện tin ở tỉnh khác); danh sách kết quả thì có.',
           'Đổi sắp xếp sang *Date posted* → Top job và Basic trộn tự do theo ngày; Top section và Blue zone **không đổi**.',
         ],

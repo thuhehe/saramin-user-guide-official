@@ -152,7 +152,7 @@ const FLOWS: Flow[] = [
       { what: 'Hẹn giờ đăng', ok: 'Tin ở *Schedule*, tự lên *Open* đúng giờ', page: 'jobs' },
       { what: 'Công ty chưa có MST hoặc đã archived', ok: 'Không lên Open được — chỉ lưu nháp', page: 'jobs' },
       { what: 'Kéo lại **Posting ladder**', ok: 'Thứ tự *Gợi ý* trên trang tìm việc đổi theo', page: 'product-ladder' },
-      { what: 'Bậc nằm trong **Premium package**', ok: 'Tin lên khu Premium của trang tìm kiếm — kể cả tin mua lẻ', page: 'packages' },
+      { what: 'Bậc được gắn placement **Premium search**', ok: 'Tin lên khu Premium của trang tìm kiếm — kể cả tin mua lẻ', page: 'products' },
     ],
     logic: { label: 'Logic chung — Job management', href: '/logic/job-management' },
   },
