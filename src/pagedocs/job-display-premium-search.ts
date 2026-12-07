@@ -15,7 +15,7 @@ export const JOB_DISPLAY_PREMIUM_PAGE_DOCS: Record<string, PageDoc> = {
         where: 'Jobseeker site',
         caption:
           'Dải *Lựa chọn tạo nên khác biệt* là khung đỏ: một hàng chip, rồi ba thẻ job. Nó **chen vào giữa danh sách kết quả**, ngay dưới dòng kết quả thứ 3 — không phải một khối riêng trên đầu trang như Top search.',
-        note: 'Ảnh chụp prod ngày 07/12/2026. Hàng chip đang có 8 chip nên nó cũng cuộn bằng hai mũi tên nhỏ bên phải; chip *Xét tăng lương định kỳ* là chip đang bật.',
+        note: 'Ảnh chụp prod ngày 07/12/2026. Hàng chip đang có 8 chip nên nó cũng cuộn bằng hai mũi tên nhỏ bên phải; chip *Xét tăng lương định kỳ* là chip đang bật. Mở để tự xem: [trang tìm kiếm trên prod](https://prod-saramin.saramin.vn/tim-kiem) — nút *Mở trang này* ở đầu trang này trỏ sang môi trường dev, không phải prod.',
       },
 
       /* ───────────────────────────────────────────────────────────────── */
@@ -56,6 +56,14 @@ export const JOB_DISPLAY_PREMIUM_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'warn',
         text: '**Ô *Premium package* trên màn Packages không còn điều khiển dải này.** Trước đây tick vào đó là cách duy nhất đưa job lên dải. Nay việc đó do ô bán *Tìm kiếm — Lựa chọn tạo nên sự khác biệt* quyết định, gắn ở **Products → mở sản phẩm → Placement slots**. Tick hay không tick ô *Premium package* đều không đổi gì ở trang tìm kiếm.',
       },
+      {
+        kind: 'shot',
+        src: '/shots/job-display/premium-search-product-slot.jpg',
+        where: 'Admin',
+        caption:
+          'Nơi duy nhất quyết định một sản phẩm có bán ô này hay không: [Products](https://prod-admin.saramin.vn/system/products) → mở sản phẩm → **Placement slots**. Dòng *Tìm kiếm — Lựa chọn tạo nên sự khác biệt* có mặt là mọi job chạy sản phẩm đó vào dải.',
+        note: 'Sản phẩm trong ảnh là *NEW Tin Top Job Unlimited 2026*. Nó giữ cùng lúc **Tìm kiếm — Top search** và **Tìm kiếm — Lựa chọn tạo nên sự khác biệt**, nên job của nó lên **cả hai** ô — xem mục 8.',
+      },
 
       /* ───────────────────────────────────────────────────────────────── */
       { kind: 'h', text: '3. Bước 2 — Dải chỉ hiện khi đủ 3 công ty' },
@@ -78,9 +86,17 @@ export const JOB_DISPLAY_PREMIUM_PAGE_DOCS: Record<string, PageDoc> = {
       /* ───────────────────────────────────────────────────────────────── */
       { kind: 'h', text: '4. Bước 3 — Hàng chip lấy tag ở đâu' },
       {
+        kind: 'shot',
+        src: '/shots/job-display/premium-search-company-tags.jpg',
+        where: 'Admin',
+        caption:
+          'Tag của một công ty nằm ở **CRM → Companies → mở công ty → tab *Company page* → mục 3 Highlights**. Khung đỏ là hai mục dải đọc: **3b · Search tags** (chọn được, đây là tag riêng của công ty) và **3c · Required tags** (chỉ để xem, HQ đặt chung cho mọi công ty).',
+        note: 'Ví dụ thật: [trang công ty MBBANK](https://prod-admin.saramin.vn/crm/companies/c5497e2c-dee5-5f7e-b1d0-d51a67555091?tab=page) — 7 Search tag và 1 Required tag. Mục **3a · Highlights** ngay trên nó là chip in trên trang công ty, **không** liên quan tới dải.',
+      },
+      {
         kind: 'list',
         items: [
-          'Tag của một job = các **Search tag của công ty** job đó (HQ gán ở trang công ty, mục *Highlights*) **cộng** các **tag Required** (HQ tick ở *Master data → Company highlights*).',
+          'Tag của một job = các **Search tag của công ty** job đó (gán ở **CRM → Companies → mở công ty → tab Company page → mục 3 Highlights → 3b**) **cộng** các **tag Required** (HQ tick ở [Master data → Company highlights](https://prod-admin.saramin.vn/system/master-data?tab=companyHighlights)).',
           'Tag **Required** thì **mọi job đều mang**, kể cả job không gắn công ty. Đó là lý do dải gần như luôn có ít nhất một chip khi nó hiện.',
           'Một tag **thành chip** khi có **ít nhất 3 CÔNG TY** trong dải mang tag đó. Một tag mà chỉ một công ty giữ thì không thành chip, **dù công ty đó có 20 job**.',
           'Chip của tag Required đứng trước, rồi tới các chip còn lại.',
@@ -141,19 +157,32 @@ export const JOB_DISPLAY_PREMIUM_PAGE_DOCS: Record<string, PageDoc> = {
         items: [
           '**Cần job của 3 công ty khác nhau.** Ít hơn là dải không bao giờ hiện, và sẽ mất thời gian đi tìm lỗi không có.',
           '**Cách 1 — qua sản phẩm:** *Products* → mở sản phẩm → **Placement slots** → thêm **Tìm kiếm — Lựa chọn tạo nên sự khác biệt** → Save. Mọi job **đăng mới** bằng sản phẩm đó sẽ vào dải.',
-          '**Cách 2 — qua add-on, dùng được cho job ĐANG CHẠY:** mở job → **Edit** → nút **+ Add add-on** → ở ô *Invoice* chọn **Free add-ons — no invoice** (để nguyên hoá đơn của job thì danh sách **không** có add-on miễn phí) → chọn add-on phủ ô này → **Add** → **Confirm**. Có hiệu lực **ngay**, không cần bấm Save changes.',
+          '**Cách 2 — qua add-on, dùng được cho job ĐANG CHẠY:** mở job → **Edit** → nút **+ Add add-on** → ở ô *Invoice* chọn **Free add-ons — no invoice** (xem ảnh dưới) → chọn add-on phủ ô này → **Add** → **Confirm**. Có hiệu lực **ngay**, không cần bấm Save changes.',
           '**Kiểm Exposure:** mở từng job, khối *POSTING STATE* phải ghi **Exposure: On**. Nếu Off thì vào **Edit**, bật công tắc *Exposure*, **Save changes**.',
           '**Xem kết quả:** mở trang tìm kiếm phía ứng viên, **không gõ từ khoá**, cuộn qua dòng kết quả thứ 3.',
           '**Xem nhịp đổi:** F5 vài lần trên tab thường và nhìn ba thẻ dịch đi.',
         ],
       },
       {
+        kind: 'shot',
+        src: '/shots/job-display/premium-search-add-addon.jpg',
+        where: 'Admin',
+        caption:
+          'Bước dễ vấp nhất của cách 2. Trong hộp *Add add-on*, ô **Invoice** phải đổi sang **Free add-ons — no invoice** (khung đỏ). Để nguyên hoá đơn của job thì danh sách add-on bên dưới **không hề có** add-on miễn phí, và người test sẽ tưởng sản phẩm chưa được tạo.',
+        note: 'Dòng chữ nhỏ dưới nút *+ Add add-on* nói đúng điều cần nhớ: *“Buys a display placement or label for this live posting right away — it does not wait for Save changes.”*',
+      },
+      {
         kind: 'list',
         heading: 'Hai chỗ xem nhanh trên admin, không phải mở từng job',
         items: [
-          '*Recruitment → Jobs →* tab **Placement**: dòng **Tìm kiếm — Lựa chọn tạo nên sự khác biệt** ghi **Showing now** là số job đang trong dải, và liệt kê các sản phẩm đang nuôi ô đó. Dòng này ghi *No product feeds this placement* nghĩa là **chưa sản phẩm chính nào** được gắn ô — lúc đó chỉ còn đường add-on.',
-          '*Products* → cột **Open jobs** của sản phẩm add-on cho biết mấy job đang giữ add-on đó.',
+          '[Products](https://prod-admin.saramin.vn/system/products) → mở từng sản phẩm → **Placement slots**: đây là chỗ duy nhất nói thật sản phẩm nào đang nuôi dải. Cột **Open jobs** ngoài danh sách cho biết sản phẩm đó đang có mấy job chạy.',
+          'Trang ứng viên: [mở trang tìm kiếm](https://prod-saramin.saramin.vn/tim-kiem) và cuộn qua dòng kết quả thứ 3.',
         ],
+      },
+
+      {
+        kind: 'warn',
+        text: '**Đừng dùng màn *Jobs → tab Placement* để kiểm dải này.** Dòng *Tìm kiếm — Lựa chọn tạo nên sự khác biệt* ở đó **luôn** ghi *No product feeds this placement* và **Showing now 0** — kể cả lúc dải đang chạy đầy trên site với hàng trăm job. Đó là cố ý: màn kia dựng lại các ô bán theo một công thức chung, còn dải Premium xếp job theo luật riêng nên nó được loại khỏi màn đó. Đọc dòng ấy rồi kết luận “chưa gắn gì” là mất cả buổi.',
       },
 
       /* ───────────────────────────────────────────────────────────────── */
