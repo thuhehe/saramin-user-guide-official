@@ -29,6 +29,7 @@ import { JOBS_APPS_PAGE_DOCS, JOBS_APPS_MODULE_DOCS } from './pagedocs/jobs-apps
 import { MATCHING_PAGE_DOCS, MATCHING_MODULE_DOCS } from './pagedocs/matching'
 import { NOTIF_SYSTEM_PAGE_DOCS, NOTIF_SYSTEM_MODULE_DOCS } from './pagedocs/notif-system'
 import { JOB_DISPLAY_PAGE_DOCS, JOB_DISPLAY_MODULE_DOCS } from './pagedocs/job-display-logic'
+import { JOB_DISPLAY_PREMIUM_PAGE_DOCS } from './pagedocs/job-display-premium-search'
 import { HOME_BANDS_PAGE_DOCS } from './pagedocs/job-display-home-bands'
 import { HOT100_PAGE_DOCS } from './pagedocs/job-display-hot100'
 import { MAIN_SEARCH_PAGE_DOCS } from './pagedocs/job-display-main-search'
@@ -741,6 +742,7 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
   ...JOBS_APPS_PAGE_DOCS,
   ...MATCHING_PAGE_DOCS,
   ...JOB_DISPLAY_PAGE_DOCS,
+  ...JOB_DISPLAY_PREMIUM_PAGE_DOCS,
   ...HOME_BANDS_PAGE_DOCS,
   ...HOT100_PAGE_DOCS,
   ...MAIN_SEARCH_PAGE_DOCS,

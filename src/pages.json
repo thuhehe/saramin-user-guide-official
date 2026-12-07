@@ -635,6 +635,17 @@
  },
  {
   "group": "Job display logic",
+  "key": "premium-search",
+  "label": "Premium search",
+  "path": "/tim-kiem",
+  "perm": "",
+  "flag": "",
+  "site": "Jobseeker site",
+  "what": "Dải *Lựa chọn tạo nên khác biệt* chen giữa danh sách kết quả tìm kiếm: job nào vào dải, vì sao dải giấu khi chưa đủ 3 công ty, hàng chip lấy tag ở đâu, và vì sao dải chỉ đổi khi tải lại trang.",
+  "sub": []
+ },
+ {
+  "group": "Job display logic",
   "key": "home-job-bands",
   "label": "Dải job trang chủ · Korea · Global",
   "path": "/",
