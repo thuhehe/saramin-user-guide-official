@@ -34,7 +34,7 @@ export const PRODUCT_SERVICE_PAGE_DOCS: Record<string, PageDoc> = {
     watch: [
       'Chọn sai **Type** thì giao sai thứ cho khách, **âm thầm**, và chỉ lộ ra lúc xuất hoá đơn. Đây là field có tầm ảnh hưởng lớn nhất trên màn hình — kiểm lại trước khi lưu.',
       '**Product code không sửa được — bao giờ.** Nó sinh từ Type + Name lúc tạo (tiền tố `JOB` · `SRC` · `PLB` · `MSV`, rồi tên bỏ dấu viết hoa) và không đổi, vì nó được in lên báo giá, PO và hoá đơn. Product cũ giữ mã viết tay cũ (`JOB-TOPJOB`).',
-      '**Product đã lên hoá đơn thì bị khoá**: form hiện băng *“This product has already been invoiced”*, và chỉ còn sửa được tên, mô tả, Selling unit và Status. Muốn bán khác đi → tạo product mới.',
+      '**Product đã lên hoá đơn vẫn sửa được**: form hiện băng xanh *“This product has been invoiced…”*, và chỉ còn khoá **Type, Role, Add-on type**. Sửa xong, báo giá và PO **chưa xuất hoá đơn** đổi theo; hoá đơn đã xuất giữ nguyên. Xem [Sửa product đã xuất hoá đơn](https://saramin-admin-guide.vercel.app/trang/product-edit-after-invoice).',
       '**Delete** chỉ chạy được với product **chưa từng lên hoá đơn và không nằm trong package nào**. Đã bán → hệ thống bảo chuyển Inactive; nằm trong package → nó nêu tên package, gỡ ra trước rồi mới xoá.',
       '**Duplicate** tạo một bản **Draft** — không bao giờ một dòng Active thứ hai. Kích hoạt nó khi đã sửa xong.',
       '**Free product là một cờ được lưu, không suy ra từ giá 0.** Một dòng khuyến mãi có thể 0 ₫ mà vẫn phải đi ra từ một hoá đơn.',
@@ -151,7 +151,7 @@ export const PRODUCT_SERVICE_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           ['Tạo product *Job posting*, bỏ trống *Placement slots*, để Status Active → Lưu', '**Bị từ chối**, báo đúng ô còn thiếu'],
           ['Type *Job posting*, Name *Tin Top Job (Tặng)*', '*Product code* hiện `JOB - TIN TOP JOB (TANG)` — tiền tố theo Type, bỏ dấu, viết hoa, giữ `( ) / -`'],
-          ['Mở một product **đã lên hoá đơn** → sửa giá', 'Ô giá **bị khoá**, có băng *“This product has already been invoiced”*; tên vẫn sửa được'],
+          ['Mở một product **đã lên hoá đơn** → sửa giá → Save', 'Có băng xanh *“This product has been invoiced…”*; **lưu được**. Ô *Type* và *Role* bị khoá'],
           ['**Delete** một product đang nằm trong package', '**Bị chặn**, thông báo **nêu tên** package'],
           ['**Duplicate** một product Active', 'Bản mới là **Draft**, không lên báo giá cho tới khi kích hoạt'],
           ['Tick *Trial product* → mở một báo giá thường', 'Product **không có** trong picker; đổi báo giá sang *Trial package* thì **có**'],
@@ -195,7 +195,8 @@ export const PRODUCT_SERVICE_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'shot',
         src: '/shots/ps/product-edit-top.jpg',
         where: 'Admin',
-        caption: 'Mở một product **đã lên hoá đơn**: băng vàng *“This product has already been invoiced”*, và mọi thứ nó bán bị khoá. *Product code* ghi rõ là không bao giờ đổi.',
+        caption: 'Mở một product **đã lên hoá đơn**: đầu form có băng thông báo. *Product code* ghi rõ là không bao giờ đổi.',
+        note: 'Ảnh chụp **trước** khi luật khoá được nới: băng trong ảnh màu vàng và ghi *“This product has already been invoiced”*. Nay băng màu **xanh**, ghi *“This product has been invoiced…”*, và chỉ còn *Type*, *Role*, *Add-on type* bị khoá — xem [Sửa product đã xuất hoá đơn](https://saramin-admin-guide.vercel.app/trang/product-edit-after-invoice).',
       },
       {
         kind: 'shot',

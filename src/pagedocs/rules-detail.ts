@@ -343,7 +343,7 @@ export const RULE_DETAIL: Record<string, DocBlock[]> = {
       'Job basic có lên trang chủ hay không **hoàn toàn phụ thuộc placement** đã set cho product đó.',
       'Khối **Recommended job khi chưa đăng nhập** cũng là một **placement lấy từ Products**, không phải thuật toán gợi ý. Tiêu đề lấy từ Saramin Hàn và đổi được.',
       'Placement của vùng banner **không phải** cùng một thứ với placement quyết định bậc tin của một job cụ thể — hai khái niệm trùng tên.',
-      '**Product đã lên một hoá đơn thì bị khoá** phần nó bán. Muốn bán khác đi thì tạo product mới và chuyển product cũ sang Inactive — nên các thay đổi placement thường đi kèm việc tạo lại sản phẩm và map lại.',
+      '**Product đã lên một hoá đơn vẫn sửa được**, kể cả thêm bớt placement — không cần tạo lại sản phẩm. Job đang chạy của product đổi vùng hiển thị theo ngay. Chỉ còn khoá Type, Role và Add-on type.',
     ]),
   ],
 

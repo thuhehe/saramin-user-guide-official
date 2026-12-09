@@ -69,7 +69,7 @@ const FLOWS: Flow[] = [
     subs: [
       { what: 'Tạo product **CV search**', ok: 'Có ô *Credit amount*, *Validity* 30 / 90 ngày, *Activation window*; dòng giá mỗi CV tự tính', page: 'products' },
       { what: 'Để trống một ô fulfilment bắt buộc rồi lưu Active', ok: '**Bị từ chối**, báo đúng ô còn thiếu', page: 'products' },
-      { what: 'Sửa giá một product **đã lên hoá đơn**', ok: 'Bị khoá, có băng *“This product has already been invoiced”*', page: 'products' },
+      { what: 'Sửa giá một product **đã lên hoá đơn**', ok: '**Lưu được**, có băng xanh *“This product has been invoiced…”*; báo giá và PO chưa xuất hoá đơn đổi theo giá mới', page: 'product-edit-after-invoice' },
       { what: 'Dựng **package** từ 2+ product', ok: 'Một dòng, một giá; *Sum of parts* để đối chiếu', page: 'packages' },
       { what: 'Đánh dấu **Trial product**', ok: 'Chỉ hiện trong báo giá chọn *Trial package*', page: 'products' },
     ],

@@ -649,7 +649,7 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
         items: [
           'Báo giá → *Issued to PO*, ghi lại option đã chọn; thẻ nhảy sang cột **PO**.',
           'Tạo PO `PO-{6 số}-{tháng}-{năm}` ở *Active*, hết hạn **cuối tháng phát hành**.',
-          '**Đóng băng kế hoạch cấp phát**: slot đăng tin theo tier, credit mở CV, placement booking — đọc từ catalogue **tại lúc này**. Sửa product sau đó không đổi thứ khách sẽ nhận.',
+          '**Lập kế hoạch cấp phát**: slot đăng tin theo tier, credit mở CV, placement booking — đọc từ catalogue **tại lúc này**. Cho tới khi hoá đơn được xuất, sửa product thì kế hoạch của các dòng product đó **tính lại theo product mới**; dòng package giữ nguyên. Hoá đơn xuất rồi thì không đổi nữa.',
           'Chụp hồ sơ xuất hoá đơn của công ty và tiêu đề người bán (phiên bản đang dùng).',
           '**Không cấp gì cho khách.** Không slot, không credit, trạng thái khách không đổi.',
         ],

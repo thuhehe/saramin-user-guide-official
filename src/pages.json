@@ -261,6 +261,16 @@
  },
  {
   "group": "Product settings",
+  "key": "product-edit-after-invoice",
+  "label": "Sửa product đã xuất hoá đơn",
+  "path": "/system/products",
+  "perm": "product:read",
+  "flag": "",
+  "what": "Product đã lên hoá đơn giờ vẫn sửa được. Trang này nói rõ **đã đổi gì**, sửa xong thì **chứng từ nào đổi theo, chứng từ nào giữ nguyên**, và **cách tự test** từng trường hợp.",
+  "sub": []
+ },
+ {
+  "group": "Product settings",
   "key": "packages",
   "label": "Packages",
   "path": "/system/packages",

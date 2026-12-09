@@ -34,6 +34,7 @@ import { HOME_BANDS_PAGE_DOCS } from './pagedocs/job-display-home-bands'
 import { HOT100_PAGE_DOCS } from './pagedocs/job-display-hot100'
 import { MAIN_SEARCH_PAGE_DOCS } from './pagedocs/job-display-main-search'
 import { PRODUCT_SERVICE_PAGE_DOCS, PRODUCT_SERVICE_MODULE_DOCS } from './pagedocs/product-service'
+import { PRODUCT_EDIT_INVOICED_PAGE_DOCS } from './pagedocs/product-edit-after-invoice'
 import { RESUME_PAGE_DOCS, RESUME_MODULE_DOCS } from './pagedocs/resume'
 import { USERS_ORG_PAGE_DOCS, USERS_ORG_MODULE_DOCS } from './pagedocs/users-org'
 import { RULE_DETAIL } from './pagedocs/rules-detail'
@@ -120,7 +121,7 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
     headline: [
       '**Type của product quyết định hoá đơn giao cái gì** — lượt đăng tin, credit mở CV, một khung ngày trên vùng banner, hay lượt dịch vụ giao tay. Chọn sai Type là giao sai thứ, **âm thầm**, và chỉ lộ ra lúc phát hành hoá đơn.',
       '**Chỉ hoá đơn GTGT ở trạng thái Issued mới cấp quota.** Báo giá được chấp nhận, PO đã tạo, hoá đơn nháp — đều chưa cấp gì. Và trạng thái thanh toán (Unpaid / Paid) là chuyện riêng: hoá đơn Issued là cấp, kể cả khi khách chưa trả.',
-      '**Product đã lên một hoá đơn thì bị khoá phần nó bán** — Type, giá, fulfilment, role và các cờ. Muốn bán khác đi thì **tạo product mới** và chuyển product cũ sang *Inactive*.',
+      '**Product đã lên một hoá đơn vẫn sửa được** — giá, số ngày, placement và các thiết lập khác; chỉ còn khoá **Type, Role và Add-on type**. Hoá đơn đã xuất giữ nguyên; báo giá và PO chưa xuất hoá đơn tự cập nhật theo product. Chi tiết và cách test: [Sửa product đã xuất hoá đơn](https://saramin-admin-guide.vercel.app/trang/product-edit-after-invoice).',
     ],
     blocks: [
       {
@@ -183,7 +184,7 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
         items: [
           'Mặc định **12 tháng** theo T&C của khách (điều 4) — form ghi đúng câu đó dưới ô.',
           '12 tháng cho một slot Top Job và 12 tháng cho một tin dùng thử **không phải cùng một cam kết thương mại**: đồ dùng thử mà để dành được cả năm thì không còn là dùng thử. Vì vậy CV search trial mặc định 3 tháng.',
-          'Hạn được tính **lúc cấp** — ngày hoá đơn + số tháng — và ghi lên quota của khách. Product đã lên hoá đơn thì khoá phần fulfilment, nên không ai sửa được con số đó cho đơn đã bán.',
+          'Hạn được tính **lúc cấp** — ngày hoá đơn + số tháng — và ghi lên quota của khách. Sửa product sau đó **không đổi** hạn của quota đã cấp.',
           '**Free product không có cửa sổ nào** — nó không bao giờ lên hoá đơn, nên không có ngày nào để đếm.',
         ],
       },
@@ -748,6 +749,7 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
   ...MAIN_SEARCH_PAGE_DOCS,
   ...NOTIF_SYSTEM_PAGE_DOCS,
   ...PRODUCT_SERVICE_PAGE_DOCS,
+  ...PRODUCT_EDIT_INVOICED_PAGE_DOCS,
   ...RESUME_PAGE_DOCS,
   ...USERS_ORG_PAGE_DOCS,
 
