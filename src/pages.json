@@ -750,6 +750,16 @@
   "sub": []
  },
  {
+  "group": "Notifications",
+  "key": "admin-bell",
+  "label": "Chuông thông báo trên Admin",
+  "path": "/",
+  "perm": "",
+  "flag": "",
+  "what": "Chuông ở góc trên bên phải Admin là nơi mỗi nhân viên nhận thông báo về việc mới cần mình xử lý — sign-up mới, yêu cầu nhận công ty, liên hệ của khách.",
+  "sub": []
+ },
+ {
   "group": "Organisation",
   "key": "departments",
   "label": "Departments",

@@ -35,6 +35,7 @@ import { HOT100_PAGE_DOCS } from './pagedocs/job-display-hot100'
 import { MAIN_SEARCH_PAGE_DOCS } from './pagedocs/job-display-main-search'
 import { PRODUCT_SERVICE_PAGE_DOCS, PRODUCT_SERVICE_MODULE_DOCS } from './pagedocs/product-service'
 import { PRODUCT_EDIT_INVOICED_PAGE_DOCS } from './pagedocs/product-edit-after-invoice'
+import { ADMIN_BELL_PAGE_DOCS } from './pagedocs/admin-bell'
 import { RESUME_PAGE_DOCS, RESUME_MODULE_DOCS } from './pagedocs/resume'
 import { USERS_ORG_PAGE_DOCS, USERS_ORG_MODULE_DOCS } from './pagedocs/users-org'
 import { RULE_DETAIL } from './pagedocs/rules-detail'
@@ -750,6 +751,7 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
   ...NOTIF_SYSTEM_PAGE_DOCS,
   ...PRODUCT_SERVICE_PAGE_DOCS,
   ...PRODUCT_EDIT_INVOICED_PAGE_DOCS,
+  ...ADMIN_BELL_PAGE_DOCS,
   ...RESUME_PAGE_DOCS,
   ...USERS_ORG_PAGE_DOCS,
 

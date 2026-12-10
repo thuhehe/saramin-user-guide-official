@@ -1285,9 +1285,10 @@ export const NOTIF_SYSTEM_MODULE_DOCS: Record<string, ModuleDoc> = {
         kind: 'list',
         heading: 'Chuông của nhân viên (góc trên phải admin)',
         items: [
-          'Thông báo **của chính người đang đăng nhập** — báo giá cần duyệt chiết khấu, kết quả duyệt, kết quả claim, được giao công ty, kết quả PO. Không phải các trang gửi đi ở trên.',
-          'Chỉ hiện **chấm**, không hiện số; kiểm mỗi 60 giây khi tab đang mở. Bấm một dòng là đánh dấu đã đọc và mở đúng màn hình (báo giá, công ty, PO).',
-          'Svn-be **xoá thông báo chuông sau 30 ngày**. Quy tắc email cho cùng sự kiện (nếu bật) chỉ **thêm** một email.',
+          'Thông báo **của chính người đang đăng nhập** — việc mới ở Sign-ups, Claim requests, Email inquiries và Product inquiries; báo giá cần duyệt chiết khấu, kết quả duyệt, kết quả claim, được giao công ty, kết quả PO. Không phải các trang gửi đi ở trên.',
+          'Chỉ hiện **chấm**, không hiện số; kiểm mỗi 15 giây khi tab đang mở. Thông báo đến lúc đang mở Admin bật lên một thẻ ở góc dưới bên phải. Bấm một dòng là đánh dấu đã đọc và mở đúng màn hình.',
+          'Thông báo chuông **tự xoá sau 30 ngày**. Quy tắc email cho cùng sự kiện (nếu bật) chỉ **thêm** một email.',
+          'Chi tiết từng loại thông báo, ai được báo và cách test: [Chuông thông báo trên Admin](https://saramin-admin-guide.vercel.app/trang/admin-bell).',
         ],
       },
     ],
