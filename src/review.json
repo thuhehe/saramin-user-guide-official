@@ -1,0 +1,4 @@
+{
+  "jobseeker-onboarding": "10/12: trang mới — Onboarding ứng viên từ sau bước đăng ký: câu hỏi đầu, tải và đọc CV, bước 1–5, tự tạo CV, trang Recommend job + popup, thoát giữa chừng, đổi ngôn ngữ. 21 ảnh STG (đã làm mờ thông tin cá nhân), 1 sơ đồ vẽ lại. Cũng đã xoá trang Onboarding job count (câu “hiện có N việc phù hợp”), dòng của nó trong Logic chung › Matching, và rule “Con số onboarding và trang tìm việc” trong Danh sách rules.",
+  "create-cv": "10/12: bảng Cách tính Total experience — dòng Onboarding đổi theo bước 3 mới (năm + tháng, fresher = 0 tháng, luồng tải CV cộng từ file)."
+}

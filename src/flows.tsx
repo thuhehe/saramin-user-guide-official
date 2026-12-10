@@ -1448,7 +1448,53 @@ export function CompanyUserDeleteFlow() {
   )
 }
 
+/* ── Onboarding ứng viên — từ lúc đăng ký xong tới CV đầu tiên ─────────────────
+   Redrawn from "Onboarding ứng viên: toàn bộ luồng" (10/12/2026, ảnh 1). Two
+   entrances on the top row, one shared row of five steps, one exit row. Green
+   steps take suggestions from the CV; dashed steps are skipped when the CV
+   already has that section. */
+export function OnboardingFlow() {
+  const steps: [number, string, string, string, Tone][] = [
+    [30, '1 · Mong muốn công việc', 'vị trí* · lĩnh vực · hình thức*', 'gợi ý vị trí từ CV', 'money'],
+    [264, '2 · Khu vực', 'ít nhất 1, hoặc mọi địa điểm', 'gợi ý tối đa 2 từ CV', 'money'],
+    [498, '3 · Kinh nghiệm', 'fresher, hoặc công ty + thời gian', 'bỏ qua nếu CV đã có', 'side'],
+    [732, '4 · Học vấn', 'trình độ cao nhất + tên trường', 'bỏ qua nếu CV đã có', 'side'],
+    [966, '5 · Lương mong muốn', 'luôn hỏi', 'VND / USD, hoặc Thương lượng', 'plain'],
+  ]
+  return (
+    <Frame label="Onboarding ứng viên: câu hỏi đầu, tải và đọc CV, năm bước, tự tạo CV, trang Recommend job" w={1200} h={560}>
+      <Premise title="ONBOARDING — từ lúc đăng ký xong tới CV đầu tiên">
+        Hai luồng, một đích: CV đầu tiên, <tspan fontWeight={700} fill={INK}>ứng tuyển được ngay</tspan>. Ô xanh lá: có gợi ý từ CV · ô nét đứt: bỏ qua nếu CV đã có mục đó.
+      </Premise>
+      <Box x={30} y={90} w={170} h={70} title="Màn mở đầu" sub="tự chuyển sau giây lát" />
+      <Arrow d="M 200 125 L 238 125" />
+      <Box x={240} y={90} w={220} h={70} title="Bạn có file CV không?" sub="Có, tải file CV lên" sub2="Không có file CV" tone="wait" />
+      <Arrow d="M 460 125 L 518 125" tone="brand" label="Có file" lx={489} ly={117} />
+      <Box x={520} y={90} w={210} h={70} title="Tải CV" sub="1 file PDF / DOC / DOCX ≤ 10MB" sub2="tick đồng ý cho AI đọc" tone="brand" />
+      <Arrow d="M 730 125 L 768 125" tone="brand" />
+      <Box x={770} y={90} w={210} h={70} title="Đang đọc CV" sub="6 mục, xanh / đỏ" sub2="kết quả quyết định bước 3, 4" tone="brand" />
+      <Arrow d="M 980 125 L 1008 125" tone="stop" />
+      <Box x={1010} y={90} w={162} h={70} title="Đọc lỗi · quá 90 giây" sub="hết lượt · Huỷ và tự điền" sub2="→ hỏi đủ 5 bước, không gợi ý" tone="stop" />
+      <Arrow d="M 300 160 L 300 192 L 100 192 L 100 248" label="Không có file → hỏi đủ 5 bước" lx={306} ly={184} anchor="start" />
+      <Arrow d="M 875 160 L 875 220 L 170 220 L 170 248" tone="brand" label="Đọc xong → bước 1, có gợi ý" lx={885} ly={190} anchor="start" />
+      {steps.map(([x, t, s1, s2, tone]) => <Box key={t} x={x} y={250} w={206} h={70} title={t} sub={s1} sub2={s2} tone={tone} />)}
+      {steps.slice(0, 4).map(([x]) => <Arrow key={x} d={`M ${x + 206} 285 L ${x + 232} 285`} />)}
+      <Arrow d="M 420 320 C 470 360, 960 360, 1010 322" tone="brand" dashed label="CV có đủ kinh nghiệm và học vấn: từ bước 2 sang thẳng bước 5" lx={715} ly={352} />
+      <Arrow d="M 1120 320 L 1120 398" />
+      <Box x={732} y={400} w={440} h={72} title="Tự tạo CV đầu tiên — Saramin CV" sub="là CV chính · ứng tuyển được ngay" sub2="luồng tải CV: kèm mọi dữ liệu đọc được từ file" tone="brand" />
+      <Arrow d="M 732 436 L 662 436" />
+      <Box x={400} y={400} w={260} h={72} title="Trang Recommend job" sub="chỉ xem 1 lần" sub2="mọi job mở ở tab mới" tone="money" />
+      <Arrow d="M 400 436 L 312 436" label="bấm job lần đầu" lx={356} ly={428} />
+      <Box x={30} y={400} w={280} h={72} title="Popup “CV chưa hoàn thiện”" sub="chỉ khi CV còn thiếu ít nhất 1 / 6 mục" sub2="1 lần cho mỗi tài khoản" tone="wait" />
+      <rect x={14} y={498} width={1172} height={48} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
+      <text x={30} y={518} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>Có <tspan fontWeight={700} fill={INK}>CV đầu tiên</tspan> — xong bước 5, tự tạo Saramin CV, hoặc tải file lên thư viện CV — là Onboarding xong, không vào lại được nữa.</text>
+      <text x={30} y={536} fontSize={11} fill={MUT}>Thoát trước khi xong bước 5: <tspan fontWeight={700} fill={INK}>không lưu bước nào</tspan>, lần sau làm lại từ màn câu hỏi đầu.</text>
+    </Frame>
+  )
+}
+
 export const DIAGRAMS: Record<string, () => JSX.Element> = {
+  'onboarding': OnboardingFlow,
   'product-chain': ProductFlow,
   'company-user-delete': CompanyUserDeleteFlow,
   'crm-chain': CrmFlow,

@@ -5,3 +5,6 @@ dist/
 .DS_Store
 tsconfig.tsbuildinfo
 .pw-profile*/
+
+# Spec md / zip files as received (kept locally, not committed)
+_source-files/

@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import PAGES from './pages.json'
 import UPDATED from './updated.json'
+/* Pages changed and waiting for the BA to check: key → what changed. Shows a NEW
+   badge in the rail and a note on the page. Empty the file once they are checked. */
+import REVIEW from './review.json'
+const TO_REVIEW = REVIEW as Record<string, string>
 import { WORKFLOW, adminUrl } from './handbook'
 import type { WfBlock, WfSection } from './handbook'
 import { MODULE_DOCS, PAGE_DOCS } from './docs'
@@ -236,7 +240,7 @@ export function App() {
                   />
                 )}
                 {pages.map((p) => (
-                  <RailItem key={p.key} label={p.label} to={href({ t: 'page', key: p.key })} on={cur === `p:${p.key}`} onClick={() => pick({ t: 'page', key: p.key })} />
+                  <RailItem key={p.key} label={p.label} to={href({ t: 'page', key: p.key })} on={cur === `p:${p.key}`} onClick={() => pick({ t: 'page', key: p.key })} isNew={p.key in TO_REVIEW} />
                 ))}
               </div>
             )
@@ -418,6 +422,13 @@ function PageView({ p, dev }: { p: Page; dev: boolean }) {
         </div>
       </div>
 
+      {TO_REVIEW[p.key] && (
+        <div className="mt-3 rounded-md border border-[#fdba74] bg-[#fff7ed] px-3 py-2 text-[13px] leading-relaxed text-[#9a3412] print:hidden">
+          <span className="mr-2 rounded bg-[#ea580c] px-1.5 py-px font-mono text-[9.5px] font-bold text-white">NEW</span>
+          <b>Vừa cập nhật — cần kiểm tra:</b> {TO_REVIEW[p.key]}
+        </div>
+      )}
+
       <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-2 border-b border-line pb-3">
         <Fact k="Site" v={p.site ?? 'Admin'} />
         {d?.siteLinks
@@ -587,7 +598,9 @@ function DocBlockView({ b }: { b: DocBlock }) {
      will look for a button that was never there. */
   if (b.kind === 'shot') {
     return (
-      <figure className="max-w-[860px]">
+      /* size: narrow phone-width captures would be blown up ~1.7× at the default
+         860px, so they can ask for a smaller frame (sm 420px, md 640px). */
+      <figure className={b.size === 'sm' ? 'max-w-[420px]' : b.size === 'md' ? 'max-w-[640px]' : 'max-w-[860px]'}>
         <img
           src={b.src}
           alt={b.caption}
@@ -830,7 +843,7 @@ function RailGroup({ label, n }: { label: string; n?: number }) {
 
    Active is an accent RULE, not a filled pill: a pill on every row turns the rail
    into a stack of buttons, and only one of them is ever the answer. */
-function RailItem({ label, to, on, onClick, accent }: { label: string; to: string; on: boolean; onClick: () => void; accent?: boolean }) {
+function RailItem({ label, to, on, onClick, accent, isNew }: { label: string; to: string; on: boolean; onClick: () => void; accent?: boolean; isNew?: boolean }) {
   return (
     <a
       href={to}
@@ -846,6 +859,9 @@ function RailItem({ label, to, on, onClick, accent }: { label: string; to: strin
            : 'border-transparent text-muted hover:border-line hover:text-ink')}
     >
       <span className="min-w-0 truncate">{label}</span>
+      {isNew && (
+        <span className="ml-auto shrink-0 self-center rounded bg-[#ea580c] px-1.5 py-px font-mono text-[9.5px] font-bold leading-[14px] tracking-wide text-white">NEW</span>
+      )}
     </a>
   )
 }

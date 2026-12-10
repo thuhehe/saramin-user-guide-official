@@ -36,6 +36,7 @@ import { MAIN_SEARCH_PAGE_DOCS } from './pagedocs/job-display-main-search'
 import { PRODUCT_SERVICE_PAGE_DOCS, PRODUCT_SERVICE_MODULE_DOCS } from './pagedocs/product-service'
 import { PRODUCT_EDIT_INVOICED_PAGE_DOCS } from './pagedocs/product-edit-after-invoice'
 import { ADMIN_BELL_PAGE_DOCS } from './pagedocs/admin-bell'
+import { ONBOARDING_PAGE_DOCS } from './pagedocs/onboarding'
 import { RESUME_PAGE_DOCS, RESUME_MODULE_DOCS } from './pagedocs/resume'
 import { USERS_ORG_PAGE_DOCS, USERS_ORG_MODULE_DOCS } from './pagedocs/users-org'
 import { RULE_DETAIL } from './pagedocs/rules-detail'
@@ -80,7 +81,7 @@ export type DocBlock =
      prose only says what to look at — never a click-by-click transcript, which
      goes stale the moment a button moves. `where` names the surface, because the
      same flow is three screens on three different sites. */
-  | { kind: 'shot'; src: string; caption: string; where?: 'Admin' | 'Company site' | 'Jobseeker site'; note?: string }
+  | { kind: 'shot'; src: string; caption: string; where?: 'Admin' | 'Company site' | 'Jobseeker site'; note?: string; size?: 'sm' | 'md' }
   /* A flowchart from flows.tsx, by id. Drawn by hand rather than generated, so
      the boxes carry the console's own nouns in reading order — see flows.tsx. */
   | { kind: 'diagram'; id: string; heading?: string; note?: string }
@@ -752,6 +753,7 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
   ...PRODUCT_SERVICE_PAGE_DOCS,
   ...PRODUCT_EDIT_INVOICED_PAGE_DOCS,
   ...ADMIN_BELL_PAGE_DOCS,
+  ...ONBOARDING_PAGE_DOCS,
   ...RESUME_PAGE_DOCS,
   ...USERS_ORG_PAGE_DOCS,
 

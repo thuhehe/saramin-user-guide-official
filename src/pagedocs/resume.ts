@@ -252,8 +252,9 @@ export const RESUME_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Cách tính Total experience',
         cols: ['Tình huống', 'Total experience'],
         rows: [
-          ['Onboarding: ô **“Số năm kinh nghiệm của bạn”**', 'Ứng viên tự gõ số năm'],
-          ['CV đầu tiên', 'Lấy số năm ở Onboarding làm mặc định'],
+          ['Onboarding bước 3: ô **“Tổng số năm kinh nghiệm”**', 'Ứng viên tự nhập **năm và tháng**. Chọn fresher thì là **0 tháng**'],
+          ['Onboarding, luồng tải CV, bước 3 bị bỏ qua', 'Cộng thời gian các dòng kinh nghiệm đọc từ file, khoảng trùng chỉ tính 1 lần (`/trang/jobseeker-onboarding`, §9)'],
+          ['CV đầu tiên', 'Là CV Onboarding tự tạo, mang con số ở trên. Con số đó thành mặc định cho các CV tạo sau'],
           ['Bỏ qua Onboarding', 'Hiển thị **“--”** (chưa có thông tin)'],
           ['Sửa trên một CV', 'Chỉ đổi CV đó. Con số mới thành mặc định cho các CV tạo sau'],
           ['**Enter manually**', 'Đúng con số ứng viên gõ (năm và tháng; tháng từ 0 đến 11)'],

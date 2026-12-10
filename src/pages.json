@@ -80,6 +80,19 @@
  },
  {
   "group": "Resume management",
+  "key": "jobseeker-onboarding",
+  "label": "Jobseeker onboarding",
+  "path": "/welcome",
+  "perm": "",
+  "flag": "",
+  "site": "Jobseeker site",
+  "what": "Luồng ứng viên đi **ngay sau khi đăng ký**: câu hỏi *Bạn có file CV không?*, tải và đọc CV, **năm bước** hỏi mong muốn, kinh nghiệm, học vấn, lương. Xong bước 5, hệ thống **tự tạo CV đầu tiên** và mở trang gợi ý job.",
+  "sub": [
+   "/welcome"
+  ]
+ },
+ {
+  "group": "Resume management",
   "key": "cv-review",
   "label": "CV review",
   "path": "/recruitment/cv-review",
@@ -199,19 +212,6 @@
    "/hiring",
    "/search",
    "/applicants"
-  ]
- },
- {
-  "group": "Matching",
-  "key": "onboarding-job-count",
-  "label": "Onboarding job count",
-  "path": "/welcome",
-  "perm": "",
-  "flag": "",
-  "site": "Jobseeker site",
-  "what": "Con số *“hiện có N việc phù hợp”* ở **bước 3 và bước 4** của wizard onboarding — một phép **đếm theo bộ lọc**, không chấm điểm, chạy cho cả khách.",
-  "sub": [
-   "/welcome"
   ]
  },
  {

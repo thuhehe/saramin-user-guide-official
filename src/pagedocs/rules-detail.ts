@@ -145,14 +145,6 @@ export const RULE_DETAIL: Record<string, DocBlock[]> = {
       '**Kỹ năng ứng viên gõ tay không khớp master data được tính là “không có kỹ năng”** — mất điểm, và vẫn tính là một tín hiệu đã so được. Nếu tính là “chưa biết” thì ứng viên vẫn mất đúng số điểm đó (thiếu dữ liệu = 0, không chia lại) nhưng lại dễ tụt xuống dưới mốc 4/7 và **mất luôn cả con số %**.',
       '**Chế độ *Hồ sơ mới cập nhật* trên Company Home không in %** — đó là danh sách CV mới, không phải kết quả chấm điểm.',
     ]),
-
-    rule('Rule — Con số onboarding và trang tìm việc', [
-      '**Mọi điều kiện đếm đều GIỮ LẠI tin không khai trường đó.** Tin không ghi loại hợp đồng, không ghi ngành, không ghi địa điểm vẫn được tính — không có thông tin không có nghĩa là không phù hợp.',
-      '**Bốn khác biệt có chủ đích so với trang tìm việc:** tin để trống loại hợp đồng (onboarding giữ, trang tìm việc loại) · lọc ngành theo ngành của **tin** chứ không của **công ty** · tin **remote** luôn được tính ở mọi tỉnh · kinh nghiệm quy từ **số năm ra cấp bậc**.',
-      '**Chỉ bước 3 và bước 4 có số.** Bước 3 đếm trên lựa chọn của bước 1 + 2; bước 4 đếm trên bước 1 + 2 + 3. **Bước 4 bằng bước 3 thì không in lại** — in lại cùng một con số làm người dùng tưởng hệ thống đứng im.',
-      '**Cap 500 → in “500+”.** Có chọn tỉnh mà **dưới 5 tin** thì câu chữ thêm con số **toàn quốc**. Bằng 0 thì không in số 0; API lỗi thì câu dẫn không kèm số.',
-      '**QA kiểm con số bằng dữ liệu trực tiếp**, không bằng trang tìm việc — test case #13 của SRM-1347 đã bỏ ngày 12/11.',
-    ]),
   ],
 
   'Job management': [

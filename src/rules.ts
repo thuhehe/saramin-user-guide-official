@@ -235,13 +235,6 @@ export const RULE_CATS: RuleCat[] = [
         src: 'Thu 29/09 · as-built 16/11',
       },
       {
-        title: 'Số việc ở onboarding cố ý không khớp trang tìm việc',
-        summary:
-          'Bốn khác biệt có chủ đích: tin để trống loại hợp đồng (onboarding **giữ**, trang tìm việc loại) · lọc ngành theo ngành của **tin** chứ không của **công ty** · tin remote **luôn được tính ở mọi tỉnh** · kinh nghiệm được quy từ số năm ra **cấp bậc**. Onboarding rộng hơn vì mục đích là cho người dùng thấy có việc để đi tiếp. **QA kiểm con số bằng dữ liệu trực tiếp**, không bằng trang tìm việc.',
-        kind: 'nv', group: 'Matching', heading: 'Rule — Con số onboarding và trang tìm việc',
-        src: 'Thu chốt 12/11 — bỏ test #13 của SRM-1347',
-      },
-      {
         title: 'Nguồn skill gợi ý khi tạo job và tạo CV',
         summary:
           'Skill gợi ý khi NTD tạo job và khi ứng viên tạo CV lấy theo **Job category cấp 3**; ưu tiên related skill trước, bên dưới là các skill còn lại. Parse CV giữ **tối đa 20 skill** mỗi CV — cắt bớt chứ không từ chối. Đây là nguồn dữ liệu nuôi tín hiệu kỹ năng của cả ba chỗ có chấm điểm, nên **kỹ năng ứng viên gõ tay không khớp master data sẽ không được tính**.',
