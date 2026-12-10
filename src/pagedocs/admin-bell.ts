@@ -20,10 +20,10 @@ import type { PageDoc } from '../docs'
    Trang này là hướng dẫn cho người dùng admin của khách: chuông báo gì, ai được báo,
    test thế nào. Không mã ticket, không tên người, không tên bảng / tên hàm.
 
-   CHƯA CÓ ẢNH CHỤP: ngày viết, trình duyệt chụp ảnh đang đăng xuất khỏi dev-admin và
-   stg-admin. Cần bổ sung vào public/shots/admin-bell/: (1) đầu mục 2 — thanh đầu trang
-   với chuông có chấm đỏ và danh sách đang mở, khoanh đỏ; (2) đầu mục 5 — một thẻ bật
-   lên ở góc dưới bên phải, khoanh đỏ (cần một việc mới thật đến lúc đang mở Admin).
+   ẢNH CHỤP: bell-01-dropdown.jpg chụp 10/12/2026 trên stg-admin (trang Products, tài
+   khoản staging, 4 thông báo đều đã đọc). CÒN THIẾU: (1) một ảnh có chấm đỏ và dòng
+   chưa đọc; (2) đầu mục 5 — một thẻ bật lên ở góc dưới bên phải, khoanh đỏ. Cả hai cần
+   một việc mới thật đến lúc đang mở Admin (ví dụ gửi một liên hệ test trên staging).
 
    Ghi nhận khi đọc code, không đưa lên trang:
    - Hàng chờ CV review không có thông báo (bỏ khỏi phạm vi ngày 04/12).
@@ -66,6 +66,13 @@ export const ADMIN_BELL_PAGE_DOCS: Record<string, PageDoc> = {
 
       /* ───────────────────────────────────────────────────────────────── */
       { kind: 'h', text: '2. Chuông nằm ở đâu, đọc thế nào' },
+      {
+        kind: 'shot',
+        src: '/shots/admin-bell/bell-01-dropdown.jpg',
+        where: 'Admin',
+        caption: 'Chuông nằm trên thanh đầu trang, bên trái tên tài khoản (khung đỏ nhỏ), và có ở **mọi trang** của Admin. Bấm chuông thì mở danh sách thông báo (khung đỏ lớn).',
+        note: 'Ảnh chụp ngày 10/12/2026 trên môi trường staging. Cả bốn thông báo trong ảnh đều **đã đọc**, nên chuông không có chấm đỏ và không dòng nào nền xanh.',
+      },
       {
         kind: 'table',
         cols: ['Bạn thấy', 'Nghĩa là'],
