@@ -22,8 +22,12 @@ import type { PageDoc } from '../docs'
 
    ẢNH CHỤP: bell-01-dropdown.jpg chụp 10/12/2026 trên stg-admin (trang Products, tài
    khoản staging, 4 thông báo đều đã đọc). CÒN THIẾU: (1) một ảnh có chấm đỏ và dòng
-   chưa đọc; (2) đầu mục 5 — một thẻ bật lên ở góc dưới bên phải, khoanh đỏ. Cả hai cần
+   chưa đọc; (2) một thẻ bật lên ở góc dưới bên phải, khoanh đỏ. Cả hai cần
    một việc mới thật đến lúc đang mở Admin (ví dụ gửi một liên hệ test trên staging).
+
+   10/12/2026, theo yêu cầu của chị Thu ("quá hiển nhiên"): đã BỎ ba phần — bảng cách đọc
+   chuông (chấm đỏ, dòng chưa đọc, Mark all as read, Load more, 30 ngày), mục "Thẻ bật
+   lên ở góc dưới bên phải" và mục "Từ khó". Đừng thêm lại. Ảnh chuông chuyển lên đầu trang.
 
    Ghi nhận khi đọc code, không đưa lên trang:
    - Hàng chờ CV review không có thông báo (bỏ khỏi phạm vi ngày 04/12).
@@ -37,6 +41,14 @@ export const ADMIN_BELL_PAGE_DOCS: Record<string, PageDoc> = {
     story:
       'Là nhân viên dùng trang Admin, tôi muốn biết **chuông báo cho tôi những việc gì, ai được báo, bấm vào thì mở ra đâu**, và **tự test được từng loại thông báo**.',
     blocks: [
+      {
+        kind: 'shot',
+        src: '/shots/admin-bell/bell-01-dropdown.jpg',
+        where: 'Admin',
+        caption: 'Chuông nằm trên thanh đầu trang, bên trái tên tài khoản (khung đỏ nhỏ), và có ở **mọi trang** của Admin. Bấm chuông thì mở danh sách thông báo (khung đỏ lớn).',
+        note: 'Ảnh chụp ngày 10/12/2026 trên môi trường staging. Cả bốn thông báo trong ảnh đều **đã đọc**. Khi có thông báo chưa đọc, chuông có **chấm đỏ** và dòng đó có **nền xanh nhạt**.',
+      },
+
       /* ───────────────────────────────────────────────────────────────── */
       { kind: 'h', text: '1. Tóm lại' },
       {
@@ -65,37 +77,7 @@ export const ADMIN_BELL_PAGE_DOCS: Record<string, PageDoc> = {
       },
 
       /* ───────────────────────────────────────────────────────────────── */
-      { kind: 'h', text: '2. Chuông nằm ở đâu, đọc thế nào' },
-      {
-        kind: 'shot',
-        src: '/shots/admin-bell/bell-01-dropdown.jpg',
-        where: 'Admin',
-        caption: 'Chuông nằm trên thanh đầu trang, bên trái tên tài khoản (khung đỏ nhỏ), và có ở **mọi trang** của Admin. Bấm chuông thì mở danh sách thông báo (khung đỏ lớn).',
-        note: 'Ảnh chụp ngày 10/12/2026 trên môi trường staging. Cả bốn thông báo trong ảnh đều **đã đọc**, nên chuông không có chấm đỏ và không dòng nào nền xanh.',
-      },
-      {
-        kind: 'table',
-        cols: ['Bạn thấy', 'Nghĩa là'],
-        rows: [
-          ['**Chấm đỏ** trên chuông', 'Có ít nhất một thông báo chưa đọc. Chuông chỉ hiện chấm, **không hiện số**'],
-          ['Dòng **nền xanh nhạt, chữ đậm**, có chấm xanh ở đầu', 'Thông báo chưa đọc'],
-          ['Dòng nền trắng, chữ thường', 'Thông báo đã đọc'],
-          ['Dòng chữ nhỏ bên dưới, ví dụ *5 minutes ago*', 'Thông báo đến cách đây bao lâu. Rê chuột vào để xem ngày giờ chính xác'],
-          ['Nút **Mark all as read**', 'Đánh dấu đã đọc toàn bộ. Chấm đỏ biến mất'],
-          ['Nút **Load more** ở cuối danh sách', 'Danh sách hiện 20 thông báo mới nhất. Bấm để xem 20 cái cũ hơn'],
-        ],
-      },
-      {
-        kind: 'list',
-        items: [
-          '**Bấm vào một thông báo:** thông báo thành đã đọc, và Admin mở đúng màn hình cần xử lý.',
-          'Mỗi người chỉ thấy thông báo **của riêng mình**. Bạn đọc một thông báo thì người khác vẫn thấy thông báo của họ là chưa đọc.',
-          'Thông báo **tự xoá sau 30 ngày**. Không có trang nào khác lưu lại danh sách này.',
-        ],
-      },
-
-      /* ───────────────────────────────────────────────────────────────── */
-      { kind: 'h', text: '3. Chuông báo những việc gì' },
+      { kind: 'h', text: '2. Chuông báo những việc gì' },
       {
         kind: 'table',
         heading: 'Việc mới ở bốn trang',
@@ -123,7 +105,7 @@ export const ADMIN_BELL_PAGE_DOCS: Record<string, PageDoc> = {
       },
 
       /* ───────────────────────────────────────────────────────────────── */
-      { kind: 'h', text: '4. Ai được báo' },
+      { kind: 'h', text: '3. Ai được báo' },
       {
         kind: 'p',
         text: 'Hệ thống không có danh sách “người phụ trách trang”. **Người phụ trách một trang là những người xem được danh sách của trang đó.** Quyền xem được cấp trong *Organisation → Roles & permissions*, ở ô **Read** của từng trang.',
@@ -150,23 +132,7 @@ export const ADMIN_BELL_PAGE_DOCS: Record<string, PageDoc> = {
       },
 
       /* ───────────────────────────────────────────────────────────────── */
-      { kind: 'h', text: '5. Thẻ bật lên ở góc dưới bên phải' },
-      {
-        kind: 'table',
-        cols: ['Câu hỏi', 'Trả lời'],
-        rows: [
-          ['Khi nào thẻ bật lên', 'Khi thông báo đến **trong lúc bạn đang mở Admin**'],
-          ['Thông báo đến lúc chưa mở Admin', '**Không bật thẻ.** Mở Admin lên sẽ thấy chấm đỏ, thông báo nằm sẵn trong chuông'],
-          ['Thẻ hiện bao lâu', '8 giây rồi tự tắt. Thông báo vẫn còn trong chuông, vẫn là chưa đọc'],
-          ['Bấm vào thẻ', 'Thông báo thành đã đọc, và mở đúng màn hình — giống bấm trong chuông'],
-          ['Nhiều thông báo đến cùng lúc', 'Từ 1 đến 3 cái: mỗi cái một thẻ. Từ 4 cái trở lên: **2 thẻ mới nhất**, và một thẻ thứ ba ghi *“N more new notification(s) in the bell”*'],
-          ['Độ trễ', 'Admin hỏi có gì mới **15 giây một lần**. Thẻ có thể đến chậm tối đa chừng đó'],
-          ['Đang xem tab khác của trình duyệt', 'Admin tạm ngừng hỏi. Quay lại tab Admin là hỏi ngay, và bật thẻ cho những gì đến trong lúc đó'],
-        ],
-      },
-
-      /* ───────────────────────────────────────────────────────────────── */
-      { kind: 'h', text: '6. Cách test' },
+      { kind: 'h', text: '4. Cách test' },
       {
         kind: 'list',
         heading: 'Chuẩn bị',
@@ -202,7 +168,7 @@ export const ADMIN_BELL_PAGE_DOCS: Record<string, PageDoc> = {
       },
 
       /* ───────────────────────────────────────────────────────────────── */
-      { kind: 'h', text: '7. Thấy thế này thì chưa phải lỗi' },
+      { kind: 'h', text: '5. Thấy thế này thì chưa phải lỗi' },
       {
         kind: 'table',
         cols: ['Thấy thế này', 'Vì sao'],
@@ -217,7 +183,7 @@ export const ADMIN_BELL_PAGE_DOCS: Record<string, PageDoc> = {
           ['Thẻ tắt rồi, không bấm kịp', 'Thông báo vẫn nằm trong chuông, vẫn là chưa đọc'],
           ['Giao lại một sign-up cho đúng người đang giữ nó, hoặc bỏ giao', 'Không ai được báo. Chỉ báo khi sign-up **đổi sang người khác**'],
           ['Nhận thông báo sign-up hoặc yêu cầu nhận công ty, nhưng mở trang không thấy dòng đó', 'Tài khoản của bạn chỉ xem được dữ liệu của team mình. Chuông báo mọi việc mới của trang, kể cả dòng nằm ngoài team'],
-          ['Không nhận được email nào cho các thông báo ở mục 3', 'Đúng. Các thông báo này chỉ hiện trên chuông'],
+          ['Không nhận được email nào cho các thông báo ở mục 2', 'Đúng. Các thông báo này chỉ hiện trên chuông'],
           ['Hàng chờ *CV review* có CV mới mà chuông không báo', 'Đúng. *CV review* không báo lên chuông'],
           ['Thông báo cũ biến mất', 'Thông báo tự xoá sau 30 ngày'],
           ['Gửi liên hệ qua email bị từ chối ở lần thứ 6 trong ngày', 'Mỗi email, mỗi máy gửi tối đa 5 liên hệ một ngày. Đổi email và mạng khác, hoặc chờ sang ngày'],
@@ -225,34 +191,16 @@ export const ADMIN_BELL_PAGE_DOCS: Record<string, PageDoc> = {
       },
 
       /* ───────────────────────────────────────────────────────────────── */
-      { kind: 'h', text: '8. Bạn cần làm gì tiếp' },
+      { kind: 'h', text: '6. Bạn cần làm gì tiếp' },
       {
         kind: 'list',
         items: [
-          'Chạy 12 bước ở mục 6 trên môi trường test.',
-          'Bước nào ra kết quả khác cột *Kết quả đúng*, và không nằm trong bảng mục 7: ghi lại **số bước**, **tài khoản đang dùng**, **giờ xảy ra**, kèm ảnh chụp màn hình, rồi gửi cho đội dự án.',
+          'Chạy 12 bước ở mục 4 trên môi trường test.',
+          'Bước nào ra kết quả khác cột *Kết quả đúng*, và không nằm trong bảng mục 5: ghi lại **số bước**, **tài khoản đang dùng**, **giờ xảy ra**, kèm ảnh chụp màn hình, rồi gửi cho đội dự án.',
           'Soát lại *Organisation → Roles & permissions*: role nào đang tick **Read** ở *Sign-ups*, *Claim requests*, *Email inquiries* thì người giữ role đó sẽ nhận thông báo. Bỏ tick nếu không muốn họ nhận — lưu ý bỏ tick thì họ cũng không còn xem được trang đó.',
         ],
       },
 
-      /* ───────────────────────────────────────────────────────────────── */
-      { kind: 'h', text: '9. Từ khó' },
-      {
-        kind: 'table',
-        cols: ['Từ', 'Nghĩa'],
-        rows: [
-          ['Chuông', 'Biểu tượng cái chuông trên thanh đầu trang Admin, nơi chứa thông báo của riêng từng nhân viên'],
-          ['Thẻ bật lên', 'Ô thông báo nhỏ tự hiện ở góc dưới bên phải màn hình rồi tự tắt'],
-          ['Sign-up', 'Một yêu cầu đăng ký tài khoản do nhà tuyển dụng tự điền trên site công ty, chờ nhân viên Saramin xử lý'],
-          ['Free data', 'Danh sách công ty chưa có sales phụ trách'],
-          ['Yêu cầu nhận công ty (Claim request)', 'Sales xin được phụ trách một công ty trong Free data. Qua hai bước duyệt'],
-          ['Liên hệ qua email (Email inquiry)', 'Biểu mẫu để khách gửi câu hỏi cho Saramin ngay trên site'],
-          ['Product inquiry', 'Yêu cầu mua hàng khách gửi từ một trang sản phẩm trên site nhà tuyển dụng'],
-          ['Role', 'Vai trò của một tài khoản Admin, quyết định tài khoản đó xem và làm được gì'],
-          ['Read', 'Ô quyền “được xem” của một trang trong bảng Roles & permissions'],
-          ['PO (Purchase order)', 'Đơn hàng, tạo ra khi khách đồng ý một báo giá'],
-        ],
-      },
       { kind: 'p', text: 'Cập nhật 10/12/2026.' },
     ],
   },
