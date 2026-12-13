@@ -36,6 +36,7 @@ import { MAIN_SEARCH_PAGE_DOCS } from './pagedocs/job-display-main-search'
 import { PRODUCT_SERVICE_PAGE_DOCS, PRODUCT_SERVICE_MODULE_DOCS } from './pagedocs/product-service'
 import { PRODUCT_EDIT_INVOICED_PAGE_DOCS } from './pagedocs/product-edit-after-invoice'
 import { ADMIN_BELL_PAGE_DOCS } from './pagedocs/admin-bell'
+import { RECRUITMENT_PRODUCT_SETTINGS_PAGE_DOCS } from './pagedocs/recruitment-product-settings'
 import { ONBOARDING_PAGE_DOCS } from './pagedocs/onboarding'
 import { RESUME_PAGE_DOCS, RESUME_MODULE_DOCS } from './pagedocs/resume'
 import { USERS_ORG_PAGE_DOCS, USERS_ORG_MODULE_DOCS } from './pagedocs/users-org'
@@ -753,6 +754,7 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
   ...PRODUCT_SERVICE_PAGE_DOCS,
   ...PRODUCT_EDIT_INVOICED_PAGE_DOCS,
   ...ADMIN_BELL_PAGE_DOCS,
+  ...RECRUITMENT_PRODUCT_SETTINGS_PAGE_DOCS,
   ...ONBOARDING_PAGE_DOCS,
   ...RESUME_PAGE_DOCS,
   ...USERS_ORG_PAGE_DOCS,

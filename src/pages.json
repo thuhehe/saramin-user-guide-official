@@ -284,6 +284,16 @@
  },
  {
   "group": "Product settings",
+  "key": "recruitment-product-settings",
+  "label": "Recruitment product settings",
+  "path": "/system/recruitment-product-settings",
+  "perm": "product:read",
+  "flag": "",
+  "what": "Nơi sửa nội dung 4 trang bán sản phẩm trên website nhà tuyển dụng: **giá bán, tên, mô tả, nhãn, hình** và lưu ý. Trang này hướng dẫn sửa từng việc, từng bước.",
+  "sub": []
+ },
+ {
+  "group": "Product settings",
   "key": "product-ladder",
   "label": "Posting ladder",
   "path": "/system/product-ladder",
