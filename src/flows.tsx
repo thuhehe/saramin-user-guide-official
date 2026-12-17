@@ -666,9 +666,9 @@ export function MdIndustriesFlow() {
 
 export function MdMissingSkillsFlow() {
   return (
-    <Frame label="Skills và Missing skills: từ CV được đọc tới CV được nhả" w={1200} h={486}>
-      <Premise title="SKILLS + MISSING SKILLS — kỹ năng trong CV thật mà danh mục chưa có">
-        Khi đọc CV, hệ thống so chữ tự do trong CV với danh sách kỹ năng và <tspan fontWeight={700} fill={INK}>alias</tspan>. Cái không khớp được đưa vào tab Missing skills để Admin duyệt.
+    <Frame label="Missing skills: từ chữ trong CV tới kỹ năng trên CV" w={1200} h={548}>
+      <Premise title="MISSING SKILLS — chữ trong CV mà danh mục Skills chưa có">
+        Ứng viên tải CV hoặc làm Onboarding → hệ thống so mục Kỹ năng với Skills và <tspan fontWeight={700} fill={INK}>alias</tspan>. Không khớp thì vào tab Missing skills chờ Admin duyệt.
       </Premise>
       <Box x={30} y={92} w={220} h={64} title="CV được đọc" />
       <Arrow d="M 250 124 L 308 124" />
@@ -676,20 +676,23 @@ export function MdMissingSkillsFlow() {
       <Arrow d="M 570 124 L 638 124" tone="brand" label="Có" lx={604} ly={116} />
       <Box x={640} y={92} w={530} h={64} title="Gắn kỹ năng vào CV" tone="money" />
       <Arrow d="M 440 156 L 440 208" label="Không" lx={452} ly={186} anchor="start" />
-      <Box x={310} y={210} w={260} h={80} title="Missing skills" sub="kèm số CV có kỹ năng đó" sub2="và số CV đang bị giữ" />
+      <Box x={310} y={210} w={260} h={80} title="Missing skills" sub="xếp theo số CV giảm dần" sub2="dòng giống câu mô tả tự ẩn" />
       <Arrow d="M 570 250 L 638 250" />
-      <Box x={640} y={215} w={220} h={70} title="Admin Approve" sub="sửa danh sách cách viết" tone="wait" />
-      <Arrow d="M 860 240 L 918 220" tone="brand" />
-      <Arrow d="M 860 260 L 918 272" tone="brand" />
-      <Box x={920} y={198} w={250} h={44} title="Thêm alias" sub="của kỹ năng có sẵn" />
-      <Box x={920} y={250} w={250} h={44} title="Tạo kỹ năng mới" />
-      <path d="M 1170 220 L 1180 220 L 1180 310 L 1045 310" fill="none" stroke={BR} strokeWidth={1.8} />
-      <Arrow d="M 1045 294 L 1045 334" tone="brand" />
-      <Box x={310} y={336} w={860} h={80} title="Add and back-fill — trong cùng một lần" sub="gắn lại kỹ năng cho các CV liên quan · sàng lại các CV đó · nhả CV đang bị giữ nếu nay đã đủ điều kiện" sub2="thông báo: số alias thêm · số hồ sơ cập nhật · số CV được nhả" tone="brand" />
-      <Arrow d="M 310 376 L 252 376" tone="brand" />
-      <Box x={30} y={336} w={220} h={80} title="CV đủ điều kiện" sub="được nhả" tone="money" />
-      <rect x={14} y={436} width={1172} height={36} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
-      <text x={30} y={458} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>Chỉ Skills có alias. CV viết khác chính tả → thêm alias, <tspan fontWeight={700} fill={INK}>không tạo kỹ năng mới</tspan>. Duyệt có ghi Audit log (skill_gap.adopt).</text>
+      <Box x={640} y={215} w={220} h={70} title="Có phải kỹ năng?" sub="Admin xem chữ trong CV" tone="wait" />
+      <Arrow d="M 860 236 L 918 214" tone="brand" label="Approve" lx={884} ly={212} />
+      <Arrow d="M 860 262 L 918 272" tone="brand" />
+      <Box x={920} y={188} w={250} h={50} title="New skill" sub="chọn Type · đủ tên EN / VI" />
+      <Box x={920} y={250} w={250} h={48} title="Alias of …" sub="một kỹ năng đã có" />
+      <Arrow d="M 750 285 L 750 328" label="Ignore" lx={760} ly={312} anchor="start" />
+      <Box x={640} y={330} w={220} h={56} title="Ignored skills" sub="không hiện lại ở Missing skills" tone="side" />
+      <Arrow d="M 1045 298 L 1045 326" tone="brand" />
+      <Box x={920} y={328} w={250} h={56} title="Có ngay ở tab Skills" sub="kỹ năng hoặc alias mới" tone="brand" />
+      <Arrow d="M 1045 384 L 1045 412" tone="brand" />
+      <Box x={310} y={414} w={860} h={64} title="Gắn kỹ năng vào mọi CV có chữ đó — chạy nền" sub="không cần chờ · kỹ năng duyệt sau xếp hàng chạy tiếp · theo dõi ở thanh Updating CVs in the background" tone="brand" />
+      <Arrow d="M 310 446 L 252 446" tone="brand" />
+      <Box x={30} y={414} w={220} h={64} title="Talent pool tìm ra CV" sub="dần dần; chạy xong thì đủ" tone="money" />
+      <rect x={14} y={498} width={1172} height={36} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
+      <text x={30} y={520} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>Tên gần giống một kỹ năng đã có → <tspan fontWeight={700} fill={INK}>Alias</tspan>, không tạo kỹ năng mới. Một cách viết chỉ trỏ về một kỹ năng. Duyệt có ghi Audit log (skill_gap.adopt).</text>
     </Frame>
   )
 }

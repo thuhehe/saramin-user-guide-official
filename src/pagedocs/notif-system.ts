@@ -592,7 +592,7 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
     how: [
       'Chọn tab của danh mục cần sửa → tìm theo Code hoặc tên → *New …* hoặc sửa một dòng. Tab cây (Job taxonomy, Industries) thêm cấp con ngay trên dòng cha.',
       'Kỹ năng bị CV viết khác chính tả: mở dòng trên tab **Skills** → thêm **alias** (chỉ Skills có alias). Gộp 2 kỹ năng trùng nghĩa cũng dùng alias, **không xóa cái này rồi sửa tay cái kia**.',
-      'Tab **Missing skills**: đọc gợi ý → **Approve** → chọn *thêm alias* hoặc *tạo kỹ năng mới* → *Add and back-fill* → thông báo số alias thêm, số hồ sơ cập nhật, số CV được nhả.',
+      'Tab **Missing skills**: xem chữ có phải kỹ năng không → kiểm tra *What to add* (New skill / Alias of …) → với New skill chọn **Type** và đủ tên EN / VI → **Approve** từng dòng hoặc hàng loạt. Kỹ năng có ngay ở tab Skills; việc gắn vào CV **chạy nền** (§10).',
       'Sửa hàng loạt: **Import / Export** → tải file → sửa → tải lên → đọc bản **xem trước** (số dòng thêm / sửa / xóa / giữ nguyên) → *Apply*. File Excel tải về có sẵn một sheet **Hướng dẫn** ghi cách điền và cách Import / Export — đọc sheet đó trước khi sửa file.',
     ],
     watch: [
@@ -684,7 +684,7 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
           ['5', '**Contract types** (§7)', 'Loại hợp đồng', 'Form tin', 'Tin mất giá trị'],
           ['6', '**Benefits** (§8)', 'Phúc lợi của một tin', 'Form tin', 'Chữ đã lưu giữ nguyên, chỉ mất gợi ý'],
           ['7', '**Skills** (§9)', 'Kỹ năng, có tên KO và alias', 'Form tin, CV, đọc CV, sàng CV', 'Chỉ mất gợi ý'],
-          ['8', '**Missing skills** (§10)', 'Kỹ năng có trong CV thật nhưng danh mục chưa có', 'Duyệt để thêm vào Skills', '—'],
+          ['8', '**Missing skills** (§10)', 'Kỹ năng có trong CV thật nhưng danh mục chưa có. Dòng bị bỏ qua chuyển sang tab **Ignored skills**', 'Duyệt để thêm vào Skills', '—'],
           ['9', '**Company tags** (§11)', 'Thẻ công ty', 'Form *New company* của CRM', 'Chỉ mất gợi ý'],
           ['10', '**Company highlights** (§12)', '76 chip trong 12 nhóm, có ưu tiên', 'Dải so sánh trên trang công ty', 'Xóa được'],
           ['11', '**Countries** (§13)', 'Quốc gia', 'Ô quốc tịch / Country trên form công ty của CRM', 'Xóa được'],
@@ -882,6 +882,7 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
       },
       mdTab([
         ['Gồm', 'Kỹ năng, kèm **alias** (các cách viết khác của cùng một kỹ năng). Chỉ Skills có alias'],
+        ['Loại (Type)', 'Mỗi kỹ năng thuộc một loại: **Tool / Technology**, **Professional skill** hoặc **Soft skill**. Sửa được ở tab này; kỹ năng mới từ Missing skills chọn loại lúc duyệt (§10, bảng Bước 2)'],
         ['Đọc ở đâu', 'Form tin · CV · **đọc CV / sàng CV**: khi đọc CV, hệ thống so chữ tự do trong CV với danh sách kỹ năng và alias'],
         ['Bản ghi lưu', '**Chữ** — danh mục chỉ là gợi ý'],
         ['Tên', MD_VI_EN_KO],
@@ -902,29 +903,215 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
 
       { kind: 'h', text: '§10 · Missing skills' },
       {
-        kind: 'shot',
-        src: '/shots/system/master-data-missing-skills.jpg',
-        where: 'Admin',
-        caption: 'Tab **Missing skills**: kỹ năng có trong CV thật nhưng chưa có trong danh mục. Cột **What to add** là gợi ý của hệ thống — *Alias of …* hoặc *New skill* — và nút **Approve** ngay cạnh.',
-        note: 'Ảnh môi trường staging ngày 25/11/2026.',
+        kind: 'p',
+        text: 'Khi ứng viên tải CV lên hoặc làm Onboarding, hệ thống đọc mục Kỹ năng trong CV và so với danh mục **Skills** (§9), kể cả các alias. Chữ nào chưa khớp được đưa vào tab này để Admin duyệt.\n\nDuyệt xong, mọi CV có chữ đó được **gắn kỹ năng**: nhà tuyển dụng **tìm và lọc** được ứng viên theo kỹ năng này trong Talent pool, và ứng viên **thấy kỹ năng** trên Saramin CV của mình.',
       },
       {
         kind: 'table',
-        cols: ['Mục', 'Logic'],
+        heading: '10 · Tóm lại',
+        note: 'Đọc hết bảng này là đủ để duyệt. Các mục dưới đi theo đúng thứ tự trên.',
+        cols: ['Bước', 'Admin làm gì', 'Ra cái gì', 'Đọc chi tiết ở'],
         rows: [
-          ['**Gồm**', 'Kỹ năng **xuất hiện trong CV thật** (lấy từ CV đã đọc) mà danh mục Skills **chưa có**'],
-          ['**Mỗi dòng**', '**Số CV** có kỹ năng đó và **số CV đang bị giữ vì thiếu điều kiện**'],
-          ['**Approve**', '2 lựa chọn: thêm thành **alias** của một kỹ năng đã có, hoặc tạo **kỹ năng mới**'],
-          ['**Add and back-fill**', 'Trong **cùng một lần**: gắn lại kỹ năng cho các CV liên quan, **sàng lại** các CV đó, nhả các CV đang bị giữ nếu nay đã đủ điều kiện'],
-          ['**Thông báo**', 'Số alias thêm · số hồ sơ cập nhật · số CV được nhả'],
-          ['**Audit log**', 'Có — `skill_gap.adopt`'],
-          ['**Không có**', 'Thêm tay, kéo thả, Import / Export — tab này chỉ để duyệt'],
+          ['1', 'Xem chữ trong CV có phải kỹ năng không', 'Duyệt tiếp, hoặc **Ignore**', '10b, 10f'],
+          ['2', 'Kiểm tra cột *What to add*', '**New skill** hoặc **Alias of …** một kỹ năng đã có', '10c'],
+          ['3', 'Với New skill: chọn **Type**, kiểm tra tên EN / VI', 'Nút Approve của dòng sáng lên', '10c'],
+          ['4', '**Approve** từng dòng, hoặc tick nhiều dòng rồi duyệt một lần', 'Kỹ năng / alias có **ngay** ở tab Skills', '10c, 10d'],
+          ['5', 'Không cần làm gì: hệ thống gắn kỹ năng vào các CV', '**Chạy nền**; Talent pool tìm ra CV dần dần', '10e'],
         ],
       },
       {
         kind: 'diagram',
         id: 'md-missing-skills',
-        heading: 'Từ CV được đọc tới CV được nhả',
+        heading: 'Từ chữ trong CV tới kỹ năng trên CV',
+      },
+
+      /* 10a */
+      {
+        kind: 'shot',
+        src: '/shots/system/missing-skills/1-man-hinh-missing-skills.png',
+        where: 'Admin',
+        caption: 'Tab **Missing skills**. Từ trên xuống: banner tổng số kỹ năng chờ duyệt · banner vàng các dòng tự ẩn · thanh *Updating CVs in the background* · ô tìm kiếm · nút **Approve (n)** / **Ignore (n)** · bảng danh sách.',
+        note: 'Danh sách xếp theo **số CV giảm dần**: dòng ở trang đầu ảnh hưởng nhiều CV nhất, nên duyệt trước. Tên tài khoản Admin đã làm mờ.',
+      },
+      {
+        kind: 'table',
+        heading: '10a · Các phần trên màn hình',
+        cols: ['Phần', 'Ý nghĩa'],
+        rows: [
+          ['Banner xanh *“… skills appear in real CVs and are not in the catalogue”*', 'Tổng số kỹ năng đang chờ duyệt'],
+          ['Banner vàng *“… rows hidden — they look like sentences, not skills”*', 'Các dòng hệ thống **tự ẩn** vì giống câu mô tả hơn là kỹ năng. Bấm **Show them** để xem'],
+          ['Thanh *Updating CVs in the background*', 'Chỉ hiện khi đang gắn kỹ năng vào CV sau khi duyệt (10e)'],
+          ['Ô tìm kiếm', 'Tìm theo tên, hoặc theo cách viết khác'],
+          ['**Approve (n)** / **Ignore (n)**', 'Duyệt / bỏ qua các dòng đang tick'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Các cột của bảng',
+        note: 'Mỗi dòng là **một chữ** ứng viên ghi trong CV.',
+        cols: ['Cột', 'Ý nghĩa'],
+        rows: [
+          ['**Skill in the CV**', 'Chữ ứng viên ghi trong CV'],
+          ['**CVs**', 'Số CV có chữ này'],
+          ['**What to add**', 'Cách hệ thống gợi ý thêm: **New skill** (tạo kỹ năng mới) hoặc **Alias of …** (cách viết khác của một kỹ năng đã có). Bấm để đổi'],
+          ['**Name (EN / VI)**', 'Tên tiếng Anh và tiếng Việt của kỹ năng mới. Chỉ có ở dòng New skill'],
+          ['**Type**', 'Loại kỹ năng. Chỉ chọn ở dòng New skill; dòng Alias hiện mờ loại của kỹ năng đã có'],
+          ['**Other spellings**', 'Các cách viết khác của cùng chữ này trong CV (khác hoa thường, dấu cách, dấu chấm…). Được lưu làm **alias** khi duyệt'],
+          ['**Approve** / **Ignore**', 'Duyệt / bỏ qua riêng dòng này'],
+        ],
+      },
+
+      /* 10b */
+      {
+        kind: 'table',
+        heading: '10b · Trước khi duyệt: chữ này có phải kỹ năng không?',
+        note: 'Chỉ duyệt khi chữ là **việc một người biết làm**, hoặc **công cụ / công nghệ biết dùng**.',
+        cols: ['Loại chữ', 'Ví dụ', 'Làm gì'],
+        rows: [
+          ['Phần mềm, công cụ, công nghệ', 'Excel, Java, GitLab, AutoCAD', '**Approve**'],
+          ['Nghiệp vụ, chuyên môn, phương pháp', 'Payroll, Market Research, Agile', '**Approve**'],
+          ['Kỹ năng mềm', 'Teamwork, Communication, Leadership', '**Approve**'],
+          ['Ngoại ngữ', 'English, Tiếng Anh, Japanese', '**Ignore** — CV đã có mục Ngoại ngữ riêng'],
+          ['Chức danh, nghề', 'Kế toán viên, Sales Manager, Nurse', '**Ignore**'],
+          ['Chứng chỉ, bằng cấp', 'IELTS 7.0, PMP, CPA', '**Ignore**'],
+          ['Ngành, lĩnh vực', 'Banking, Retail', '**Ignore**'],
+          ['Tính cách, tính từ', 'Năng động, Chăm chỉ', '**Ignore**'],
+          ['Câu mô tả, chữ quá chung', 'Web, Design, *“có khả năng làm việc độc lập”*', '**Ignore**'],
+        ],
+      },
+
+      /* 10c */
+      {
+        kind: 'list',
+        heading: '10c · Duyệt từng dòng — Bước 1: kiểm tra What to add',
+        items: [
+          'Hệ thống tự gợi ý, nhưng **có thể sai**. Bấm ô *New skill ▾* / *Alias of … ▾* để đổi.',
+          '**Alias of an existing skill**: chữ này là cách viết khác của một kỹ năng đã có. Gõ để tìm kỹ năng đúng (theo tên EN, tên VI, hoặc cách viết khác). Ví dụ *Team work* → Alias of **Teamwork**; *My SQL* → Alias of **MySQL**.',
+          '**New skill**: kỹ năng chưa có trong danh mục, cần tạo mới.',
+          'Gặp tên **gần giống** một kỹ năng đã có (vd *Teamwork skills* khi danh mục đã có *Teamwork*): chọn **Alias of** kỹ năng đó, không tạo kỹ năng mới, để danh mục không có hai kỹ năng trùng nghĩa.',
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/system/missing-skills/2-chon-loai-ky-nang.png',
+        size: 'sm',
+        where: 'Admin',
+        caption: 'Ô **Type** của một dòng New skill: chọn một trong ba loại. Dòng chưa chọn có ô vàng **Select type** và chưa duyệt được.',
+      },
+      {
+        kind: 'table',
+        heading: 'Bước 2 · Với New skill: chọn Type',
+        cols: ['Type', 'Dùng cho', 'Ví dụ'],
+        rows: [
+          ['**Tool / Technology**', 'Phần mềm, ngôn ngữ lập trình, framework, nền tảng, thiết bị có tên riêng', 'Excel, JWT, GitLab, VS Code'],
+          ['**Professional skill**', 'Nghiệp vụ, kiến thức, phương pháp của một nghề', 'Payroll, Market Research, Agile'],
+          ['**Soft skill**', 'Kỹ năng làm việc với người khác, tự quản lý', 'Teamwork, Communication, Problem solving'],
+        ],
+      },
+      {
+        kind: 'list',
+        heading: 'Bước 3 · Với New skill: kiểm tra tên EN / VI',
+        items: [
+          'Hệ thống tự điền chữ trong CV vào đúng ô theo ngôn ngữ: chữ tiếng Anh vào ô **EN**, chữ tiếng Việt vào ô **VI**.',
+          '**Tool / Technology**: tên EN và VI giống nhau, hệ thống tự điền cả hai (vd *RESTful APIs* / *RESTful APIs*).',
+          '**Soft skill / Professional skill**: phải nhập tên còn thiếu. Ô thiếu có viền cam: **+ Add Vietnamese name** (vd *Teamwork skills* → “Kỹ năng làm việc nhóm”) hoặc **+ Add English name** (vd *Kỹ năng làm việc nhóm* → “Teamwork”). Dòng thiếu tên thì nút Approve mờ.',
+          'Có thể **sửa tên cho gọn và đúng chuẩn**: viết hoa đúng, bỏ dấu chấm thừa, bỏ chữ “skills” thừa. Sửa tên không làm CV hết khớp: chữ gốc trong CV vẫn được giữ làm alias.',
+          'Đổi Type từ Tool / Technology sang Soft / Professional thì tên ở ô còn lại **bị xoá** để nhập lại cho đúng.',
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/system/missing-skills/3-duyet-le-new-skill.png',
+        size: 'md',
+        where: 'Admin',
+        caption: 'Bước 4 · Bấm **Approve** trên dòng New skill: hộp *Add “…” to the catalogue* mở ra để xác nhận lần cuối. Kiểm tra **Add as**, **Name (EN)**, **Name (VI)**, **Type**. Ở *Spellings to register*, bấm ✕ để bỏ cách viết sai, hoặc gõ thêm rồi Enter. Xong bấm **Add & back-fill**.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/system/missing-skills/4-duyet-le-alias.png',
+        size: 'md',
+        where: 'Admin',
+        caption: 'Cùng hộp đó khi chọn **Alias of an existing skill**: chỉ cần kiểm tra kỹ năng đích (ở đây là *Teamwork*) và danh sách cách viết — không có tên hay Type để nhập. Bấm **Add & back-fill**.',
+        note: 'Bấm xong, hộp tự đóng và dòng rời khỏi danh sách. Kỹ năng hoặc alias có **ngay** ở tab Skills; việc gắn vào CV chạy nền (10e).',
+      },
+
+      /* 10d */
+      {
+        kind: 'list',
+        heading: '10d · Duyệt hàng loạt',
+        items: [
+          'Kiểm tra từng dòng như 10c (What to add, Type, tên EN / VI) ngay trên bảng.',
+          'Tick các dòng muốn duyệt, hoặc tick ô ở tiêu đề cột để chọn cả trang.',
+          'Bấm **Approve (n)**. Số trong ngoặc là số dòng **duyệt được** — dòng thiếu Type hoặc thiếu tên không được tính.',
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/system/missing-skills/6-duyet-hang-loat.png',
+        size: 'md',
+        where: 'Admin',
+        caption: 'Hộp *Approve … skills?* liệt kê từng dòng sẽ duyệt (Add as, Name EN, Name VI, số CV) và tổng số CV. Dòng chữ cam bên dưới là **các dòng bị bỏ qua kèm lý do** (vd *Solid: missing type*, *Logical thinking: missing Vietnamese name*). Bấm **Approve & back-fill**.',
+      },
+      {
+        kind: 'list',
+        items: [
+          'Duyệt hàng loạt dùng **đúng các cách viết đang hiện trên dòng**. Muốn bỏ bớt cách viết thì duyệt riêng dòng đó (10c).',
+          'Dòng bị bỏ qua **vẫn còn** trong danh sách: bổ sung Type / tên rồi duyệt tiếp.',
+          'Đóng hộp thoại trong lúc đang lưu: kỹ năng **đã lưu được giữ**, kỹ năng chưa lưu thì không được duyệt.',
+        ],
+      },
+
+      /* 10e */
+      {
+        kind: 'list',
+        heading: '10e · Gắn kỹ năng vào CV chạy nền',
+        items: [
+          'Sau khi duyệt, hệ thống tự gắn kỹ năng vào **mọi CV có chữ đó**, và việc này **chạy nền**.',
+          '**Không cần chờ.** Có thể duyệt tiếp, chuyển trang hoặc tắt trình duyệt; việc gắn vẫn chạy tiếp. Kỹ năng duyệt sau xếp hàng chạy tiếp theo.',
+          'Trong lúc chạy, Talent pool tìm ra **dần** các CV vừa được gắn; chạy xong thì tìm ra đủ. Thường mất vài phút, kỹ năng có nhiều CV thì lâu hơn.',
+          'Mọi Admin mở tab Missing skills đều thấy thanh tiến độ này.',
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/system/missing-skills/5-thanh-cap-nhat-cv-nen.png',
+        where: 'Admin',
+        caption: 'Thanh *Updating CVs in the background* sau khi bấm **Show details**: mỗi dòng một kỹ năng, kèm số CV đã gắn và trạng thái.',
+      },
+      {
+        kind: 'table',
+        cols: ['Hiển thị', 'Ý nghĩa'],
+        rows: [
+          ['*Teamwork ← Team work*', 'Kỹ năng trong danh mục ← chữ trong CV'],
+          ['*2.655/2.655 CVs · Done*', 'Đã gắn xong cho mọi CV'],
+          ['*0/2.671 CVs · 0%*', 'Đang chạy'],
+          ['*Queued*', 'Đang chờ tới lượt'],
+          ['Thanh đỏ + **Retry**', 'Có lỗi khi gắn. Hệ thống đã tự thử lại; bấm **Retry** để chạy tiếp từ chỗ dừng. Kỹ năng đã duyệt không mất, CV không bị gắn trùng'],
+          ['Thanh xanh *All background updates finished* + **Dismiss**', 'Đã xong hết. Bấm Dismiss để ẩn'],
+        ],
+      },
+
+      /* 10f */
+      {
+        kind: 'list',
+        heading: '10f · Bỏ qua (Ignore)',
+        items: [
+          'Từng dòng: bấm **Ignore** trên dòng. Hàng loạt: tick các dòng rồi bấm **Ignore (n)**.',
+          'Dòng chuyển sang tab **Ignored skills** (thông báo *“N moved to Ignored skills”*) và **không hiện lại** ở Missing skills.',
+        ],
+      },
+
+      /* 10g */
+      {
+        kind: 'table',
+        heading: '10g · Câu hỏi thường gặp',
+        cols: ['Câu hỏi', 'Trả lời'],
+        rows: [
+          ['Duyệt nhầm thì sao?', 'Vào tab **Skills** (§9) để sửa tên, sửa loại, hoặc gỡ cách viết sai khỏi kỹ năng'],
+          ['Sao nút Approve bị mờ?', 'Dòng New skill còn thiếu **Type** (ô vàng *Select type*) hoặc thiếu **tên EN / VI** (ô cam *+ Add … name*)'],
+          ['Một kỹ năng có tối đa bao nhiêu cách viết?', 'Không giới hạn'],
+          ['Cách viết đang thuộc một kỹ năng khác thì sao?', 'Hệ thống cảnh báo và **giữ cách viết đó ở kỹ năng cũ**, không thêm vào kỹ năng mới, để một cách viết không trỏ về hai kỹ năng. Muốn chuyển thì sửa ở tab Skills'],
+        ],
       },
 
       { kind: 'h', text: '§11 · Company tags' },

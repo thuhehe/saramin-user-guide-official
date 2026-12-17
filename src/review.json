@@ -1,4 +1,5 @@
 {
   "jobseeker-onboarding": "10/12: trang mới — Onboarding ứng viên từ sau bước đăng ký: câu hỏi đầu, tải và đọc CV, bước 1–5, tự tạo CV, trang Recommend job + popup, thoát giữa chừng, đổi ngôn ngữ. 21 ảnh STG (đã làm mờ thông tin cá nhân), 1 sơ đồ vẽ lại. Cũng đã xoá trang Onboarding job count (câu “hiện có N việc phù hợp”), dòng của nó trong Logic chung › Matching, và rule “Con số onboarding và trang tìm việc” trong Danh sách rules.",
-  "create-cv": "10/12: bảng Cách tính Total experience — dòng Onboarding đổi theo bước 3 mới (năm + tháng, fresher = 0 tháng, luồng tải CV cộng từ file)."
+  "create-cv": "10/12: bảng Cách tính Total experience — dòng Onboarding đổi theo bước 3 mới (năm + tháng, fresher = 0 tháng, luồng tải CV cộng từ file).",
+  "master-data": "17/12: viết lại §10 Missing skills theo hướng dẫn duyệt 16/12 — màn hình, chữ nào là kỹ năng, duyệt từng dòng (What to add, Type, tên EN / VI), duyệt hàng loạt, gắn vào CV chạy nền, Ignore, câu hỏi thường gặp. 6 ảnh mới, vẽ lại sơ đồ Missing skills. §9 thêm dòng Loại (Type); bảng tab §2 thêm Ignored skills; dòng hướng dẫn đầu trang đổi theo."
 }
