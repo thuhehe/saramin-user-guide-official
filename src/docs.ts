@@ -802,7 +802,7 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'table',
         cols: ['Ở đâu', 'Tên gọi', 'Địa chỉ'],
         rows: [
-          ['**Admin**', '**Content → Zones**', '`dev.admin-svn.topdev.asia/content/zones`'],
+          ['**Admin**', '**Content → Zones**', '`admin.saramin.vn/content/zones`'],
           ['**Site jobseeker**', 'trang zone', 'VN `/khu-tuyen-dung/<address>` · EN `/zones/<address>` · KO `/채용관/<address>`'],
           ['Ví dụ', '**MB Bank**', '`dev.svn.topdev.asia/khu-tuyen-dung/mb-bank`'],
           ['Ví dụ', '**Korean companies (NIPA)**', '`dev.svn.topdev.asia/khu-tuyen-dung/nipa`'],

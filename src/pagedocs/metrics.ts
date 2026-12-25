@@ -8,17 +8,28 @@ import type { PageDoc } from '../docs'
      trang ghi định nghĩa đã thống nhất (theo CV status), giống trang Applications §3.1.
    - New CVs per day: ghi chú dưới chart ghi "Deleted… CVs are left out", ngược quy tắc.
    - Revenue by job category thấp hơn tổng hoá đơn ISSUED ở Invoices (tháng 12: 70,200,000 ₫).
-   - Live postings so với số job Open ở trang Jobs (job ẩn, job chưa tới ngày đăng).
+   - S2: Live postings so với số job Open ở trang Jobs (job ẩn, job chưa tới ngày đăng) — chưa có
+     trả lời. (Đã đưa lên trang: không so card với trang Jobs ở cùng lúc — S7, đã xác nhận.)
    - Applications › New hiện luôn bằng Total applications — chờ định nghĩa.
-   - Applications › Waiting on employer đang tính cả đơn nhà tuyển dụng đã xem / Not this time.
+   - Applications › Waiting on employer (C1b): đã chốt "đơn đã gửi quá 7 ngày mà NTD chưa chuyển
+     bước; không tính Not this time; vẫn tính đơn đã xem còn ở Application Received", tooltip mới —
+     chờ deploy (card sẽ giảm khoảng 42). Production còn tính cả đơn đã từ chối.
+   - Applications › New (C1): ẩn khi lọc theo ngày, bỏ hẳn nếu không lọc cũng bằng Total — chờ
+     deploy, và anh Long chưa trả lời New hiện gì khi không lọc ngày.
+   - Ranking › New customer: quy tắc "không có hoá đơn > 0 ₫ trong 12 tháng" mới xác nhận cho card
+     Companies, chưa xác nhận cho Ranking [Đang xác minh] — không ghi quy tắc ở §9.
    - Mã ticket quy tắc gắn nhãn CV IT (SRM-2291) và SRM-2323.
    - Applications › New / Waiting on employer: đã chốt (ẩn New khi lọc theo ngày; Waiting bỏ đơn
      "Not this time") nhưng chưa deploy — chưa viết, giữ ngoài trang tới khi lên production.
-   - Free / Paid postings: ghi chú tháng 12/2026 trên chart (đã chốt, chưa deploy).
+   - Free / Paid postings: câu ghi chú cố định dưới chart (chỉ tháng 12/2026) — không trích, vì
+     chưa chắc đã lên production; trang chỉ ghi sự thật đã xác nhận (S3, S4, S5).
    - Ranking › Total sales activity: công thức theo số trên màn hình (Call + Social chat +
      Meeting × 10; chỉ tiêu không cộng Meeting) — chờ dev xác nhận.
    - Số liệu ngày 25/12 (Accounts 1,066,563…, Seats 4,610…, 16 PO…): ví dụ trong md, không đưa
      làm định nghĩa.
+
+   Cập nhật lần 3 (user-guide-admin (2).zip, SRM-2323): S3/S4/S5 lưu ý tháng 12, S6 kỳ trước,
+   S7 Live postings, thêm §13 Jobs và Companies (D1, G1) và dòng đối chiếu Companies.
 
    Cập nhật 25/12/2026 từ bản thứ hai (user-guide-admin (1).zip): thêm §9 Ranking, §10 Jobseeker
    users, §11 Company users, §12 Content và 3 dòng đối chiếu (tài khoản ứng viên, tài khoản
@@ -45,6 +56,8 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
       { label: 'Ranking', path: '/dashboards/ranking' },
       { label: 'Jobseeker users', path: '/users/jobseeker-users' },
       { label: 'Company users', path: '/users/company-users' },
+      { label: 'Jobs', path: '/recruitment/jobs' },
+      { label: 'Companies', path: '/crm/companies' },
     ],
     blocks: [
       { kind: 'h', text: '§1 · Tóm lại' },
@@ -64,6 +77,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           ['Jobseeker users', '5 card tài khoản ứng viên, cột CVs / Applied', '§10'],
           ['Company users', '7 card tài khoản nhà tuyển dụng, Invite expired', '§11'],
           ['Content', 'Lượt xem Notices & events, số job trong Collections, mục menu bị ẩn', '§12'],
+          ['Jobs và Companies', 'Card Open, no applicants; card khách New / Existing / Churn risk / Unassigned', '§13'],
         ],
       },
 
@@ -74,7 +88,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Quy tắc', 'Nội dung'],
         rows: [
           ['**Mốc ngày**', 'Mọi ngày tính theo **giờ Việt Nam (UTC+7)**. Mỗi chỉ số lọc theo **một** mốc riêng: ngày tạo / tải CV, ngày nộp đơn, ngày duyệt, ngày đăng job, hoặc ngày xuất hoá đơn. **Hai số dùng mốc ngày khác nhau thì không so trực tiếp được.**'],
-          ['**Kỳ trước** (*Previous period*)', 'Khoảng liền trước, **cùng độ dài** với kỳ đang chọn: 01/12–25/12 so với 01/11–25/11. **Change** = (kỳ này − kỳ trước) ÷ kỳ trước. Kỳ trước hiện “—” khi dữ liệu kỳ đó chưa đủ.'],
+          ['**Kỳ trước** (*Previous period*)', 'Khoảng liền trước, **cùng độ dài** với kỳ đang chọn: 01/12–25/12 so với 01/11–25/11. **Change** = (kỳ này − kỳ trước) ÷ kỳ trước. Kỳ trước thiếu dữ liệu — **dù chỉ vài ngày đầu** — thì **cả kỳ trước bị ẩn** (“—” hoặc *data incomplete*), không so một phần. Ví dụ chart job ghi từ 04/11/2026 nên kỳ 01/11–25/11 bị ẩn; từ tháng 01/2027 so với tháng 12/2026 mới đủ.'],
           ['**Cùng kỳ năm trước** (*Same period last year*)', 'Cùng ngày, cùng tháng của năm trước: 01/12/2026–25/12/2026 so với 01/12/2025–25/12/2025.'],
           ['**As of**', 'Thời điểm con số được đọc. Hai màn xem cách nhau vài phút có thể lệch vài đơn / CV vì dữ liệu mới vào — không phải lỗi.'],
           ['**CV đã xoá**', 'Dashboard và thẻ **New CVs** **vẫn đếm** CV bị xoá sau đó. Danh sách All Jobseeker CVs **ẩn** CV đã xoá, nên **thẻ = số dòng danh sách + số CV đã xoá**. Ngoại lệ: CV đã xoá mà còn đơn đang chờ duyệt thì vẫn hiện trong danh sách, kèm nhãn *Deleted*.'],
@@ -115,10 +129,10 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           [kw('**New CVs per day**', 'CV mới theo ngày, số CV mới'), 'Sales planning · Service › Main KPI · thẻ New CVs (All Jobseeker CVs)', 'CV tải lên + Saramin CV, theo **ngày tải lên / ngày tạo**; CV cũ theo ngày tạo gốc. Một file tải lên được chuyển thành Saramin CV chỉ đếm **1 lần**', 'Thẻ **New CVs** · Service › **CV status** (tổng) · **Saramin CV + Uploaded CV** · **Used to apply + Never used** · **IT + Non-IT**. Cao hơn số dòng All Jobseeker CVs **đúng bằng số CV đã xoá**'],
           [kw('**Applications — Job IT / Job Non-IT**', 'đơn IT, đơn Non-IT'), 'Sales planning · Service › Main KPI', 'Đơn chia theo nhãn IT của **job** (§2)', 'Job IT + Job Non-IT = Applications per day · cột Job IT / Job Non-IT trên Applications'],
           [kw('**New CVs — IT / Non-IT**', 'CV IT, CV Non-IT'), 'Sales planning · Service › Main KPI · dòng phụ thẻ New CVs', 'CV mới chia theo nhãn IT của CV (**version đầu tiên**)', 'IT + Non-IT = New CVs per day'],
-          [kw('**Live postings**', 'job đang mở, job đang đăng'), 'Sales planning', 'Job đang nhận hồ sơ **cuối mỗi ngày**. Live = Live paid + Live free + *Untiered* (job chưa xác định gói). Số trên thẻ là số **cuối ngày cuối cùng đã kết thúc** của kỳ (xem đến 25/12 thì là cuối ngày 24/12). Dữ liệu ghi từ **04/11/2026**', '—'],
-          [kw('**Applications per paid posting**', 'đơn trên mỗi job trả phí'), 'Sales planning', 'Số đơn trong ngày ÷ số job trả phí đang mở trong ngày. Thẻ: **trung bình các ngày** trong kỳ. Ngày không có job trả phí thì để trống', '—'],
-          [kw('**Live free / New free**', 'job miễn phí'), 'Sales planning › Free postings', '**Live free**: job miễn phí đang mở cuối ngày. **New free**: job bắt đầu lượt đăng miễn phí **đầu tiên** trong ngày. Thẻ: Live free của ngày cuối kỳ', '—'],
-          [kw('**Live paid / New paid**', 'job trả phí'), 'Sales planning › Paid postings', 'Như Live free / New free, cho job trả phí', 'Đầu tháng 12/2026 Live paid giảm mạnh vì job trả phí chuyển từ hệ thống cũ **hết hạn cùng lúc** — không phải doanh số giảm'],
+          [kw('**Live postings**', 'job đang mở, job đang đăng'), 'Sales planning', 'Job đang nhận hồ sơ **cuối mỗi ngày**. Live = Live paid + Live free + *Untiered* (job chưa xác định gói). Số trên thẻ là số **cuối ngày cuối cùng đã kết thúc** của kỳ (xem đến 25/12 thì là cuối ngày 24/12) — hôm nay chưa hết ngày nên chưa có số. Dữ liệu ghi từ **04/11/2026**', '**Không so** với số job Open trên trang Jobs ở cùng lúc: trang Jobs là số ngay lúc xem, thẻ là số cuối ngày hôm trước'],
+          [kw('**Applications per paid posting**', 'đơn trên mỗi job trả phí'), 'Sales planning', 'Số đơn trong ngày ÷ số job trả phí đang mở trong ngày. Thẻ: **trung bình các ngày** trong kỳ. Ngày không có job trả phí thì để trống', 'Đầu tháng 12/2026 rất thấp (0.06–0.4) rồi tăng lại 2–4.7, vì Live paid giảm đột ngột (xem Live paid)'],
+          [kw('**Live free / New free**', 'job miễn phí'), 'Sales planning › Free postings', '**Live free**: job miễn phí đang mở cuối ngày. **New free**: job bắt đầu lượt đăng miễn phí **đầu tiên** trong ngày. Thẻ: Live free của ngày cuối kỳ', '**Riêng tháng 12/2026:** job từ hệ thống cũ chuyển sang theo từng đợt tới **18/12**, nên Live free 01/12–17/12 **thấp hơn thực tế** (08/12 hiện 808, tính lại khoảng 2,540). **New free giảm mạnh từ 21/12** (150–310 xuống 5–37 mỗi ngày) vì sau đợt cuối chỉ còn job tạo trên hệ thống mới. Số cũ không tính lại'],
+          [kw('**Live paid / New paid**', 'job trả phí'), 'Sales planning › Paid postings', 'Như Live free / New free, cho job trả phí', '**Riêng tháng 12/2026:** Live paid giảm từ 1,406 (01/12) xuống 92 (09/12) vì **1,326 job trả phí từ hệ thống cũ hết hạn cùng lúc** trong 06–10/12, trong đó 1,289 job Top Job Unlimited. Không phải doanh số giảm. Số cũ không tính lại'],
           [kw('**Invoiced revenue (excl. VAT)**', 'doanh thu, doanh thu theo ngành'), 'Sales planning › Revenue by job category · cùng số ở KPI achievement (Sales) và Business results (Ranking)', 'Doanh thu xuất hoá đơn trong kỳ, **chưa VAT, sau chiết khấu**, theo **ngày xuất hoá đơn**. Mỗi hoá đơn **chia đều** cho các job post trong đơn hàng và danh mục của chúng (nhãn *Estimated*). Hoá đơn 0 ₫ không tính', 'KPI achievement (Sales) · Ranking › Business results'],
           [kw('**Unattributed**', 'doanh thu chưa gán danh mục'), 'Revenue by job category (dòng cuối)', 'Phần doanh thu không chia được vào danh mục nào', '—'],
           [kw('**Same period last year · ↑ / ↓ % · New**', 'cùng kỳ năm trước, tăng trưởng doanh thu'), 'Revenue by job category', 'Doanh thu cùng kỳ năm trước · tăng / giảm của từng danh mục so với cùng kỳ năm trước · **New** = năm trước danh mục đó không có doanh thu', '—'],
@@ -245,6 +259,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Doanh thu sales**', 'Ranking › Business results › Rev (All team) = tổng Rev của các thành viên', 'Khác Purchase Order: PO là đơn đặt hàng, Rev là hoá đơn đã xuất'],
           ['**Tài khoản ứng viên**', 'Jobseeker users › Accounts ≥ Active + Inactive + Deactivated', 'Phần chênh là tài khoản đã xoá / tự tắt (Deleted, Withdrawn)'],
           ['**Tài khoản nhà tuyển dụng**', 'Company users › Seats = Active + Invited + Cancelled + Disabled', 'Tab Deleted không tính vào Seats'],
+          ['**Công ty khách hàng**', 'CRM › Companies › New + Existing + Churn risk + Unassigned = tổng số công ty', '—'],
         ],
       },
       /* ── §9 ─────────────────────────────────────────────────────────────── */
@@ -259,7 +274,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           [kw('**Talk (minutes)** · **Social chat** · **Meeting**', 'phút đàm thoại, chat, gặp khách'), 'Ranking › Process index', 'Chỉ tiêu: Talk 30 phút / ngày và Social chat 15 / ngày, nhân ngày làm việc thực tế; Meeting **2 / tháng**, không nhân theo ngày. **%** = thực tế ÷ chỉ tiêu', '—'],
           [kw('**Day-offs** · **Working days** · **Days worked**', 'ngày nghỉ, ngày công'), 'Ranking (cột Day-offs), KPI targets', 'Working days: ngày làm việc của tháng. Days off: nhập tay, có thể lẻ 0.5. Days worked = Working days − Days off', 'Người có Working days = **N/A** chưa được nhập, nên **không có chỉ tiêu**'],
           [kw('**KPI Rev** · **Rev** · **Rev %**', 'chỉ tiêu doanh thu, doanh thu sales, tỷ lệ đạt'), 'Ranking › Business results', '**KPI Rev**: chỉ tiêu doanh thu cá nhân trong kỳ (*Revenue allocated* ở KPI targets). **Rev**: doanh thu đã xuất hoá đơn, chưa VAT. **Rev %** = Rev ÷ KPI Rev', 'Tổng Rev của mọi team = doanh thu hoá đơn trong kỳ (§3 · Revenue by job category). **Allocated** ở KPI targets = tổng KPI Rev của các thành viên; *Team commitment* là cam kết của cả team'],
-          [kw('**Billing revenue › Quantity** · **New customer**', 'số hoá đơn, khách hàng mới'), 'Ranking › Business results', '**Quantity**: số hoá đơn đã xuất trong kỳ. **New customer**: hoá đơn cho khách mới — công ty **không có hoá đơn > 0 ₫ nào trong 12 tháng trước đó**; có thì là khách cũ (Existing)', '—'],
+          [kw('**Billing revenue › Quantity** · **New customer**', 'số hoá đơn, khách hàng mới'), 'Ranking › Business results', '**Quantity**: số hoá đơn đã xuất trong kỳ. **New customer**: số hoá đơn cho khách mới', '—'],
           [kw('**Opportunities › Quantity** · **Proposal amount**', 'cơ hội bán hàng, báo giá, giá trị đề xuất'), 'Ranking › Business results', 'Số cơ hội bán hàng (báo giá) trong kỳ và tổng giá trị đề xuất. Ô **TOTAL** để chọn xem theo loại / trạng thái', '—'],
           [kw('**Purchase Order › Quantity** · **Amount (excl. VAT)**', 'PO, đơn đặt hàng'), 'Ranking › Purchase Order', 'Số đơn đặt hàng và tổng giá trị chưa VAT trong kỳ', 'Khác Billing revenue: PO là đơn đặt hàng, hoá đơn có thể xuất ở kỳ khác'],
         ],
@@ -297,6 +312,18 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           [kw('**Views**', 'lượt xem sự kiện, lượt xem thông báo'), 'Content › Notices & events (cột Views)', 'Số lượt xem bài trên Help center', '—'],
           [kw('**Pinned: n** · **Filters: n** · **Preview**', 'số job trong collection'), 'Content › Collections', '**Pinned: n**: collection chọn tay n job. **Filters: n**: collection lấy job theo n điều kiện. **Preview**: số job hiện có', 'Dòng bị gắn cờ trong Preview (job hết hạn / ẩn) **không hiện trên site**, nên site có thể ít hơn Preview'],
           [kw('**“x of y rows are hidden from the site”**', 'mục menu bị ẩn'), 'Content › Site navigation', 'Số mục menu đang tắt **Visible** trên tab đang xem', '—'],
+        ],
+      },
+
+      /* ── §13 ────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§13 · Jobs và Companies' },
+      {
+        kind: 'table',
+        cols: COLS,
+        rows: [
+          [kw('**Open, no applicants**', 'job chưa có đơn, job không có ứng viên'), 'Jobs (card *Overview*)', 'Job đang mở, **chưa có đơn nào**, và **đã đăng quá 7 ngày** (ghi chú *7+ days* trên card). Job mới đăng trong 7 ngày gần nhất không tính, vì chưa đủ thời gian để đánh giá', 'Card **thấp hơn** số job chưa có đơn trong danh sách; phần chênh là job mới đăng trong 7 ngày. Ví dụ 25/12/2026: card 1,315, danh sách 1,653'],
+          [kw('**New** · **Existing** · **Churn risk** · **Unassigned**', 'khách mới, khách cũ, khách sắp mất, công ty chưa có sales'), 'CRM › Companies (card)', '**Existing**: công ty có hoá đơn **trên 0 ₫ trong 12 tháng gần nhất**. **New, Existing, Churn risk** chỉ đếm công ty **đã có Sales phụ trách**. **Unassigned**: công ty chưa được gán Sales', 'New + Existing + Churn risk + Unassigned = tổng số công ty. Nếu tính cả công ty chưa có Sales thì New và Churn risk sẽ lớn hơn — card thấp hơn là đúng'],
+          [kw('**My customers**', 'khách của tôi'), 'CRM › Companies (card)', 'Công ty người đang đăng nhập phụ trách', 'Bằng **0** khi đăng nhập bằng tài khoản Admin dùng chung, vì tài khoản này không phụ trách công ty nào'],
         ],
       },
 

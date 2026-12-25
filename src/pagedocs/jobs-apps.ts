@@ -116,7 +116,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Lọc, sắp xếp, thao tác',
         items: [
           '**Ô tìm kiếm** khớp tiêu đề, mã tin và tên công ty. Lọc ngay trên **đầu cột** (tiêu đề, Job ID, công ty, ngành, product, người tạo, exposure, job type, địa điểm, loại khách) và theo **Created between**. Sắp xếp: *Newest · Most viewed · Most applied · Most saved · Expiring soon*.',
-          'Nút **Overview** mở bốn ô: *Expiring · 7 days* (cuộc gọi gia hạn) · *Open, no applicants* (live 7+ ngày mà chưa ai nộp — tin không hiệu quả) · *Applications · 7 days* · *Paid and running*.',
+          'Nút **Overview** mở bốn ô: *Expiring · 7 days* (cuộc gọi gia hạn) · *Open, no applicants* (live 7+ ngày mà chưa ai nộp — job không hiệu quả; job mới đăng trong 7 ngày **không tính**, nên card thấp hơn số job chưa có đơn trong danh sách) · *Applications · 7 days* · *Paid and running*.',
           '**Chọn cột** để ẩn cột không cần. **Export** tải file Excel — file do server dựng, **không theo cột đang hiện**, và có thêm Package, Job type, Link job.',
           'Menu **⋮** ở mỗi dòng: **Edit** cho **mọi** trạng thái; dòng Open thêm **Show publicly / Hide from public** (công tắc Exposure) và **Close posting**. Đóng tin hỏi một lần: *“It will stop accepting applications and come off the public site immediately.”*',
           'Tick các dòng **Open** rồi bấm **Set expiry date (n)** để đặt **một ngày hết hạn cho nhiều tin**: tin hiện tới **hết ngày đó** (giờ Việt Nam) rồi tự đóng. Dòng nào không còn Open thì bị bỏ qua, thông báo nói rõ bao nhiêu.',

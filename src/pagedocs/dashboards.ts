@@ -12,7 +12,12 @@ import type { PageDoc } from '../docs'
    - New CVs per day: ghi chú trên chart nói "không tính CV đã xoá", nguyên tắc đã thống nhất
      là vẫn tính. Đang chờ dev — chưa viết dòng nào về CV đã xoá ở chart này.
    - Revenue by job category: tổng thấp hơn tổng hoá đơn ở Invoices (mục S0 xác minh số liệu).
-   Khi dev chốt hai điểm trên thì bổ sung vào §3 và §7 của Sales planning.
+   Khi dev chốt hai điểm trên thì bổ sung vào §3 và §8 của Sales planning.
+
+   25/12/2026 (user-guide-admin (2).zip, câu trả lời SRM-2323 của anh Long): thêm quy tắc kỳ trước
+   thiếu ngày thì ẩn cả kỳ, Live postings = cuối ngày đã kết thúc (không so với trang Jobs), khối
+   lưu ý tháng 12/2026 ở §7. Ranking › New customer chưa xác nhận quy tắc 12 tháng cho Ranking
+   (chỉ xác nhận cho card Companies) — bỏ quy tắc khỏi §3 của Ranking cho tới khi dev xác nhận.
 
    Ranking (call-ranking) viết 25/12/2026 từ user-guide-admin (1).zip, file 09, ảnh
    public/shots/ranking/. Cố ý KHÔNG đưa lên trang: công thức Total sales activity
@@ -111,7 +116,11 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Live postings**', 'Số job đang nhận hồ sơ **vào cuối mỗi ngày**.', 'Số của **ngày cuối kỳ đã kết thúc**. Đang xem đến 25/12 thì card hiện số cuối ngày 24/12 — hôm nay chưa hết ngày.'],
           ['**Applications per paid posting**', 'Số đơn trong ngày ÷ số job trả phí đang mở trong ngày. Ngày không có job trả phí nào thì để trống.', '**Trung bình cả kỳ**.'],
         ],
-        note: 'Dữ liệu job bắt đầu ghi từ **04/11/2026**. Kỳ trước rơi vào trước ngày đó thì hiện “—”, không phải 0.',
+        note: 'Dữ liệu job bắt đầu ghi từ **04/11/2026**. Kỳ trước thiếu dữ liệu — **dù chỉ vài ngày đầu** — thì **cả kỳ trước bị ẩn** (“—” hoặc *data incomplete*), không so một phần, và không phải 0. Vì vậy kỳ 01/11–25/11 bị ẩn dù có dữ liệu từ 04/11; từ tháng 01/2027 so với tháng 12/2026 mới đủ.',
+      },
+      {
+        kind: 'warn',
+        text: '**Đừng so card Live postings với số job Open trên trang Jobs ở cùng lúc.** Trang Jobs là số **ngay lúc xem**; card là số **cuối ngày hôm trước**. Hai số lệch nhau là đúng.',
       },
 
       { kind: 'h', text: '§7 · Free postings và Paid postings' },
@@ -124,6 +133,16 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
           ['**New free / New paid**', 'Job **bắt đầu lượt đăng miễn phí / trả phí đầu tiên** trong ngày. Gia hạn hay đăng lại không đếm lại.'],
         ],
         note: 'Số trên card là số job đang mở vào ngày cuối kỳ, giống Live postings (§6).',
+      },
+      {
+        kind: 'list',
+        heading: 'Riêng tháng 12/2026 — job chuyển từ hệ thống cũ làm hai chart này lệch, không phải lỗi',
+        items: [
+          '**Live free 01/12–17/12 thấp hơn thực tế.** Job từ hệ thống cũ được chuyển sang theo từng đợt tới **18/12/2026**, nên Live free nhảy lên mỗi khi có đợt mới. Ví dụ 08/12 hiện 808; tính lại thì khoảng 2,540.',
+          '**New free giảm mạnh từ 21/12** (từ 150–310 xuống 5–37 job mỗi ngày): sau đợt chuyển cuối chỉ còn job tạo trên hệ thống mới.',
+          '**Live paid giảm từ 1,406 (01/12) xuống 92 (09/12):** 1,326 job trả phí từ hệ thống cũ hết hạn cùng lúc trong 06–10/12/2026, trong đó 1,289 job Top Job Unlimited. Không phải doanh số giảm. Kéo theo **Applications per paid posting** (§6) đầu tháng rất thấp (0.06–0.4) rồi tăng lại 2–4.7.',
+          'Số cũ **không tính lại**. Từ tháng 01/2027 không còn ảnh hưởng này.',
+        ],
       },
 
       { kind: 'h', text: '§8 · Revenue by job category' },
@@ -359,7 +378,7 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Opportunities › Quantity**', 'Số cơ hội bán hàng (báo giá) trong kỳ. Ô **TOTAL** để chọn xem theo từng loại / trạng thái cơ hội.'],
           ['**Opportunities › Proposal amount**', 'Tổng giá trị đề xuất của các cơ hội đó.'],
           ['**Billing revenue › Quantity**', 'Số hoá đơn đã xuất trong kỳ.'],
-          ['**Billing revenue › New customer**', 'Số hoá đơn cho **khách mới**: công ty **không có hoá đơn > 0 ₫ nào trong 12 tháng trước đó**. Có thì là khách cũ (Existing).'],
+          ['**Billing revenue › New customer**', 'Số hoá đơn cho **khách mới**.'],
           ['**Billing revenue › Rev**', 'Doanh thu đã xuất hoá đơn, **chưa VAT**.'],
           ['**Billing revenue › Rev %**', 'Rev ÷ KPI Rev. Ví dụ 26,350,000 ÷ 98,656,433 = 26.71%.'],
         ],

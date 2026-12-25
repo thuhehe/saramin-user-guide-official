@@ -317,7 +317,7 @@ function Home({ onPick }: { onPick: (s: Sel) => void }) {
         <Fact k="Trang" v={String(ADMIN_PAGES.length)} />
         <Fact k="Nhóm" v={String(GROUP_ORDER.length)} />
         <Fact k="Trang con" v={String(ADMIN_PAGES.reduce((n, p) => n + p.sub.length, 0))} />
-        <Fact k="Console" v="dev.admin-svn.topdev.asia" href={adminUrl('/')} />
+        <Fact k="Console" v="admin.saramin.vn" href={adminUrl('/')} />
       </dl>
 
       <p className="mt-5 max-w-[74ch] text-[14.5px] leading-[1.7] text-ink/80">

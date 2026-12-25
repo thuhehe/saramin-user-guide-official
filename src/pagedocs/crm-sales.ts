@@ -88,7 +88,7 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'list',
         heading: 'Thanh công cụ trên đầu danh sách',
         items: [
-          '**Overview** — bật/tắt bốn thẻ số liệu cho cả sổ: *My customers* · *New* (đã thắng nhưng chưa phát sinh giao dịch — cuộc gọi onboarding) · *Churn risk* (12 tháng không có đơn mới) · *Unassigned* (Free data chưa ai giữ).',
+          '**Overview** — bật/tắt các thẻ số liệu cho cả sổ: *My customers* (công ty bạn phụ trách — bằng 0 với tài khoản Admin dùng chung) · *New* (đã thắng nhưng chưa phát sinh giao dịch — cuộc gọi onboarding) · *Existing* (có hoá đơn **trên 0 ₫ trong 12 tháng gần nhất**) · *Churn risk* (12 tháng không có đơn mới) · *Unassigned* (chưa gán Sales). **New, Existing, Churn risk chỉ đếm công ty đã có Sales phụ trách**; New + Existing + Churn risk + Unassigned = tổng số công ty (**Metrics dictionary** §13).',
           '**Bulk upload** — **khác nhau theo tab**, có chủ đích. Trên *Free data*: tải file .xlsx để **tạo** công ty mới; mọi dòng vào Free data không có owner, MST đã có trong hệ thống thì **bỏ qua, không ghi đè**; lỗi từng dòng báo theo số dòng (*No legal name · Invalid tax code · Tax code exists · Twice in this file*). Trên *Assigned*: file hai cột **Company ID + email sales** để **chuyển owner** cho công ty đã có — không tạo gì; ô email trống bị từ chối, **không** hiểu thành “trả về pool”.',
           'Cả hai upload đều **xem trước rồi mới ghi**: màn hình báo “N trên M dòng sẽ được tạo/gán, chưa có gì thay đổi” trước khi bấm áp dụng.',
           '**Export** (quyền `company:export`) xuất đúng tập đang lọc, cho cả ba tab.',

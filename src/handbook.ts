@@ -25,7 +25,7 @@ export interface SpecTable {
 }
 
 /** The deployed admin this handbook describes. Every deep link is built from it. */
-export const ADMIN_BASE = 'https://dev.admin-svn.topdev.asia'
+export const ADMIN_BASE = 'https://admin.saramin.vn'
 export const adminUrl = (path: string) => `${ADMIN_BASE}${path}`
 
 export type WfBlock =

@@ -7,7 +7,7 @@
  "cv-review": "19/11: thêm Waiting to scan vào §1.1, §1.4, §1.5, bộ lọc hàng đợi, Approve, Withdraw; bỏ hộp “chưa chốt” về chữ trên hộp Reject (§5). · 25/12: đổi tên trang thành All Jobseeker CVs (/recruitment/jobseeker-cvs); viết lại §2 theo màn production — 5 thẻ, 4 tab, cột, Waiting for scan trong hàng đợi, bộ lọc, trang chi tiết CV, Parsed data. 5 ảnh production; bỏ ảnh 4 thẻ cũ ở §3. · 25/12 (2): ghi chú CV cũ có thể để trống IT / Non-IT.",
  "talent-pool": "19/11: nhãn CV status trên Admin có thêm Waiting to scan. · 25/12: §2.1 5 thẻ theo kỳ Added to Talent pool + Filter data coverage; cột From old system, IT / Non-IT, Parsed by new Saramin; bộ lọc mới; §2.4b trang chi tiết CV + tab Unlocked by companies. 6 ảnh production. · 25/12 (2): bỏ ghi chú “đang tự hoàn” ở §2.5; ghi chú CV cũ có thể để trống IT / Non-IT.",
  "candidate-management": "19/11: thêm Waiting to scan vào các bảng trạng thái; Application Status 4 giá trị + tab Withdrawn; hồ sơ nộp lúc CV đang quét → đã chốt; sơ đồ ghi bóc tách ~15 giây (thay ~3 phút).",
- "dashboard-sales-planning": "25/12: viết mới cả trang theo hướng dẫn Admin 25/12 — thanh công cụ, cách so kỳ, 6 chart (đơn, CV mới, IT / Non-IT, Live postings, Free / Paid, Revenue by job category). 5 ảnh production.",
+ "dashboard-sales-planning": "25/12: viết mới cả trang theo hướng dẫn Admin 25/12 — thanh công cụ, cách so kỳ, 6 chart (đơn, CV mới, IT / Non-IT, Live postings, Free / Paid, Revenue by job category). 5 ảnh production. · Bản 3: kỳ trước thiếu vài ngày thì ẩn cả kỳ; không so Live postings với trang Jobs; khối lưu ý riêng tháng 12/2026 (Live free, New free, Live paid).",
  "dashboard-service": "25/12: trang mới thay trang Product (dashboard đổi tên thành Service, /dashboards/service) — 6 tab Users, CV, Application, Main KPI, Jobs, Source Attribution. 10 ảnh production.",
  "notification-rules": "25/12: ảnh production; bảng Danh sách quy tắc (Type, Duplicate active rules, Required email); bảng Sửa một quy tắc (CC / BCC 3 lựa chọn, banner, mẫu tự chọn).",
  "notification-send": "25/12: ảnh production; Target có 4 kiểu (thêm Imported list); CC / BCC; ô VI / EN / KO và banner.",
@@ -18,8 +18,8 @@
  "delete-account-cv": "25/12: CO 11 chỉ cho công ty đã nhận đơn, CO 15 cho công ty đã mở khoá CV; công ty có cả hai nhận cả hai. Sơ đồ xoá tài khoản và dòng thời gian tách hai mũi tên CO 11 / CO 15.",
  "how-to-apply": "25/12: bảng ai được báo — xoá tài khoản gửi CO 11 (đã nhận đơn) và CO 15 (đã mở khoá CV).",
  "cv-talent-pool-guide": "25/12: bỏ ghi chú “hệ thống đang tự hoàn lượt” và việc chờ số 8 — đã chốt không hoàn. Test case CO-07 tách thành CO-07a (CO 11) và CO-07b (CO 15).",
- "metrics-dictionary": "25/12: trang mới — Từ điển chỉ số (Metrics dictionary): quy tắc chung, mọi chỉ số của Sales planning, Service, Applications, All Jobseeker CVs, Talent pool, và bảng đối chiếu các số phải bằng nhau. Các điểm còn chờ dev để ngoài trang. · Bản 2: thêm §9 Ranking, §10 Jobseeker users, §11 Company users, §12 Content và 3 dòng đối chiếu.",
- "call-ranking": "25/12: viết lại theo production — đường dẫn /dashboards/ranking, 3 tab Business results · Purchase Order · Process index, cách tính chỉ tiêu theo ngày làm việc thực tế, trang KPI targets; có ảnh.",
+ "metrics-dictionary": "25/12: trang mới — Từ điển chỉ số (Metrics dictionary): quy tắc chung, mọi chỉ số của Sales planning, Service, Applications, All Jobseeker CVs, Talent pool, và bảng đối chiếu các số phải bằng nhau. Các điểm còn chờ dev để ngoài trang. · Bản 2: thêm §9 Ranking, §10 Jobseeker users, §11 Company users, §12 Content và 3 dòng đối chiếu. · Bản 3 (SRM-2323): lưu ý tháng 12 cho Free / Paid postings, quy tắc kỳ trước, Live postings; thêm §13 Jobs và Companies; bỏ quy tắc New customer của Ranking (chưa xác nhận).",
+ "call-ranking": "25/12: viết lại theo production — đường dẫn /dashboards/ranking, 3 tab Business results · Purchase Order · Process index, cách tính chỉ tiêu theo ngày làm việc thực tế, trang KPI targets; có ảnh. · Bản 3: bỏ quy tắc 12 tháng của New customer (chưa xác nhận cho Ranking).",
  "company-users": "25/12: theo production — 7 card (thêm Cancelled), Group by company mặc định, Invite expired, lý do Invited lớn (tài khoản từ hệ thống cũ), quyền thứ 8 Edit company information; ảnh production.",
  "collections": "25/12: theo production — tên VI + EN bắt buộc (không cần KO), thêm Description 500 ký tự, ảnh production.",
  "zones": "25/12: theo production — banner 1920×600, giữ chữ trong 1260 px giữa, Banner link dùng chung mọi slide; ảnh production.",
@@ -32,5 +32,7 @@
  "inquiries": "25/12: theo production — cột tab List (thêm Reply), danh sách lý do liên hệ hiện tại, ảnh Settings.",
  "product-inquiries": "25/12: trang mới — Product inquiries: danh sách yêu cầu mua hàng và Settings của popup Purchase Inquiry.",
  "jobs-pages": "25/12: đổi “tin” → “job” trong toàn trang (giữ nguyên tên băng trên site).",
- "korea-global-pages": "25/12: đổi “tin” → “job” trong toàn trang."
+ "korea-global-pages": "25/12: đổi “tin” → “job” trong toàn trang.",
+ "jobs": "25/12: card Open, no applicants không tính job mới đăng 7 ngày — vì vậy thấp hơn danh sách.",
+ "companies": "25/12: card Existing (hoá đơn > 0 ₫ trong 12 tháng), New / Existing / Churn risk chỉ đếm công ty có Sales; My customers = 0 với tài khoản Admin dùng chung."
 }
