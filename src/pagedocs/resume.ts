@@ -604,9 +604,9 @@ export const RESUME_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Thẻ', 'Ý nghĩa'],
         rows: [
           ['**Overdue (24h+)**', 'CV chưa Qualified / Rejected quá 24 giờ: *Waiting for scan*, *Can’t read*, *Not enough information*. Mục tiêu luôn bằng 0.'],
-          ['**Decided**', 'Số CV đã có kết quả duyệt trong kỳ — tính theo **ngày duyệt**, không theo ngày tạo.'],
-          ['**Rejected**', 'Số CV bị từ chối / số CV đã duyệt trong kỳ (vd *8 / 90*).'],
-          ['**Avg time to decide**', 'Thời gian trung bình từ lúc CV vào hàng chờ đến lúc có kết quả. Con số cao vì CV từ hệ thống cũ chờ từ lâu và được duyệt muộn — không có nghĩa là CV mới chờ lâu.'],
+          ['**Decided**', 'Số **lượt duyệt** có kết quả trong kỳ, tính theo **ngày duyệt** (CV duyệt 2 lần đếm 2 lần). **Không so được** với tab Qualified / Rejected, vì danh sách lọc theo ngày tạo CV.'],
+          ['**Rejected**', 'Số lượt từ chối / số lượt duyệt trong kỳ (vd *8 / 90*), đếm như Decided.'],
+          ['**Avg time to decide**', 'Thời gian trung bình từ lúc CV vào hàng chờ (lúc **scan xong**, hoặc lúc **tải CV** nếu chưa từng scan) đến lúc có kết quả. Số tháng 12/2026 rất cao (khoảng 1,064 giờ) vì vài CV cũ chưa từng scan lấy ngày tạo bên hệ thống cũ làm mốc — không có nghĩa là CV mới chờ lâu (CV mới khoảng 35 giờ).'],
           ['**New CVs**', 'CV mới trong kỳ, so với kỳ trước, kèm IT / Non-IT và Saramin CV / Upload. **Tính cả CV đã bị xoá sau đó**.'],
         ],
       },
@@ -977,8 +977,8 @@ export const RESUME_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           ['**Searchable**', 'Số CV đang hiện cho NTD tìm (*Showing*) / tổng số CV trong kỳ. Ví dụ *836 / 922*'],
           ['**Needs a look**', 'CV trong kho cần Admin xem lại: *Not enough information*, *Can’t read*'],
-          ['**New**', 'Số CV được đưa vào kho trong kỳ'],
-          ['**Untouched 90+ days**', 'CV quá 90 ngày không được cập nhật'],
+          ['**New**', 'Số CV được đưa vào kho trong kỳ. Khi đã chọn kỳ ở ô Added thì danh sách cũng lọc theo kỳ đó, nên **New = All**'],
+          ['**Untouched 90+ days**', 'CV 90 ngày không được cập nhật, scan lại hay duyệt. Khi lọc kỳ ngắn hơn 90 ngày thì **luôn bằng 0**'],
           ['**Filter data coverage**', 'Tỷ lệ CV có dữ liệu cho từng bộ lọc NTD hay dùng — bấm **View 6 filters** (bên dưới)'],
         ],
       },

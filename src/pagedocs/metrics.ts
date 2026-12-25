@@ -6,7 +6,6 @@ import type { PageDoc } from '../docs'
    Cố ý KHÔNG đưa lên trang (theo quyết định 25/12 — các điểm còn chờ dev để ngoài trang):
    - Applications › Overdue (24h+): production còn đếm theo cách cũ (đơn chưa gửi quá 24 giờ);
      trang ghi định nghĩa đã thống nhất (theo CV status), giống trang Applications §3.1.
-   - New CVs per day: ghi chú dưới chart ghi "Deleted… CVs are left out", ngược quy tắc.
    - Revenue by job category thấp hơn tổng hoá đơn ISSUED ở Invoices (tháng 12: 70,200,000 ₫).
    - S2: Live postings so với số job Open ở trang Jobs (job ẩn, job chưa tới ngày đăng) — chưa có
      trả lời. (Đã đưa lên trang: không so card với trang Jobs ở cùng lúc — S7, đã xác nhận.)
@@ -28,12 +27,20 @@ import type { PageDoc } from '../docs'
    - Số liệu ngày 25/12 (Accounts 1,066,563…, Seats 4,610…, 16 PO…): ví dụ trong md, không đưa
      làm định nghĩa.
 
+   Cập nhật lần 4 (user-guide-update.zip, câu trả lời của Phong): nhãn IT lấy bản hiện tại khi
+   bản đầu chưa có nhãn, gắn nhãn CV cũ bằng AI; ghi chú CV đã xoá ở New CVs per day đã sửa;
+   CVs used to apply đã sửa; phễu Reached / Current; Decided và Rejected đếm lượt duyệt; mốc
+   Avg time to decide; Talent pool New = All khi lọc Added; Untouched 90+ days; Jobseeker users
+   Inactive → Unverified, Accounts = Active + Unverified + Deactivated + Deleted.
+   Không đưa lên: cách tính lại Avg time to decide [Đang xác minh] (loại CV cũ chưa từng scan,
+   hoặc chỉ tính CV mới); số 112 CV bị tính Non-IT trước khi sửa; 6 CV lệch trước khi sửa.
+
    Cập nhật lần 3 (user-guide-admin (2).zip, SRM-2323): S3/S4/S5 lưu ý tháng 12, S6 kỳ trước,
    S7 Live postings, thêm §13 Jobs và Companies (D1, G1) và dòng đối chiếu Companies.
 
    Cập nhật 25/12/2026 từ bản thứ hai (user-guide-admin (1).zip): thêm §9 Ranking, §10 Jobseeker
    users, §11 Company users, §12 Content và 3 dòng đối chiếu (tài khoản ứng viên, tài khoản
-   nhà tuyển dụng, doanh thu sales). Inactive = "chưa kích hoạt" (tooltip production).
+   nhà tuyển dụng, doanh thu sales). Inactive (nay là Unverified) = chưa xác minh.
    Khi dev chốt điểm nào thì thêm vào đúng dòng của nó. */
 
 const COLS = ['Chỉ số', 'Hiện ở', 'Định nghĩa · cách tính', 'Phải khớp với · chênh lệch đúng']
@@ -111,11 +118,11 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'table',
         heading: 'Nhãn IT / Non-IT',
-        note: 'CV và đơn mới được gắn nhãn ngay khi vào hệ thống; dữ liệu cũ đang được gắn dần. Trong lúc đó dòng cũ có thể để **trống** nhãn, và số IT / Non-IT trên dashboard **thay đổi dần**.',
+        note: 'CV và đơn mới được gắn nhãn ngay khi vào hệ thống. **CV cũ đang được gắn nhãn bằng AI**, theo thứ tự: Talent pool → CV từ 01/11/2025 → phần còn lại. CV chưa có nhãn đang tính là Non-IT, nên tỷ lệ IT hiện thấp (khoảng 6%) và **sẽ tăng dần** khi gắn xong. CV cũ không có thông tin nào thì để trống (“—”); không có nhóm hay bộ lọc “chưa có nhãn”.',
         cols: ['Nhãn', 'Căn cứ', 'Version nào'],
         rows: [
           ['**Job IT**', 'Job thuộc nhóm **IT Development & Data** trong **Master data › Job taxonomy** (§3). Còn lại là Job Non-IT', 'Nhãn của job **lúc ứng viên nộp**; không có thì nhãn **hiện tại**'],
-          ['**CV IT**', 'Theo quy tắc gắn nhãn IT của CV', 'Dashboard: **version đầu tiên** · danh sách All Jobseeker CVs / Talent pool: **version mới nhất**'],
+          ['**CV IT**', 'Theo quy tắc gắn nhãn IT của CV', 'Dashboard: **version đầu tiên**; version đầu chưa có nhãn thì lấy nhãn **version hiện tại** · danh sách All Jobseeker CVs / Talent pool: **version mới nhất**'],
         ],
       },
 
@@ -147,7 +154,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Tab Users',
         cols: COLS,
         rows: [
-          [kw('**Account status**', 'tài khoản ứng viên, Active, Unverified, Deactivated, Withdrawn, Deleted'), 'Service › Users', 'Tài khoản ứng viên **tạo trong kỳ**, theo trạng thái **hiện tại**. **Active** đang hoạt động · **Unverified** chưa xác thực · **Deactivated** Saramin khoá · **Withdrawn** ứng viên tự tắt, bật lại được · **Deleted** đã xoá — khôi phục được trong 72 giờ, sau đó chỉ còn bản ghi ẩn danh (**vẫn đếm**)', 'Tổng = **New accounts** (cùng kỳ) = Jobseeker users › **New this month** (khi chọn tháng này). Jobseeker users gọi nhóm này là **Inactive** (*chưa kích hoạt*) — cùng một nhóm với *Unverified* ở đây, không phải “lâu không hoạt động” (§10)'],
+          [kw('**Account status**', 'tài khoản ứng viên, Active, Unverified, Deactivated, Withdrawn, Deleted'), 'Service › Users', 'Tài khoản ứng viên **tạo trong kỳ**, theo trạng thái **hiện tại**. **Active** đang hoạt động · **Unverified** chưa xác thực · **Deactivated** Saramin khoá · **Withdrawn** ứng viên tự tắt, bật lại được · **Deleted** đã xoá — khôi phục được trong 72 giờ, sau đó chỉ còn bản ghi ẩn danh (**vẫn đếm**)', 'Tổng = **New accounts** (cùng kỳ) = Jobseeker users › **New this month** (khi chọn tháng này). Jobseeker users cũng gọi nhóm này là **Unverified** (trước 25/12/2026 ghi *Inactive*) (§10)'],
           [kw('**New accounts**', 'tài khoản mới, đăng ký mới, sign-ups'), 'Service › Users', 'Tài khoản ứng viên mới theo ngày / tuần / tháng, so với kỳ trước', 'Tổng Account status'],
           [kw('**Sign-up method**', 'cách đăng ký, Google, Facebook'), 'Service › Users', 'Tài khoản mới theo cách đăng ký: Email, Google, Facebook, LinkedIn, Apple. Tài khoản cũ suy ra từ cách đăng nhập', '—'],
           [kw('**Segments**', 'giới tính, phân nhóm ứng viên'), 'Service › Users', 'Tài khoản mới theo tiêu chí chọn (vd *Gender*), đặt *Active* cạnh *All accounts*', '—'],
@@ -161,16 +168,16 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           [kw('**CV status · Qualified rate · Silent leak**', 'trạng thái CV, tỷ lệ đạt, CV thiếu thông tin'), 'Service › CV', 'CV **tạo trong kỳ**, theo trạng thái **hiện tại**. **Qualified rate** = Qualified ÷ tổng. **Silent leak** = (Not enough information + Can’t read) ÷ tổng', 'Tổng = New CVs per day · từng trạng thái = số CV cùng trạng thái trên All Jobseeker CVs (cùng kỳ tạo CV, **cộng CV đã xoá**)'],
           [kw('**CV delivery** (*Sent / Not sent / Recalled*)', 'đơn đã gửi nhà tuyển dụng, đơn chưa gửi, thu hồi, Effective applications'), 'Service › CV', 'Đơn **nộp trong kỳ**, theo việc CV có tới được nhà tuyển dụng không. **Effective applications (sent)** = Sent. **Not sent** gồm đơn có CV đang chờ duyệt và đơn bị Saramin từ chối ở hệ thống cũ', 'Sent + Not sent + Recalled = Applications per day = Applications › Total applications'],
           [kw('**CV source** (*Saramin CV / Uploaded CV / % Uploaded*)', 'nguồn CV, CV tải lên, CV tạo trên site'), 'Service › CV', 'CV mới theo cách tạo: tạo trên site (**Saramin CV**) hoặc tải file lên (**Uploaded CV**)', 'Saramin CV + Uploaded CV = New CVs per day · dòng phụ thẻ New CVs'],
-          [kw('**CVs used to apply** (*Used to apply / Never used*)', 'CV đã dùng ứng tuyển, CV chưa dùng'), 'Service › CV', 'Trong số CV **tạo trong kỳ**, bao nhiêu CV đã được dùng nộp **ít nhất 1 lần**. Mỗi CV đếm 1 lần; đơn tính **đến hôm nay** (kể cả đơn nộp sau kỳ). Chia theo loại CV', 'Used to apply + Never used = New CVs'],
+          [kw('**CVs used to apply** (*Used to apply / Never used*)', 'CV đã dùng ứng tuyển, CV chưa dùng'), 'Service › CV', 'Trong số CV **tạo trong kỳ**, bao nhiêu CV đã được dùng nộp **ít nhất 1 lần**. Mỗi CV đếm 1 lần; đơn tính **đến hôm nay** (kể cả đơn nộp sau kỳ). Chia theo loại CV. Ví dụ tháng 12/2026: Uploaded 4,407 CV (3,193 đã dùng), Saramin CV 605 (217 đã dùng)', 'Used to apply + Never used = New CVs'],
         ],
       },
       {
         kind: 'table',
         heading: 'Tab Application',
-        note: 'Cả tab chỉ có dữ liệu **từ 21/12/2026** — ngày bắt đầu ghi các bước của đơn.',
+        note: 'Chế độ **Reached stage** chỉ có dữ liệu **từ 21/12/2026** — ngày bắt đầu ghi lịch sử chuyển bước; không bổ sung được dữ liệu trước đó, card ghi *Recorded since 21/12*. Chế độ **Current stage** có đủ dữ liệu cũ.',
         cols: COLS,
         rows: [
-          [kw('**Application funnel**', 'phễu ứng tuyển, Applied, Sent, Viewed, In Process, Final Acceptance, Failed'), 'Service › Application', 'Đơn **nộp trong kỳ** theo từng bước. **Reached stage**: đơn đã tới bước đó hoặc xa hơn, kể cả sau đó bị thu hồi, rút hoặc trượt. **Current stage**: bước hiện tại. **Failed**: đơn bị loại ở từng bước', '*Applied* nhỏ hơn Applications per day nếu kỳ bắt đầu trước 21/12/2026'],
+          [kw('**Application funnel**', 'phễu ứng tuyển, Applied, Sent, Viewed, In Process, Final Acceptance, Failed'), 'Service › Application', 'Đơn **nộp trong kỳ** theo từng bước. **Reached stage**: đơn đã tới bước đó hoặc xa hơn, kể cả sau đó bị thu hồi, rút hoặc trượt. **Current stage**: bước hiện tại. **Failed**: đơn bị loại ở từng bước', 'Ở chế độ Reached, *Applied* nhỏ hơn Applications per day nếu kỳ bắt đầu trước 21/12/2026 — đúng thiết kế'],
           [kw('**Stage conversion**', 'tỷ lệ chuyển đổi, tỷ lệ xem'), 'Service › Application', '**Sent rate** = Sent ÷ Applied · **View rate** = Viewed ÷ Sent · **Move-on rate** = In Process ÷ Viewed · **Acceptance rate** = Final Acceptance ÷ In Process · **Fail rate** = Failed ÷ Sent', '—'],
           [kw('**Time between steps**', 'thời gian tuyển, Avg time to hire, Hires, Avg Saramin check'), 'Service › Application', 'Trung bình (**Mean**) và trung vị (**Median**) giữa các bước. **Avg time to hire**: từ Sent tới Final Acceptance · **Hires**: số đơn tới Final Acceptance · **Avg Saramin check**: từ Applied tới Sent. Đơn chưa tới bước sau thì không tính', '—'],
         ],
@@ -219,10 +226,10 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
         cols: COLS,
         rows: [
           [kw('**Overdue (24h+)** — All Jobseeker CVs', 'CV quá hạn, CV tồn đọng, CV chờ duyệt lâu'), 'All Jobseeker CVs (thẻ)', 'CV **chưa Qualified / Rejected quá 24 giờ**: *Waiting for scan, Not enough information, Can’t read*', 'Số CV ở tab **Needs review** cùng kỳ, **trừ** CV vào hàng chờ chưa tới 24 giờ'],
-          [kw('**Decided**', 'CV đã duyệt'), 'All Jobseeker CVs (thẻ)', 'CV có kết quả duyệt (Qualified / Rejected) trong kỳ, theo **ngày duyệt**', 'Không so trực tiếp với tab Qualified / Rejected (lọc theo ngày tạo CV)'],
-          [kw('**Rejected** (*x / y*)', 'CV bị từ chối, tỷ lệ từ chối'), 'All Jobseeker CVs (thẻ)', 'CV bị từ chối ÷ CV đã duyệt trong kỳ, theo **ngày duyệt**', 'Khác tab Rejected (lọc theo ngày tạo CV)'],
-          [kw('**Avg time to decide**', 'thời gian duyệt CV'), 'All Jobseeker CVs (thẻ)', 'Trung bình từ lúc CV vào hàng chờ tới lúc có kết quả duyệt', 'Cao khi Admin duyệt CV cũ từ hệ thống cũ — chúng đã chờ rất lâu'],
-          [kw('**New CVs** (thẻ)', 'CV mới, tổng CV'), 'All Jobseeker CVs (thẻ)', 'CV mới trong kỳ, so kỳ trước, kèm IT · Non-IT và Saramin CV · Upload. Như New CVs per day — **có đếm CV đã xoá**', 'New CVs per day cùng kỳ · số dòng tab All **+ số CV đã xoá** trong kỳ'],
+          [kw('**Decided**', 'CV đã duyệt'), 'All Jobseeker CVs (thẻ)', 'Số **lượt duyệt** có kết quả (Qualified / Rejected) trong kỳ, theo **ngày duyệt**. Tính cả CV tải lên bất kỳ lúc nào (kể cả CV cũ); CV duyệt 2 lần đếm 2 lần', '**Không so được** với tab Qualified / Rejected (lọc theo ngày tạo CV) — ⓘ của card cũng ghi vậy'],
+          [kw('**Rejected** (*x / y*)', 'CV bị từ chối, tỷ lệ từ chối'), 'All Jobseeker CVs (thẻ)', 'Lượt từ chối ÷ lượt duyệt trong kỳ — đếm như **Decided**', 'Không so được với tab Rejected (lọc theo ngày tạo CV)'],
+          [kw('**Avg time to decide**', 'thời gian duyệt CV'), 'All Jobseeker CVs (thẻ)', 'Trung bình từ lúc CV vào hàng chờ tới lúc có kết quả duyệt. Mốc bắt đầu = lúc **scan xong**; CV chưa từng scan thì lúc **tải CV**. Tính cả CV từ hệ thống cũ', 'Cao khi duyệt CV cũ. Tháng 12/2026 (90 lượt, trung bình 1,064 giờ): CV mới 8 lượt, 35 giờ · CV cũ đã scan 73 lượt, 237 giờ · CV cũ chưa từng scan 9 lượt, 8,682 giờ (khoảng 1 năm), vì mốc là ngày tạo CV bên hệ thống cũ'],
+          [kw('**New CVs** (thẻ)', 'CV mới, tổng CV'), 'All Jobseeker CVs (thẻ)', 'CV mới trong kỳ, so kỳ trước, kèm IT · Non-IT và Saramin CV · Upload. Như New CVs per day — **có đếm CV đã xoá**', 'New CVs per day cùng kỳ · số dòng tab All **+ số CV đã xoá** trong kỳ (card và danh sách dùng chung một định nghĩa; ví dụ 25/12/2026: card 5,012, tab All 4,952)'],
         ],
       },
 
@@ -235,8 +242,8 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           [kw('**Searchable** (*x / y*)', 'CV tìm kiếm được, CV hiển thị cho nhà tuyển dụng'), 'Talent pool (thẻ)', 'CV đang hiện cho nhà tuyển dụng tìm (*CV search status = Showing*) ÷ tổng CV vào kho trong kỳ', '—'],
           [kw('**Needs a look**', 'CV cần xem lại trong kho'), 'Talent pool (thẻ)', 'CV trong kho cần Admin xem lại: *Not enough information, Can’t read*', '—'],
-          [kw('**New** — Talent pool', 'CV mới vào kho'), 'Talent pool (thẻ)', 'CV được đưa vào kho trong kỳ', '—'],
-          [kw('**Untouched 90+ days**', 'CV lâu không cập nhật'), 'Talent pool (thẻ)', 'CV trong kho quá 90 ngày không được cập nhật', 'Kỳ ngắn (vd tháng này) thường ra **0** — CV mới vào kho chưa đủ 90 ngày'],
+          [kw('**New** — Talent pool', 'CV mới vào kho'), 'Talent pool (thẻ)', 'CV được đưa vào kho trong kỳ', 'Khi đã chọn kỳ ở ô **Added**, danh sách cũng lọc theo kỳ đó, nên **New = All** — đúng thiết kế'],
+          [kw('**Untouched 90+ days**', 'CV lâu không cập nhật'), 'Talent pool (thẻ)', 'CV trong kho **90 ngày không được cập nhật, scan lại hay duyệt**', 'Kỳ ngắn hơn 90 ngày thì **luôn bằng 0**. Muốn xem thì chọn kỳ dài hơn 90 ngày'],
           [kw('**Filter data coverage**', 'độ phủ dữ liệu, tỷ lệ CV có dữ liệu lọc'), 'Talent pool (thẻ › *View 6 filters*)', 'Trong số CV tìm được, tỷ lệ CV có dữ liệu cho từng bộ lọc: *Job role · Industry · Location · Contract type · Salary · Nationality*. Tỷ lệ thấp = nhà tuyển dụng lọc theo tiêu chí đó sẽ bỏ sót nhiều CV', '—'],
           [kw('**Unlocks**', 'lượt mở khoá CV'), 'Talent pool (cột *Unlocks*, tab *Unlocked by companies* ở trang chi tiết)', 'Số lần nhà tuyển dụng đã mở khoá CV. **Active**: còn hạn xem · **Expired**: đã hết hạn', 'Saramin từ chối một CV đã được mở khoá: **không hoàn** lượt mở khoá'],
         ],
@@ -249,7 +256,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
         note: 'So **cùng kỳ, cùng thời điểm** (§2 · As of). Lệch nằm ngoài cột cuối mới là lỗi.',
         cols: ['Nhóm', 'Các số phải bằng nhau', 'Chênh lệch đúng'],
         rows: [
-          ['**Đơn ứng tuyển**', 'Applications › Total applications = Applications per day (Sales planning) = Applications per day (Main KPI) = CV delivery (Sent + Not sent + Recalled) = Job IT + Job Non-IT = tổng Applications by source', 'Tab Jobs › Applications nhỏ hơn (chỉ đơn vào job mới của kỳ). Application funnel nhỏ hơn nếu kỳ bắt đầu trước 21/12/2026'],
+          ['**Đơn ứng tuyển**', 'Applications › Total applications = Applications per day (Sales planning) = Applications per day (Main KPI) = CV delivery (Sent + Not sent + Recalled) = Job IT + Job Non-IT = tổng Applications by source', 'Tab Jobs › Applications nhỏ hơn (chỉ đơn vào job mới của kỳ). Application funnel (chế độ Reached) nhỏ hơn nếu kỳ bắt đầu trước 21/12/2026'],
           ['**CV mới**', 'Thẻ New CVs = New CVs per day (Sales planning, Main KPI) = CV status (tổng) = Saramin CV + Uploaded CV = IT + Non-IT = Used to apply + Never used', 'Danh sách All Jobseeker CVs thấp hơn **đúng bằng số CV đã xoá**'],
           ['**Tài khoản mới**', 'Service › New accounts = Account status (tổng) = Jobseeker users › New this month', '—'],
           ['**CV chờ duyệt**', 'Thẻ Overdue (All Jobseeker CVs) ≈ tab Needs review', 'Tab Needs review có thêm CV vào hàng chờ chưa tới 24 giờ'],
@@ -257,7 +264,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Đơn 7 ngày**', 'Jobs › Applications · 7 days = Applications (lọc 7 ngày gần nhất)', '—'],
           ['**Doanh thu**', 'Revenue by job category = KPI achievement (Sales) = Ranking › Business results', '—'],
           ['**Doanh thu sales**', 'Ranking › Business results › Rev (All team) = tổng Rev của các thành viên', 'Khác Purchase Order: PO là đơn đặt hàng, Rev là hoá đơn đã xuất'],
-          ['**Tài khoản ứng viên**', 'Jobseeker users › Accounts ≥ Active + Inactive + Deactivated', 'Phần chênh là tài khoản đã xoá / tự tắt (Deleted, Withdrawn)'],
+          ['**Tài khoản ứng viên**', 'Jobseeker users › Accounts = Active + Unverified + Deactivated + Deleted', 'Chưa có card Deleted, nên cộng 3 card sẽ thiếu đúng số tài khoản Deleted'],
           ['**Tài khoản nhà tuyển dụng**', 'Company users › Seats = Active + Invited + Cancelled + Disabled', 'Tab Deleted không tính vào Seats'],
           ['**Công ty khách hàng**', 'CRM › Companies › New + Existing + Churn risk + Unassigned = tổng số công ty', '—'],
         ],
@@ -286,7 +293,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'table',
         cols: COLS,
         rows: [
-          [kw('**Accounts** · **Active** · **Inactive** · **Deactivated** · **New this month**', 'tài khoản ứng viên, người tìm việc, chưa kích hoạt'), 'Jobseeker users (card)', 'Theo tooltip. **Accounts**: mọi tài khoản từ trước tới nay. **Active**: đăng nhập được. **Inactive**: **chưa kích hoạt** — chủ yếu là tài khoản chuyển từ hệ thống cũ chưa đăng nhập lại, một phần là tài khoản HQ tạo mà người dùng chưa mở thư mời. **Deactivated**: bị HQ khoá. **New this month**: tạo trong tháng này', 'New this month = Service › **New accounts** (kỳ tháng này). Inactive = nhóm **Unverified** trên Service. Accounts ≥ Active + Inactive + Deactivated (§8)'],
+          [kw('**Accounts** · **Active** · **Unverified** (trước đây: *Inactive*) · **Deactivated** · **New this month**', 'tài khoản ứng viên, người tìm việc, chưa xác thực, chưa kích hoạt, inactive'), 'Jobseeker users (card)', 'Theo tooltip. **Accounts**: mọi tài khoản từ trước tới nay. **Active**: đăng nhập được. **Unverified** (trước 25/12/2026 ghi *Inactive*): **chưa xác minh email hoặc số điện thoại** nên chưa đăng nhập được — chủ yếu là tài khoản chuyển từ hệ thống cũ chưa đăng nhập lại, một phần là tài khoản HQ tạo mà người dùng chưa mở thư mời. **Deactivated**: bị HQ khoá. **New this month**: tạo trong tháng này', 'New this month = Service › **New accounts** (kỳ tháng này). Unverified = nhóm **Unverified** trên Service. Accounts = Active + Unverified + Deactivated + Deleted; chưa có card Deleted nên cộng 3 card sẽ thiếu đúng số đó (§8)'],
           [kw('**CVs** · **Applied** (cột)', 'số CV của ứng viên, số đơn của ứng viên'), 'Jobseeker users (cột), trang chi tiết', '**CVs**: số CV của tài khoản. **Applied**: số đơn tài khoản đã nộp', 'Số dòng ở khối **CVs / resumes** và **Applications** trong trang chi tiết'],
         ],
       },

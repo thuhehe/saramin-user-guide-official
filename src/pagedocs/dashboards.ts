@@ -9,10 +9,12 @@ import type { PageDoc } from '../docs'
 
    Cố ý KHÔNG đưa lên trang (việc của ticket / dev, không phải hướng dẫn):
    - Mã ticket quy tắc gắn nhãn CV IT / Non-IT (SRM-2291) và câu "số có thể thay đổi".
-   - New CVs per day: ghi chú trên chart nói "không tính CV đã xoá", nguyên tắc đã thống nhất
-     là vẫn tính. Đang chờ dev — chưa viết dòng nào về CV đã xoá ở chart này.
    - Revenue by job category: tổng thấp hơn tổng hoá đơn ở Invoices (mục S0 xác minh số liệu).
-   Khi dev chốt hai điểm trên thì bổ sung vào §3 và §8 của Sales planning.
+   Khi dev chốt điểm trên thì bổ sung vào §8 của Sales planning.
+
+   25/12/2026 chiều (user-guide-update.zip, câu trả lời của Phong): Service › CVs used to apply có
+   số tháng 12; phễu Reached stage chỉ có dữ liệu từ 21/12, Current stage đủ dữ liệu cũ; nhóm
+   Unverified = chưa xác minh email / số điện thoại.
 
    25/12/2026 (user-guide-admin (2).zip, câu trả lời SRM-2323 của anh Long): thêm quy tắc kỳ trước
    thiếu ngày thì ẩn cả kỳ, Live postings = cuối ngày đã kết thúc (không so với trang Jobs), khối
@@ -206,7 +208,7 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Trạng thái', 'Nghĩa là'],
         rows: [
           ['**Active**', 'Đang hoạt động.'],
-          ['**Unverified**', 'Chưa xác thực.'],
+          ['**Unverified**', 'Chưa xác minh email hoặc số điện thoại nên chưa đăng nhập được. Trang Jobseeker users dùng cùng tên này.'],
           ['**Deactivated**', 'Saramin khoá tài khoản.'],
           ['**Withdrawn**', 'Ứng viên tự tắt tài khoản; bật lại được.'],
           ['**Deleted**', 'Tài khoản đã xoá. Khôi phục được trong **72 giờ**; sau đó dữ liệu cá nhân bị xoá, chỉ còn bản ghi ẩn danh — **vẫn được đếm**, nên số tài khoản mới của một kỳ đã qua không tụt đi.'],
@@ -230,7 +232,7 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Chart', 'Đếm cái gì'],
         rows: [
           ['**CV source**', 'CV mới chia theo cách tạo: **Saramin CV** (tạo trên site) và **Uploaded CV** (tải file lên). Cộng hai loại = **New CVs** ở Main KPI.'],
-          ['**CVs used to apply**', 'Trong số CV tạo trong kỳ, bao nhiêu CV đã được dùng nộp **ít nhất 1 lần**. Mỗi CV đếm 1 lần; số đơn tính **đến hôm nay**, nên con số của một kỳ cũ vẫn tăng dần. Chia theo loại CV, mỗi loại có tỷ lệ đã dùng / chưa dùng.'],
+          ['**CVs used to apply**', 'Trong số CV tạo trong kỳ, bao nhiêu CV đã được dùng nộp **ít nhất 1 lần**. Mỗi CV đếm 1 lần; số đơn tính **đến hôm nay**, nên con số của một kỳ cũ vẫn tăng dần. Chia theo loại CV, mỗi loại có tỷ lệ đã dùng / chưa dùng. Ví dụ tháng 12/2026: Uploaded 4,407 CV (3,193 đã dùng), Saramin CV 605 (217 đã dùng).'],
         ],
       },
 
@@ -238,7 +240,7 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
       shot('svc-3-application.jpg', 'Tab **Application**: **Application funnel** (trái, đang ở chế độ Reached stage), **Stage conversion** và **Time between steps** (phải). Ô **Job** ở góc trên phải để xem riêng một job.'),
       {
         kind: 'warn',
-        text: 'Tab này **chỉ có dữ liệu từ 21/12/2026** — ngày hệ thống bắt đầu ghi lại từng bước của đơn. Vì vậy số đơn ở đây **ít hơn Main KPI** với cùng kỳ; đó không phải lỗi.',
+        text: 'Chế độ **Reached stage** chỉ có dữ liệu **từ 21/12/2026** — ngày hệ thống bắt đầu ghi lịch sử chuyển bước, và không bổ sung được dữ liệu trước đó (card ghi *Recorded since 21/12*). Vì vậy với kỳ bắt đầu trước 21/12, số đơn ở chế độ này **ít hơn Main KPI**; đó là thiết kế, không phải lỗi. Chế độ **Current stage** có đủ dữ liệu cũ.',
       },
       {
         kind: 'list',
@@ -246,7 +248,7 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
         items: [
           'Các bước: **Applied → Sent to employer → Viewed by employer → In Process → Final Acceptance**.',
           '**Reached stage**: đếm đơn **đã từng tới** bước đó hoặc xa hơn, kể cả sau đó bị thu hồi, rút hoặc trượt. Dùng để xem phễu thật.',
-          '**Current stage**: đếm đơn theo bước **đang đứng**. Dùng để xem đơn đang đọng ở đâu.',
+          '**Current stage**: đếm đơn theo bước **đang đứng**, có đủ dữ liệu cũ. Dùng để xem đơn đang đọng ở đâu.',
           'Dòng đỏ **“failed here”** là số đơn bị loại ở bước đó.',
         ],
       },

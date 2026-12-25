@@ -13,6 +13,10 @@ import type { PageDoc, ModuleDoc } from '../docs'
  * (= chưa kích hoạt, phần lớn là tài khoản chuyển từ hệ thống cũ), đường dẫn
  * /users/jobseeker-users, khối Marketing consent và Talent Pool unlocks ở trang chi tiết,
  * Invited lớn do tài khoản NTD chuyển từ hệ thống cũ.
+ *
+ * 25/12/2026 chiều (user-guide-update.zip, Phong): nhãn Inactive đổi thành Unverified (chưa xác
+ * minh email / số điện thoại), giá trị server vẫn INACTIVE. Ảnh js-1 còn chụp nhãn cũ — giữ ảnh,
+ * ghi chú trên chú thích. Không có card Deleted (14 tài khoản lúc kiểm tra — không đưa số).
  */
 
 export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
@@ -20,13 +24,13 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
     logic: [
       '**Một trạng thái tài khoản quyết định mọi cánh cửa phía ứng viên**: đăng nhập được không, ứng tuyển được không, nhà tuyển dụng có tìm thấy họ không.',
       '**Một mã, một quy tắc kênh.** Mọi bước nhạy cảm — tạo tài khoản, đặt lại mật khẩu, xoá tài khoản — được xác nhận bằng **mã 6 số**. Lúc đăng ký mã **luôn đi qua Zalo tới số điện thoại**; quên mật khẩu và xoá tài khoản thì chọn được email.',
-      '**Tài khoản chỉ ra đời khi mã được nhập xong** — không có tài khoản “nửa vời”. Vì vậy **trạng thái đầu tiên một tài khoản từng có là Active**. Server vẫn có 4 giá trị (`ACTIVE` · `INACTIVE` · `DEACTIVATED` · `DELETED`) hiện thành 5 nhãn, nhưng đăng ký mới không còn sinh ra **Inactive** (`INACTIVE`, *chưa kích hoạt*): nhóm này **phần lớn là tài khoản chuyển từ hệ thống cũ chưa đăng nhập lại**, phần nhỏ là tài khoản HQ tạo bằng **Create** mà người dùng chưa mở thư mời.',
+      '**Tài khoản chỉ ra đời khi mã được nhập xong** — không có tài khoản “nửa vời”. Vì vậy **trạng thái đầu tiên một tài khoản từng có là Active**. Server vẫn có 4 giá trị (`ACTIVE` · `INACTIVE` · `DEACTIVATED` · `DELETED`) hiện thành 5 nhãn, nhưng đăng ký mới không còn sinh ra **Unverified** (`INACTIVE`, *chưa xác minh email hoặc số điện thoại*; trước 25/12/2026 nhãn ghi *Inactive*): nhóm này **phần lớn là tài khoản chuyển từ hệ thống cũ chưa đăng nhập lại**, phần nhỏ là tài khoản HQ tạo bằng **Create** mà người dùng chưa mở thư mời.',
       '**Deactivated là KHOÁ CỬA, không phải thùng rác** — hồ sơ còn nguyên, mở lại được. Khoá **không rút** đơn ứng tuyển (xem §4).',
       '**Delete là cánh cửa một chiều duy nhất.** Dữ liệu cá nhân bị huỷ **trong vòng 72 giờ**, email đã xác thực **không bao giờ dùng lại được**, và HQ chỉ khôi phục được **trước khi lần huỷ chạy**.',
       '**Phase 1:** xoá tài khoản **không rút đơn** — NTD vẫn mở được CV, kể cả CV đã unlock, nhưng **thông tin cá nhân bị ẩn**; ứng viên **không xoá được CV** (§5).',
     ],
     how: [
-      'Lọc theo tab trạng thái (**All · Active · Deactivated · Deleted · Inactive**), tìm theo tên, email hoặc số điện thoại; lọc thêm theo **cách đăng nhập** và **khoảng ngày tham gia**.',
+      'Lọc theo tab trạng thái (**All · Active · Deactivated · Deleted · Unverified**), tìm theo tên, email hoặc số điện thoại; lọc thêm theo **cách đăng nhập** và **khoảng ngày tham gia**.',
       'Mở một tài khoản để xem chi tiết — **lần mở được ghi audit** (`candidate.read`) kèm tên người thao tác.',
       'Tài khoản **Active** → **Deactivate** (lý do không bắt buộc, nhưng nên ghi) hoặc **gửi link đặt lại mật khẩu**.',
       'Tài khoản **Deactivated** hoặc **Withdrawn** → **Reactivate** từ trang chi tiết (với Withdrawn thì làm khi chính ứng viên yêu cầu).',
@@ -171,7 +175,7 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Nhãn', 'Giá trị server', 'Nghĩa', 'Ai đặt', 'Mở lại được?', 'Nhà tuyển dụng thấy gì'],
         rows: [
           ['**Active**', '`ACTIVE`', 'Dùng site bình thường — **trạng thái đầu tiên một tài khoản từng có**', 'Hệ thống, khi đăng ký hoàn tất', '—', 'Bình thường'],
-          ['**Inactive**', '`INACTIVE`', '**Chưa kích hoạt** — *không phải* “lâu không hoạt động”. Trên Dashboard Service nhóm này tên là **Unverified**', 'Phần lớn: **tài khoản chuyển từ hệ thống cũ** chưa đăng nhập lại. Phần nhỏ: tài khoản HQ tạo bằng **Create**. Đăng ký tự phục vụ không còn tạo ra nó', 'Ứng viên đăng nhập lại / hoàn tất qua link', '—'],
+          ['**Unverified** (trước 25/12/2026: *Inactive*)', '`INACTIVE`', '**Chưa xác minh** email hoặc số điện thoại nên chưa đăng nhập được — *không phải* “lâu không hoạt động”. Dashboard Service dùng cùng tên', 'Phần lớn: **tài khoản chuyển từ hệ thống cũ** chưa đăng nhập lại. Phần nhỏ: tài khoản HQ tạo bằng **Create**. Đăng ký tự phục vụ không còn tạo ra nó', 'Ứng viên đăng nhập lại / hoàn tất qua link', '—'],
           ['**Deactivated**', '`DEACTIVATED`', 'Cửa bị khoá. Không đăng nhập được; **hồ sơ còn nguyên**', 'HQ (khoá)', '**Có** — HQ mở lại', 'Đơn **ở nguyên** cột cũ, công ty không nhận thông báo; công ty đã mở khoá CV đọc bản lưu tại lúc khoá'],
           ['**Withdrawn**', '`DEACTIVATED`', 'Như trên, nhưng do chính ứng viên tạm dừng', 'Chính ứng viên', 'HQ mở lại **khi ứng viên yêu cầu**', 'Như trên'],
           ['**Deleted**', '`DELETED`', 'Kết thúc hẳn. Dữ liệu cá nhân bị huỷ trong 72 giờ', 'Ứng viên (kèm bằng chứng) — hoặc HQ', '**Chỉ HQ, chỉ khi lần huỷ chưa chạy**', 'Phase 1: đơn **không bị rút**, dòng hiện *“Tài khoản đã bị xóa”*, **không mở được CV**; CV đã unlock cũng không xem được (§5)'],
@@ -328,18 +332,18 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'shot',
         src: '/shots/users/js-1-danh-sach.jpg',
         where: 'Admin',
-        caption: 'Trang **Jobseeker users**: 5 card trên cùng (rê chuột vào ⓘ để xem giải thích), tab *All · Active · Deactivated · Deleted · Inactive*, ô tìm, bộ lọc cách đăng nhập, khoảng ngày tham gia, *Sort* và *Export Excel*.',
-        note: 'Ảnh production 25/12/2026. Tên, email và số điện thoại đã làm mờ.',
+        caption: 'Trang **Jobseeker users**: 5 card trên cùng (rê chuột vào ⓘ để xem giải thích), tab *All · Active · Deactivated · Deleted · Unverified*, ô tìm, bộ lọc cách đăng nhập, khoảng ngày tham gia, *Sort* và *Export Excel*.',
+        note: 'Ảnh production 25/12/2026, chụp trước khi card và tab *Inactive* đổi tên thành **Unverified**. Tên, email và số điện thoại đã làm mờ.',
       },
       {
         kind: 'table',
         heading: '6.1 Card tổng quan',
-        note: 'Định nghĩa và cách đối chiếu các số này: **Metrics dictionary** §10.',
+        note: 'Chưa có card **Deleted**, nên Active + Unverified + Deactivated thấp hơn Accounts đúng bằng số tài khoản đã xoá. Định nghĩa và cách đối chiếu các số này: **Metrics dictionary** §10.',
         cols: ['Card', 'Ý nghĩa (theo tooltip)'],
         rows: [
           ['**Accounts**', 'Toàn bộ tài khoản từ trước tới nay (*all time*).'],
           ['**Active**', 'Đăng nhập được (*can sign in*).'],
-          ['**Inactive**', '**Chưa kích hoạt** (*not activated yet*) — xem §3. Không có nghĩa là “lâu không hoạt động”.'],
+          ['**Unverified**', '**Chưa xác minh** email hoặc số điện thoại nên chưa đăng nhập được — xem §3. Trước 25/12/2026 card này tên *Inactive*. Không có nghĩa là “lâu không hoạt động”.'],
           ['**Deactivated**', 'Bị HQ khoá (*blocked by HQ*).'],
           ['**New this month**', 'Tạo trong tháng này (*joined this month*).'],
         ],
