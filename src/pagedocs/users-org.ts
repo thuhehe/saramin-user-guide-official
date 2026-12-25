@@ -6,6 +6,13 @@ import type { PageDoc, ModuleDoc } from '../docs'
  * Every claim re-checked on 08/10/2026 against origin/dev:
  *   saramin-vn-admin 45954108 · svn-be ee1db5ea9 · svn-web d8a43a11 (PR #633 merge).
  * Each entry is a full replacement for PAGE_DOCS[key]; existing text kept where still true.
+ *
+ * 25/12/2026: jobseeker-users §6 và company-users §1 / §3 / §6 đối chiếu với "Hướng dẫn sử dụng
+ * Admin" (user-guide-admin (1).zip, file 10 và 11), ảnh production 25/12/2026 trong
+ * public/shots/users/ (js-*, cu-*). Production thắng code cũ ở các điểm: nhãn Inactive
+ * (= chưa kích hoạt, phần lớn là tài khoản chuyển từ hệ thống cũ), đường dẫn
+ * /users/jobseeker-users, khối Marketing consent và Talent Pool unlocks ở trang chi tiết,
+ * Invited lớn do tài khoản NTD chuyển từ hệ thống cũ.
  */
 
 export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
@@ -13,13 +20,13 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
     logic: [
       '**Một trạng thái tài khoản quyết định mọi cánh cửa phía ứng viên**: đăng nhập được không, ứng tuyển được không, nhà tuyển dụng có tìm thấy họ không.',
       '**Một mã, một quy tắc kênh.** Mọi bước nhạy cảm — tạo tài khoản, đặt lại mật khẩu, xoá tài khoản — được xác nhận bằng **mã 6 số**. Lúc đăng ký mã **luôn đi qua Zalo tới số điện thoại**; quên mật khẩu và xoá tài khoản thì chọn được email.',
-      '**Tài khoản chỉ ra đời khi mã được nhập xong** — không có tài khoản “nửa vời”. Vì vậy **trạng thái đầu tiên một tài khoản từng có là Active**. Server vẫn có 4 giá trị (`ACTIVE` · `INACTIVE` · `DEACTIVATED` · `DELETED`) hiện thành 5 nhãn, nhưng *Chưa xác thực* (`INACTIVE`) giờ **chỉ còn sinh ra từ nút Create của HQ**.',
+      '**Tài khoản chỉ ra đời khi mã được nhập xong** — không có tài khoản “nửa vời”. Vì vậy **trạng thái đầu tiên một tài khoản từng có là Active**. Server vẫn có 4 giá trị (`ACTIVE` · `INACTIVE` · `DEACTIVATED` · `DELETED`) hiện thành 5 nhãn, nhưng đăng ký mới không còn sinh ra **Inactive** (`INACTIVE`, *chưa kích hoạt*): nhóm này **phần lớn là tài khoản chuyển từ hệ thống cũ chưa đăng nhập lại**, phần nhỏ là tài khoản HQ tạo bằng **Create** mà người dùng chưa mở thư mời.',
       '**Deactivated là KHOÁ CỬA, không phải thùng rác** — hồ sơ còn nguyên, mở lại được. Khoá **không rút** đơn ứng tuyển (xem §4).',
       '**Delete là cánh cửa một chiều duy nhất.** Dữ liệu cá nhân bị huỷ **trong vòng 72 giờ**, email đã xác thực **không bao giờ dùng lại được**, và HQ chỉ khôi phục được **trước khi lần huỷ chạy**.',
       '**Phase 1:** xoá tài khoản **không rút đơn** — NTD vẫn mở được CV, kể cả CV đã unlock, nhưng **thông tin cá nhân bị ẩn**; ứng viên **không xoá được CV** (§5).',
     ],
     how: [
-      'Lọc theo tab trạng thái (**All · Active · Deactivated · Deleted**), tìm theo email hoặc tên; lọc thêm theo **cách đăng nhập** và **khoảng ngày đăng ký**.',
+      'Lọc theo tab trạng thái (**All · Active · Deactivated · Deleted · Inactive**), tìm theo tên, email hoặc số điện thoại; lọc thêm theo **cách đăng nhập** và **khoảng ngày tham gia**.',
       'Mở một tài khoản để xem chi tiết — **lần mở được ghi audit** (`candidate.read`) kèm tên người thao tác.',
       'Tài khoản **Active** → **Deactivate** (lý do không bắt buộc, nhưng nên ghi) hoặc **gửi link đặt lại mật khẩu**.',
       'Tài khoản **Deactivated** hoặc **Withdrawn** → **Reactivate** từ trang chi tiết (với Withdrawn thì làm khi chính ứng viên yêu cầu).',
@@ -42,8 +49,8 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
           ['Jobseeker', 'Sign up · Sign in', '`/auth/sign-up` · `/auth/sign-in`', 'Tài khoản được tạo, xác thực và đăng nhập thế nào'],
           ['Jobseeker', 'Forgot password', '`/auth/forgot-password`', 'Lấy lại mật khẩu — và cách một tài khoản chỉ có social **có được** mật khẩu'],
           ['Jobseeker', 'Trung tâm hỗ trợ → tab Xoá tài khoản (cũng mở từ Account information)', '`/ho-tro/xoa-tai-khoan` (cũ: `/help/withdraw`)', 'Xoá tài khoản (vĩnh viễn) — quy tắc Phase 1 ở §5'],
-          ['Admin', 'Jobseeker users', '`/users/jobseekers`', 'Danh sách: tìm, trạng thái, thao tác hỗ trợ'],
-          ['Admin', 'Tab **Deleted** (trước là trang Deleted accounts)', '`/users/jobseekers?status=DELETED`', 'Hồ sơ các tài khoản đã kết thúc; khôi phục khi lần huỷ chưa chạy'],
+          ['Admin', 'Jobseeker users', '`/users/jobseeker-users`', 'Danh sách: tìm, trạng thái, thao tác hỗ trợ'],
+          ['Admin', 'Tab **Deleted** (trước là trang Deleted accounts)', '`/users/jobseeker-users?status=DELETED`', 'Hồ sơ các tài khoản đã kết thúc; khôi phục khi lần huỷ chưa chạy'],
         ],
       },
 
@@ -164,16 +171,11 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Nhãn', 'Giá trị server', 'Nghĩa', 'Ai đặt', 'Mở lại được?', 'Nhà tuyển dụng thấy gì'],
         rows: [
           ['**Active**', '`ACTIVE`', 'Dùng site bình thường — **trạng thái đầu tiên một tài khoản từng có**', 'Hệ thống, khi đăng ký hoàn tất', '—', 'Bình thường'],
-          ['**Chưa xác thực**', '`INACTIVE`', 'Tài khoản chưa có mật khẩu / chưa xác thực', '**Chỉ nút Create của HQ** — đăng ký tự phục vụ không còn tạo ra nó', 'Ứng viên hoàn tất qua link', '—'],
+          ['**Inactive**', '`INACTIVE`', '**Chưa kích hoạt** — *không phải* “lâu không hoạt động”. Trên Dashboard Service nhóm này tên là **Unverified**', 'Phần lớn: **tài khoản chuyển từ hệ thống cũ** chưa đăng nhập lại. Phần nhỏ: tài khoản HQ tạo bằng **Create**. Đăng ký tự phục vụ không còn tạo ra nó', 'Ứng viên đăng nhập lại / hoàn tất qua link', '—'],
           ['**Deactivated**', '`DEACTIVATED`', 'Cửa bị khoá. Không đăng nhập được; **hồ sơ còn nguyên**', 'HQ (khoá)', '**Có** — HQ mở lại', 'Đơn **ở nguyên** cột cũ, công ty không nhận thông báo; công ty đã mở khoá CV đọc bản lưu tại lúc khoá'],
           ['**Withdrawn**', '`DEACTIVATED`', 'Như trên, nhưng do chính ứng viên tạm dừng', 'Chính ứng viên', 'HQ mở lại **khi ứng viên yêu cầu**', 'Như trên'],
           ['**Deleted**', '`DELETED`', 'Kết thúc hẳn. Dữ liệu cá nhân bị huỷ trong 72 giờ', 'Ứng viên (kèm bằng chứng) — hoặc HQ', '**Chỉ HQ, chỉ khi lần huỷ chưa chạy**', 'Phase 1: đơn **không bị rút**, dòng hiện *“Tài khoản đã bị xóa”*, **không mở được CV**; CV đã unlock cũng không xem được (§5)'],
         ],
-      },
-      {
-        kind: 'open',
-        text:
-          '**Notion nói “ba trạng thái, không phải bốn”** và *Chưa xác thực* không còn ở đâu cả. Đúng với đăng ký tự phục vụ — nhưng `INACTIVE` **vẫn còn** trong `AccountStatus` và vẫn sinh ra khi HQ dùng **Create** (`POST /api/admin/candidates`, tạo tài khoản chưa có mật khẩu). Muốn đúng “ba trạng thái” thì phải bỏ nút Create hoặc cho nó tạo thẳng Active — cần client quyết.',
       },
 
       /* §4 */
@@ -230,6 +232,7 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Xoá tài khoản**', '✅ Có', 'Tài khoản bị vô hiệu hoá ngay; đơn ứng tuyển không bị rút; NTD vẫn mở được CV (đơn đã nộp, CV đã unlock hoặc đã lưu) nhưng thông tin cá nhân bị ẩn; NTD nhận email thông báo; dữ liệu cá nhân bị xoá vĩnh viễn sau 72 giờ'],
           ['**Xoá CV**', '❌ Không', 'Ẩn nút Delete. Ứng viên chỉ **Edit** CV — xem **Create CV**'],
           ['**Tắt hiển thị CV với NTD**', '✅ Có', 'NTD đã unlock: thấy CV đang bật nếu ứng viên còn bật 1 CV khác; tắt hết thì NTD đọc bản lưu tại lúc tắt — xem **Talent pool**'],
+          ['**Ẩn hồ sơ với công ty** (chặn công ty)', '✅ Có', 'Tối đa 50 công ty / website; công ty bị chặn không tìm thấy, không mở được CV trên Talent Pool và không được báo; vẫn ứng tuyển được — xem **Hide resume from companies**'],
         ],
       },
       {
@@ -261,7 +264,7 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Talent Pool**', 'Ứng viên hiển thị nếu đang bật CV', 'Ứng viên không còn trong kết quả tìm kiếm; **không mở khoá mới** được'],
           ['**CV NTD đã unlock**', 'NTD xem được CV', 'NTD vẫn mở **bản CV mới nhất**, thông tin cá nhân bị ẩn; lượt quota đã dùng **không hoàn** (đã chấp nhận)'],
           ['**CV NTD chỉ lưu, chưa unlock**', 'Tên và liên hệ bị che', 'Mở được như CV đã unlock — thông tin cá nhân bị ẩn, **không tốn credit**'],
-          ['**Thông báo cho NTD**', '—', '**CO 11**: hồ sơ ứng viên đã chuyển sang **ẩn định danh**; thông tin cá nhân ngừng hiển thị trên Saramin; bản CV công ty đã tải về trước đó không bị ảnh hưởng'],
+          ['**Thông báo cho NTD**', '—', '**CO 11** (công ty đã nhận đơn) và **CO 15** (công ty đã mở khoá CV): hồ sơ ứng viên đã chuyển sang **ẩn định danh**; thông tin cá nhân ngừng hiển thị trên Saramin; bản CV công ty đã tải về trước đó không bị ảnh hưởng'],
           ['**Dữ liệu cá nhân**', 'Lưu trữ', 'Xoá vĩnh viễn sau **72 giờ** kể từ lúc xác nhận'],
         ],
       },
@@ -271,7 +274,8 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Mã', 'Tên', 'Người nhận', 'Thời điểm'],
         rows: [
           ['**JS 8**', 'Xoá tài khoản thành công', 'Ứng viên', 'Ngay khi xác nhận xoá'],
-          ['**CO 11**', 'Ứng viên đã xoá tài khoản', 'Các công ty **đã nhận đơn** hoặc **đã mở khoá CV** của ứng viên', 'Ngay khi xác nhận xoá'],
+          ['**CO 11**', 'Ứng viên đã xoá tài khoản', 'Các công ty **đã nhận đơn** của ứng viên', 'Ngay khi xác nhận xoá'],
+          ['**CO 15**', 'Ứng viên đã xoá tài khoản – Kho ứng viên', 'Các công ty **đã mở khoá CV** của ứng viên trên Talent Pool. Công ty vừa nhận đơn vừa đã mở khoá nhận **cả CO 11 và CO 15**', 'Ngay khi xác nhận xoá'],
           ['—', '(không có)', '—', 'Thời điểm xoá dữ liệu sau 72 giờ: **không gửi email**'],
         ],
       },
@@ -312,20 +316,53 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
           ['Quay lại được?', 'Có — HQ mở lại', '**Chỉ HQ, chỉ khi lần huỷ chưa chạy**'],
           ['Đơn ứng tuyển', '**Không bị rút**; đơn đang chờ duyệt không được gửi đi', '**Không bị rút** — NTD mở CV đã nộp, thông tin cá nhân bị ẩn'],
           ['CV nhà tuyển dụng đã mở khoá', 'Đọc **bản lưu tại lúc khoá**', 'Vẫn mở được, **thông tin cá nhân bị ẩn**; quota không hoàn'],
-          ['Nhà tuyển dụng có được báo?', 'Không', '**CO 11** cho các công ty đã nhận đơn hoặc đã mở khoá CV'],
+          ['Nhà tuyển dụng có được báo?', 'Không', '**CO 11** cho các công ty đã nhận đơn, **CO 15** cho các công ty đã mở khoá CV'],
           ['Email gửi ứng viên', 'Dừng hết', 'Dừng ngay; chỉ gửi **JS 8**'],
           ['Email tài khoản', 'Vẫn là của tài khoản này', 'Giữ **mã băm**; không đăng ký lại được **nếu đã xác thực**'],
         ],
       },
 
       /* §6 */
-      { kind: 'h', text: '§6 · Admin (HQ)', path: '/users/jobseekers' },
+      { kind: 'h', text: '§6 · Admin (HQ)', path: '/users/jobseeker-users' },
       {
         kind: 'shot',
-        src: '/shots/users/jobseekers-list.jpg',
+        src: '/shots/users/js-1-danh-sach.jpg',
         where: 'Admin',
-        caption: 'Trang **Jobseeker users**: hàng **thẻ số liệu** trên cùng, dưới là **tab trạng thái** *All · Active · Deactivated · Deleted · Inactive*, rồi ô tìm, bộ lọc cách đăng nhập, khoảng ngày và *Export Excel*.',
-        note: 'Ảnh môi trường staging ngày 25/11/2026. Tên, email và số điện thoại ứng viên đã được thay bằng dữ liệu mẫu.',
+        caption: 'Trang **Jobseeker users**: 5 card trên cùng (rê chuột vào ⓘ để xem giải thích), tab *All · Active · Deactivated · Deleted · Inactive*, ô tìm, bộ lọc cách đăng nhập, khoảng ngày tham gia, *Sort* và *Export Excel*.',
+        note: 'Ảnh production 25/12/2026. Tên, email và số điện thoại đã làm mờ.',
+      },
+      {
+        kind: 'table',
+        heading: '6.1 Card tổng quan',
+        note: 'Định nghĩa và cách đối chiếu các số này: **Metrics dictionary** §10.',
+        cols: ['Card', 'Ý nghĩa (theo tooltip)'],
+        rows: [
+          ['**Accounts**', 'Toàn bộ tài khoản từ trước tới nay (*all time*).'],
+          ['**Active**', 'Đăng nhập được (*can sign in*).'],
+          ['**Inactive**', '**Chưa kích hoạt** (*not activated yet*) — xem §3. Không có nghĩa là “lâu không hoạt động”.'],
+          ['**Deactivated**', 'Bị HQ khoá (*blocked by HQ*).'],
+          ['**New this month**', 'Tạo trong tháng này (*joined this month*).'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '6.2 Các cột của danh sách',
+        cols: ['Cột', 'Nghĩa'],
+        rows: [
+          ['Jobseeker · Email', 'Tên và email đăng nhập'],
+          ['**Verified number**', 'Số điện thoại đã xác thực'],
+          ['**Legacy phone**', 'Số điện thoại mang từ hệ thống cũ (chưa xác thực trên hệ thống mới)'],
+          ['Sign-in methods', 'Email, Google, Facebook, LinkedIn, Apple'],
+          ['**CVs** · **Applied**', 'Số CV của tài khoản · số đơn đã nộp — khớp với số dòng ở khối *CVs / resumes* và *Applications* trong trang chi tiết'],
+          ['Status · Joined · Last activity', 'Trạng thái, ngày tham gia, lần hoạt động gần nhất'],
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/users/js-2-menu.jpg',
+        where: 'Admin',
+        caption: 'Menu ⋮ trên mỗi dòng: **View detail** (mở trang chi tiết) và **Deactivate** (khoá tài khoản).',
+        size: 'md',
       },
       {
         kind: 'table',
@@ -349,8 +386,8 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
       },
       {
         kind: 'table',
-        heading: '6.1 Jobseeker users — thao tác theo trạng thái',
-        note: 'Đầu trang có **5 thẻ số liệu**: Accounts · Active · Inactive · Deactivated · New this month. Ngoài ra còn **Create**, **Edit profile**, **Export** và **Resend verification**.',
+        heading: '6.3 Thao tác theo trạng thái',
+        note: 'Ngoài các nút dưới đây còn **Create**, **Edit profile**, **Export** và **Resend verification**.',
         cols: ['Trạng thái của dòng', 'Thao tác'],
         rows: [
           ['Active', '**Deactivate** (lý do không bắt buộc) · **Send password reset** · **Delete** (ở trang chi tiết)'],
@@ -359,19 +396,42 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
           ['Deleted', '**Restore** — chỉ bật khi lần huỷ chưa chạy (cần quyền `candidate:manage`)'],
         ],
       },
+      { kind: 'h', text: '§6.4 · Trang chi tiết tài khoản' },
       {
-        kind: 'p',
-        text:
-          '**Trang chi tiết** gồm: tài khoản và trạng thái, thẻ hồ sơ và nguyện vọng, **danh sách CV** (CV · trạng thái · có trong CV search không · số đơn · ngày thêm), và **các đơn ứng tuyển** (job · công ty · chặng · ngày nộp). **Lần mở trang chi tiết được ghi audit** với tên người thao tác.',
+        kind: 'shot',
+        src: '/shots/users/js-3-chi-tiet-a.jpg',
+        where: 'Admin',
+        caption: 'Phần trên trang chi tiết: tên, email, trạng thái và 3 nút **Send password reset · Deactivate · Delete**; Joined / Last activity; **Profile information** và **Work preference**, mỗi khối có nút **Edit**.',
       },
       {
-        kind: 'warn',
-        text:
-          'Notion mô tả **6 thẻ** (thêm Withdrawn, Deleted), lọc theo **nguồn đăng ký**, cột **số nhà tuyển dụng đã mở khoá** mỗi CV, và audit riêng cho việc **mở CV / bỏ che liên hệ**. Bản dựng: **5 thẻ** (có Inactive, không có Withdrawn / Deleted), **không** có bộ lọc nguồn đăng ký (backend có `signupSource` nhưng UI chưa dùng), **không** có số lượt mở khoá (nằm ở billing), và **không che email** — chỉ ghi audit khi mở trang chi tiết.',
+        kind: 'shot',
+        src: '/shots/users/js-4-chi-tiet-b.jpg',
+        where: 'Admin',
+        caption: 'Phần dưới: **Account status**, **Marketing consent**, **CVs / resumes**, **Blocked employers**, **Applications** và **Talent Pool unlocks**.',
       },
       {
         kind: 'table',
-        heading: '6.2 Tab Deleted — /users/jobseekers?status=DELETED',
+        cols: ['Khối', 'Có gì'],
+        rows: [
+          ['Đầu trang', 'Tên, email, trạng thái; **Send password reset** (gửi email đặt lại mật khẩu), **Deactivate**, **Delete**'],
+          ['Joined · Last activity', 'Ngày tham gia, lần hoạt động gần nhất'],
+          ['**Profile information** (Edit)', 'Full name, Email (login), Phone, Gender, Date of birth, Nationality, Current location, Photo'],
+          ['**Work preference** (Edit)', 'Job category › Job role, Location, Industry, Contract type, Monthly salary, Total work experience, Highest education'],
+          ['**Account status**', 'Trạng thái tài khoản hiện tại'],
+          ['**Marketing consent**', 'Có đồng ý nhận email / SMS quảng cáo không, lần cập nhật gần nhất và **nguồn** cập nhật'],
+          ['**CVs / resumes**', 'Mỗi CV: CV status, có bật **CV search** không, số đơn đã nộp bằng CV đó, ngày thêm'],
+          ['**Blocked employers (x / 50)**', 'Các nhà tuyển dụng ứng viên đã chặn, tối đa 50; chỉ xem — xem **Hide resume from companies**'],
+          ['**Applications**', 'Các đơn đã nộp: job, công ty, giai đoạn (stage), ngày nộp'],
+          ['**Talent Pool unlocks**', 'Các lần nhà tuyển dụng mở khoá CV của người này. Tab *All / Active / Expired*; cột công ty, CV, người mở, thời điểm mở, hạn xem, trạng thái'],
+        ],
+      },
+      {
+        kind: 'p',
+        text: '**Lần mở trang chi tiết được ghi audit** với tên người thao tác.',
+      },
+      {
+        kind: 'table',
+        heading: '6.5 Tab Deleted — /users/jobseeker-users?status=DELETED',
         note: 'Trước là trang riêng **Deleted accounts**; giờ `/users/deleted-accounts` **chuyển hướng** sang tab này. Ở danh sách đơn ứng tuyển khắp Admin, dòng của ứng viên đã xoá mang nhãn **Deleted account**.',
         cols: ['Cột', 'Nghĩa'],
         rows: [
@@ -401,7 +461,7 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'warn',
         text:
-          '**6.3 Những việc HQ không bao giờ làm.** **Không bao giờ xem hoặc đặt mật khẩu** — hành động duy nhất liên quan tới đăng nhập là **gửi link đặt lại**. **Không khôi phục được tài khoản đã huỷ** — sau lần huỷ không còn gì để khôi phục. Notion còn nói HQ **không sửa CV, hồ sơ hay nguyện vọng** — nhưng bản dựng **có** nút **Edit profile** (đi qua đúng kiểm tra của ứng viên, có audit).',
+          '**6.6 Những việc HQ không bao giờ làm.** **Không bao giờ xem hoặc đặt mật khẩu** — hành động duy nhất liên quan tới đăng nhập là **gửi link đặt lại**. **Không khôi phục được tài khoản đã huỷ** — sau lần huỷ không còn gì để khôi phục. Notion còn nói HQ **không sửa CV, hồ sơ hay nguyện vọng** — nhưng bản dựng **có** nút **Edit profile** (đi qua đúng kiểm tra của ứng viên, có audit).',
       },
 
       /* §7 */
@@ -432,7 +492,7 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
           ['HQ mở lại tài khoản đó', 'Về Active; công ty đã mở khoá thấy lại hồ sơ mới nhất'],
           ['Bỏ dở màn nhập mã giữa chừng', 'Không tạo gì; email chưa bị giữ; đăng ký lại từ form'],
           ['Ứng viên xoá, có một đơn đang chạy và một đơn bị loại (Phase 1)', 'Cả hai dòng **ở lại** bảng nhà tuyển dụng; CV mở được nhưng **thông tin cá nhân bị ẩn**, công ty không đổi cột được nữa; công ty nhận **CO 11**; ứng viên nhận **JS 8**; ứng viên rời Talent Pool ngay'],
-          ['Ứng viên xoá, có công ty đã unlock CV (Phase 1)', 'Công ty đó vẫn mở được CV, **thông tin cá nhân bị ẩn**; nhận **CO 11**; lượt quota **không hoàn**'],
+          ['Ứng viên xoá, có công ty đã unlock CV (Phase 1)', 'Công ty đó vẫn mở được CV, **thông tin cá nhân bị ẩn**; nhận **CO 15** (cộng **CO 11** nếu cũng đã nhận đơn); lượt quota **không hoàn**'],
           ['Ứng viên xoá, rồi chờ đủ 72 giờ (Phase 1)', 'Ứng viên **không nhận thêm email nào** sau JS 8 — kể cả lúc dữ liệu bị huỷ'],
           ['Đăng ký lại bằng email đã xoá (đã xác thực), và bằng biến thể Gmail có dấu chấm', 'Cả hai bị từ chối'],
           ['Đăng ký lại bằng email đã xoá chưa từng xác thực', 'Được phép'],
@@ -451,15 +511,15 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
   'company-users': {
     logic: [
       'Tài khoản đăng nhập của **phía khách hàng** (nhà tuyển dụng), xem xuyên suốt mọi công ty ở một chỗ. Khác hẳn tài khoản ứng viên (*Jobseeker users*) và tài khoản nhân viên Saramin (*Organisation → Users*).',
-      'Một dòng là **một chỗ ngồi (seat) — một tư cách thành viên trong một công ty**. Cùng một người làm cho hai công ty là **hai dòng**. Vì vậy hàng thẻ số liệu có riêng thẻ **Companies**: “1.248 seats” không có nghĩa là 1.248 người.',
+      'Một dòng là **một chỗ ngồi (seat) — một tư cách thành viên trong một công ty**. Cùng một người làm cho hai công ty là **hai dòng**. Vì vậy hàng card có riêng card **Companies**: số Seats không phải số người.',
       '**Đây không phải danh sách công ty thứ hai, và không phải nơi tạo người.** Không có nút *New user*, không có trang chi tiết: bấm một dòng là mở **hồ sơ công ty** (`/crm/companies/:id`) — tab *Users* ở đó mới là màn hình làm việc hằng ngày, và lời mời luôn phát ra từ đó.',
-      '**Trạng thái nằm trên hai trục.** *Active / Disabled* là của **chỗ ngồi** (tắt ở công ty này không đụng tới chỗ ngồi ở công ty khác). *Invited* là của **tài khoản** (đã mời, chưa đặt mật khẩu). *Deleted* là của **cả tài khoản** — mọi chỗ ngồi kết thúc cùng lúc.',
+      '**Trạng thái nằm trên hai trục.** *Active / Disabled* là của **chỗ ngồi** (tắt ở công ty này không đụng tới chỗ ngồi ở công ty khác). *Invited* là của **tài khoản** (đã mời, chưa đặt mật khẩu); *Cancelled* là lời mời bị huỷ trước khi người được mời đăng ký. *Deleted* là của **cả tài khoản** — mọi chỗ ngồi kết thúc cùng lúc.',
       '**Vai trò ở đây là vai trò của khách, không phải của Saramin.** Mỗi công ty có một vai trò *Super admin* cố định và các vai trò tự đặt; chúng **không bao giờ** cấp được quyền gì trên Admin.',
     ],
     how: [
-      'Tìm theo **tên, email hoặc tên công ty**; tab trạng thái **All · Active · Invited · Disabled** và tab riêng **Deleted**; bộ lọc **Company**, **Role** (chỉ bật **sau khi** chọn công ty) và **Joined** (khoảng ngày).',
+      'Tìm theo **tên, email hoặc tên công ty**; tab trạng thái **All · Active · Invited · Cancelled · Disabled** và tab riêng **Deleted**; bộ lọc **Company**, **Role** (chỉ bật **sau khi** chọn công ty) và **Joined** (khoảng ngày). Danh sách mặc định **gom theo công ty** (*Group by company*).',
       'Bấm một dòng → mở hồ sơ công ty, tab *Users*. Ở đó có thêm **Invite user**, **Reset password** và **trình sửa vai trò** của công ty.',
-      'Menu ⋮ trên dòng: **Change role** · **Resend invite** (chỉ dòng *Invited*) · **Disable access** / **Re-enable access** · **Delete account**. Mọi thao tác đều hỏi xác nhận và nói rõ cái giá.',
+      'Menu ⋮ trên dòng: **View detail** (mở hồ sơ công ty, tab *Users*) · **Change role** · **Resend invite** (dòng *Invited* / *Invite expired*) · **Disable access** / **Re-enable access** · **Delete account**. Mọi thao tác đều hỏi xác nhận và nói rõ cái giá.',
       'Nhân viên khách nghỉ việc → **Disable**, không xoá. Người đó muốn **xoá hẳn** dữ liệu của mình → họ tự xoá trên Company site, hoặc HQ dùng **Delete account**.',
       'Tab **Deleted** → **Restore account** khi lần huỷ dữ liệu chưa chạy; nút **Check email hold** (chỉ hiện ở tab này) tra một địa chỉ có đang bị giữ không.',
     ],
@@ -484,44 +544,64 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
         ],
       },
       {
+        kind: 'shot',
+        src: '/shots/users/cu-1-danh-sach.jpg',
+        where: 'Admin',
+        caption: 'Trang **Company users**: 7 card (rê chuột vào ⓘ để xem giải thích), tab trạng thái, danh sách **gom theo công ty** — mỗi nhóm có tên công ty, mã CO-…, số người dùng và số đang Invited.',
+        note: 'Ảnh production 25/12/2026. Tên và email người dùng đã làm mờ.',
+      },
+      {
         kind: 'table',
-        heading: 'Sáu thẻ số liệu',
-        note: 'Thẻ đếm **mọi thứ trong tầm của bạn**, không theo bộ lọc đang chọn. Thẻ *Invited* tô vàng — đó là trạng thái duy nhất có việc cho operator.',
-        cols: ['Thẻ', 'Đếm gì'],
+        heading: 'Bảy card',
+        note: 'Card đếm **mọi thứ trong tầm của bạn**, không theo bộ lọc đang chọn. **Seats = Active + Invited + Cancelled + Disabled**; tab *Deleted* không tính vào Seats. Định nghĩa và đối chiếu: **Metrics dictionary** §11.',
+        cols: ['Card', 'Ý nghĩa (theo tooltip)'],
         rows: [
-          ['**Seats**', 'Mọi chỗ ngồi (một người ở hai công ty = 2)'],
-          ['**Active**', 'Đã đặt mật khẩu và đang bật'],
-          ['**Invited**', 'Đã mời, chưa đặt mật khẩu'],
-          ['**Disabled**', 'Đã tắt quyền truy cập'],
-          ['**Companies**', 'Số công ty có **ít nhất một** chỗ ngồi — con số trả lời “bao nhiêu khách có người đăng nhập”'],
-          ['**New this month**', 'Chỗ ngồi tạo trong tháng'],
+          ['**Seats**', 'Mọi tài khoản đăng nhập (*all login users*) — một người ở hai công ty = 2'],
+          ['**Active**', 'Đã vào được hệ thống và đang bật (*onboarded and enabled*)'],
+          ['**Invited**', 'Đã được mời, **chưa đặt mật khẩu** (*password not set yet*)'],
+          ['**Cancelled**', 'Lời mời bị huỷ trước khi người được mời đăng ký (*invite cancelled before sign-up*)'],
+          ['**Disabled**', 'Bị tắt quyền truy cập (*access switched off*)'],
+          ['**Companies**', 'Số công ty có **ít nhất một** tài khoản (*with at least one seat*) — trả lời “bao nhiêu khách có người đăng nhập”'],
+          ['**New this month**', 'Tài khoản tạo trong tháng này'],
         ],
+      },
+      {
+        kind: 'warn',
+        text: '**Vì sao Invited lớn hơn Active rất nhiều?** Gần như toàn bộ là **tài khoản nhà tuyển dụng chuyển từ hệ thống cũ**, chưa đặt mật khẩu mới trên hệ thống mới; chỉ vài tài khoản là lời mời thật gửi trong hệ thống mới. Đây không phải lỗi gửi thư mời.',
       },
       {
         kind: 'table',
         heading: 'Các cột',
-        note: 'Sắp xếp bằng **tiêu đề cột**, chạy ở server: Member · Company · Last active · Joined. **Role và Status không sắp được** — tên vai trò thuộc từng công ty nên xếp chữ cái vô nghĩa; Status thì đã có tab.',
+        note: '**Group by company** bật mặc định: người dùng gom theo công ty, xếp **Company A–Z**; trong mỗi công ty **Company Admin đứng trước**, rồi theo tên. **Role và Status không sắp được** — tên vai trò thuộc từng công ty nên xếp chữ cái vô nghĩa; Status thì đã có tab. Có **Export Excel**.',
         cols: ['Cột', 'Nghĩa'],
         rows: [
           ['**Member**', 'Tên trên email; **chỉ email** khi người đó chưa điền tên (hệ thống không bịa tên từ email)'],
-          ['**Company**', 'Link sang hồ sơ công ty'],
+          ['**Company**', 'Link sang hồ sơ công ty — khi gom theo công ty thì nằm ở dòng tiêu đề nhóm'],
           ['**Role**', 'Vai trò **của công ty đó**'],
-          ['**Status**', '*Active* · *Invited* · *Disabled* (xem §2)'],
+          ['**Status**', '*Active* · *Invited* · *Cancelled* · *Disabled* (xem §2). Dòng đỏ **(Invite expired)** = thư mời đã hết hạn, dùng *Resend invite*'],
           ['**Email verified**', '*Verified* / *Not verified* — người tự đăng ký chưa bấm link xác nhận email thì **chưa đăng nhập được** dù đã được xếp vào công ty'],
           ['**Last active**', 'Tương đối (“3 ngày trước”), rê chuột thấy ngày giờ; **—** nếu chưa từng đăng nhập'],
           ['**Joined**', 'Ngày chỗ ngồi được tạo'],
         ],
       },
+      {
+        kind: 'shot',
+        src: '/shots/users/cu-2-bo-loc.jpg',
+        where: 'Admin',
+        caption: '**Filter**: Company, Role (chỉ bật sau khi chọn công ty), Joined (khoảng ngày).',
+        size: 'md',
+      },
 
       { kind: 'h', text: '§2 · Trạng thái' },
       {
         kind: 'table',
-        heading: 'Ba trạng thái chỗ ngồi + một trạng thái tài khoản',
+        heading: 'Bốn trạng thái chỗ ngồi + một trạng thái tài khoản',
         note: '**Invited thắng Active** trên một chỗ ngồi đang bật mà chưa có mật khẩu — vì nó mang một việc cần làm (“gửi lại, hoặc nhắc họ”). Một chỗ ngồi đã tắt thì chỉ là *Disabled*, bất kể người đó onboard tới đâu. Cùng quy tắc với tab *Users* của hồ sơ công ty — hai màn hình **không bao giờ** nói khác nhau về cùng một chỗ ngồi.',
         cols: ['Trạng thái', 'Nghĩa', 'Vào bằng cách nào', 'Làm gì tiếp'],
         rows: [
-          ['**Invited**', 'Chỗ ngồi đang bật, **chưa đặt mật khẩu** — chưa đăng nhập được', 'HQ mời từ hồ sơ công ty, hoặc Company Admin mời từ *Members* trên Company site', '*Resend invite* (link mới, link cũ chết) · *Change role* · *Disable*'],
+          ['**Invited**', 'Chỗ ngồi đang bật, **chưa đặt mật khẩu** — chưa đăng nhập được. Link quá hạn thì dòng hiện đỏ **(Invite expired)**', 'HQ mời từ hồ sơ công ty, hoặc Company Admin mời từ *Members* trên Company site', '*Resend invite* (link mới, link cũ chết) · *Change role* · *Disable*'],
           ['**Active**', 'Đã đặt mật khẩu, đăng nhập được vào công ty này', 'Người được mời đặt mật khẩu qua link; hoặc người tự đăng ký được HQ xếp vào công ty', '*Change role* · *Reset password* (ở hồ sơ công ty) · *Disable*'],
+          ['**Cancelled**', 'Lời mời bị huỷ **trước khi** người được mời đăng ký — chưa từng đăng nhập', 'Lời mời bị huỷ', 'Mời lại nếu vẫn cần người đó'],
           ['**Disabled**', 'Quyền vào **công ty này** bị tắt. Tài khoản, vai trò, lịch sử còn nguyên; chỗ ngồi ở công ty khác **không bị ảnh hưởng**', '*Disable access* (HQ hoặc Company Admin)', '*Re-enable access* — quay lại **đúng vai trò cũ**'],
           ['**Deleted** *(tab riêng)*', 'Cả tài khoản kết thúc: **mọi** chỗ ngồi chấm dứt; dữ liệu cá nhân huỷ sau **72 giờ**', 'Người đó tự xoá trên Company site (nhập mật khẩu), hoặc HQ *Delete account*', '*Restore account* — **chỉ HQ, chỉ khi chưa huỷ**'],
         ],
@@ -549,6 +629,12 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
 
       { kind: 'h', text: '§3 · Vai trò trong một công ty' },
       {
+        kind: 'shot',
+        src: '/shots/users/cu-4-chi-tiet-users-tab.jpg',
+        where: 'Admin',
+        caption: '**View detail** mở hồ sơ công ty trong CRM, tab **Users**: phần đầu là thông tin công ty (tình trạng, mã CO, CRM ID, MST, Tier, Open jobs, Job quota, Sales owner…); khối **Login users** (“x active · y invited”, nút **Invite user**) và khối **Roles** (Company Admin nhãn *Super admin*, nút **Add role**).',
+      },
+      {
         kind: 'table',
         heading: 'Super admin và các vai trò tự đặt',
         note: 'Vai trò được **sửa ở hai nơi**: khung *Roles* trong tab *Users* của hồ sơ công ty (HQ), và trình sửa vai trò trên Company site (chỉ Super admin của công ty mở được). Cả hai dùng cùng một logic phía server.',
@@ -556,14 +642,14 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           ['Có ở đâu', '**Mọi công ty đều có**, không xoá được', 'Công ty tự thêm (*Add role*). Công ty mới chỉ có Super admin cho tới khi ai đó thêm vai trò'],
           ['Đổi tên', 'Được — đổi tên tạo **bản riêng** của công ty đó, khách khác không bị ảnh hưởng', 'Được'],
-          ['Quyền', '**Cố định = mọi quyền**, kể cả hai quyền không có trên lưới: **giao/tắt tài khoản đồng nghiệp** (`member:manage`) và **thanh toán** (`billing:manage`)', 'Tick trong **7 quyền cố định** dưới đây'],
+          ['Quyền', '**Cố định = mọi quyền**, kể cả hai quyền không có trên lưới: **giao/tắt tài khoản đồng nghiệp** (`member:manage`) và **thanh toán** (`billing:manage`)', 'Tick trong **8 quyền cố định** dưới đây'],
           ['Xoá', 'Không bao giờ', 'Chỉ khi **không còn ai giữ** (*“N member(s) still hold this role”*)'],
           ['Ai được mời người / sửa vai trò trên Company site', '**Chỉ Super admin**', 'Không vai trò tự đặt nào nhận được quyền đó — có chủ đích'],
         ],
       },
       {
         kind: 'table',
-        heading: 'Bảy quyền một vai trò của khách có thể có',
+        heading: 'Tám quyền một vai trò của khách có thể có',
         note: '**Tick một hành động thì quyền “xem” đi kèm tự bật và bị khoá** — không quản lý được thứ mình không xem được. Server áp lại quy tắc này khi lưu, nên một vai trò **không bao giờ ở trạng thái vô lý**.',
         cols: ['Nhóm', 'Quyền (nhãn trên màn hình)', 'Cần kèm'],
         rows: [
@@ -573,6 +659,7 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
           ['Applications', '*Manage applications* `applicant:manage`', '*View applications & CVs*'],
           ['Resume search', '*Search resumes* `candidate:search`', '—'],
           ['Resume search', '*View / unlock resume detail* `candidate:unlock` — **tiêu credit của khách**', '*Search resumes*'],
+          ['Company information', '*Edit company information*', '—'],
         ],
       },
       {
@@ -632,13 +719,20 @@ export const USERS_ORG_PAGE_DOCS: Record<string, PageDoc> = {
 
       { kind: 'h', text: '§6 · Mỗi thao tác đổi gì' },
       {
+        kind: 'shot',
+        src: '/shots/users/cu-3-menu.jpg',
+        where: 'Admin',
+        caption: 'Menu ⋮ trên mỗi dòng: **View detail · Change role · Resend invite · Disable access · Delete account**.',
+        size: 'md',
+      },
+      {
         kind: 'table',
         heading: 'Thao tác và hệ quả',
         note: 'Mọi thao tác ghi làm mới **cả** danh sách này **và** tab *Users* của hồ sơ công ty. Mỗi thao tác trên chỗ ngồi ghi một dòng audit `company_member.*` (*invite · resend_invite · password_reset · assign_role · remove · restore*) kèm công ty và người làm.',
         cols: ['Thao tác', 'Ở đâu', 'Đổi gì', 'Không đổi / bị chặn khi'],
         rows: [
           ['**Change role**', 'Danh sách · hồ sơ công ty', 'Vai trò của chỗ ngồi ở công ty đó; quyền mới có hiệu lực ở **lần đăng nhập / làm mới phiên kế tiếp**', 'Chặn khi hạ **Super admin đang hoạt động cuối cùng**'],
-          ['**Resend invite**', 'Chỉ dòng *Invited*', 'Gửi link mới 72 giờ; **link cũ chết ngay**', '429 trong 60 giây; 409 nếu tài khoản đã bị xoá'],
+          ['**Resend invite**', 'Dòng *Invited* và *Invite expired*', 'Gửi link mới 72 giờ; **link cũ chết ngay**', '429 trong 60 giây; 409 nếu tài khoản đã bị xoá'],
           ['**Disable access**', 'Danh sách · hồ sơ công ty', 'Chặn vào **công ty này** ngay; nếu là chỗ ngồi bật cuối cùng thì **tài khoản không đăng nhập được nữa**', 'Tin, ứng viên, CV đã mở khoá **ở lại với công ty**. Chặn với Super admin cuối cùng'],
           ['**Re-enable access**', 'Danh sách · hồ sơ công ty', 'Bật lại với **vai trò cũ**; mở lại cửa đăng nhập', 'Không có chặn admin (chỉ **thêm** quyền)'],
           ['**Reset password**', '**Chỉ hồ sơ công ty**, chỉ dòng *Active*', 'Gửi link đặt mật khẩu 72 giờ', 'Mật khẩu cũ **vẫn chạy** tới khi link được dùng'],

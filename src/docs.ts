@@ -38,6 +38,8 @@ import { PRODUCT_EDIT_INVOICED_PAGE_DOCS } from './pagedocs/product-edit-after-i
 import { ADMIN_BELL_PAGE_DOCS } from './pagedocs/admin-bell'
 import { RECRUITMENT_PRODUCT_SETTINGS_PAGE_DOCS } from './pagedocs/recruitment-product-settings'
 import { ONBOARDING_PAGE_DOCS } from './pagedocs/onboarding'
+import { DASHBOARDS_PAGE_DOCS } from './pagedocs/dashboards'
+import { METRICS_PAGE_DOCS } from './pagedocs/metrics'
 import { RESUME_PAGE_DOCS, RESUME_MODULE_DOCS } from './pagedocs/resume'
 import { USERS_ORG_PAGE_DOCS, USERS_ORG_MODULE_DOCS } from './pagedocs/users-org'
 import { RULE_DETAIL } from './pagedocs/rules-detail'
@@ -691,7 +693,7 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
   Dashboards: {
     title: 'Logic chung — Dashboards',
     lead:
-      'Bốn bảng theo dõi, mỗi bảng cho một đội — Sales · Sales planning · Marketing · Product — cộng bảng xếp hạng gọi. Mỗi bảng có **quyền riêng**, nên đội này không mặc nhiên thấy số của đội kia.',
+      'Ba bảng theo dõi, mỗi bảng cho một đội — Sales · Sales planning · Service — cộng bảng xếp hạng sales. Mỗi bảng có **quyền riêng**, nên đội này không mặc nhiên thấy số của đội kia.',
     headline: [
       '**Doanh thu tính theo hoá đơn đã phát hành.** PO đã ký nhưng chưa phát hành hoá đơn thì chưa vào doanh thu.',
       '**Mỗi bảng một quyền.** Không thấy một bảng trong menu là **thiếu quyền**, không phải bảng đó chưa làm.',
@@ -699,14 +701,13 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
     blocks: [
       {
         kind: 'table',
-        heading: 'Năm bảng và câu hỏi mỗi bảng trả lời',
+        heading: 'Bốn bảng và câu hỏi mỗi bảng trả lời',
         cols: ['Bảng', 'Trả lời câu hỏi', 'Quyền'],
         rows: [
           ['**Sales**', 'Ai bán được bao nhiêu, đang ở chặng nào', '`dashboard_sales:read`'],
-          ['**Sales planning**', 'Kế hoạch và chỉ tiêu so với thực tế', '`dashboard_sales_planning:read`'],
-          ['**Marketing**', 'Hoạt động marketing chạy ra sao', '`dashboard_marketing:read`'],
-          ['**Product**', 'Sản phẩm và tin đăng chạy ra sao', '`dashboard_product:read`'],
-          ['**Ranking**', 'Xếp hạng nhân viên theo hoạt động gọi', '`telephony_call:read`'],
+          ['**Sales planning**', 'Đơn, CV mới, job đang mở mỗi ngày so kỳ trước; doanh thu theo danh mục ngành nghề', '`dashboard_sales_planning:read`'],
+          ['**Service**', 'Tài khoản ứng viên, CV, đơn, job và nguồn truy cập của cả hệ thống (trước đây tên là *Product*)', '`dashboard_product:read`'],
+          ['**Ranking**', 'Xếp hạng nhân viên sales theo hoạt động bán hàng; doanh thu, PO và mức đạt chỉ tiêu của từng người', '`telephony_call:read`'],
         ],
       },
       {
@@ -751,6 +752,8 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
   ...HOT100_PAGE_DOCS,
   ...MAIN_SEARCH_PAGE_DOCS,
   ...NOTIF_SYSTEM_PAGE_DOCS,
+  ...DASHBOARDS_PAGE_DOCS,
+  ...METRICS_PAGE_DOCS,
   ...PRODUCT_SERVICE_PAGE_DOCS,
   ...PRODUCT_EDIT_INVOICED_PAGE_DOCS,
   ...ADMIN_BELL_PAGE_DOCS,
@@ -758,12 +761,6 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
   ...ONBOARDING_PAGE_DOCS,
   ...RESUME_PAGE_DOCS,
   ...USERS_ORG_PAGE_DOCS,
-
-  /* ── Call center ─────────────────────────────────────────────────────────── */
-  'call-ranking': {
-    logic: ['Xếp hạng nhân viên theo hoạt động gọi trong kỳ.'],
-    how: ['Chọn kỳ → đọc bảng xếp hạng.'],
-  },
 
   /* ── Content ─────────────────────────────────────────────────────────────── */
   /* The client's Notion "Premium pages" page (user's own workspace,
@@ -1244,17 +1241,5 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
     logic: ['Phễu bán, cơ cấu hoạt động và các chỉ số chính của đội Sales, cộng doanh thu theo nhóm ngành.'],
     how: ['Chọn kỳ → đọc phễu để biết cơ hội đang đọng ở chặng nào.', 'Đối chiếu với **Pipeline** nếu một chặng phình bất thường.'],
     watch: ['Doanh thu ở đây đọc theo **ngày hoá đơn**, không theo ngày PO.'],
-  },
-  'dashboard-sales-planning': {
-    logic: ['Kế hoạch và chỉ tiêu của đội Sales, đặt cạnh kết quả thực tế.'],
-    how: ['Chọn kỳ → so chỉ tiêu với thực tế → chỗ lệch nhiều là chỗ cần hỏi.'],
-  },
-  'dashboard-marketing': {
-    logic: ['Bảng theo dõi của đội Marketing.'],
-    how: ['Chọn kỳ → đọc các chỉ số của kỳ đó.'],
-  },
-  'dashboard-product': {
-    logic: ['Bảng theo dõi của đội Sản phẩm: sản phẩm và tin đăng chạy ra sao.'],
-    how: ['Chọn kỳ → đọc các chỉ số của kỳ đó.'],
   },
 }

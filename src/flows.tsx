@@ -149,7 +149,7 @@ export function ProductFlow() {
       </text>
       <Lane y={560} h={140} label="④ TIÊU — mỗi Type tiêu ở một màn hình khác" />
       <Box x={col[0]} y={598} w={cw} h={82} title="Recruitment → Jobs → New job" sub="chọn công ty → Hoá đơn → Main product" sub2="Publish trừ đúng 1 lượt của bậc đó" />
-      <Box x={col[1]} y={598} w={cw} h={82} title="Company site → Tìm ứng viên" sub="mở một CV = 1 credit" sub2="mở rồi là của cả công ty, vĩnh viễn" />
+      <Box x={col[1]} y={598} w={cw} h={82} title="Company site → Tìm ứng viên" sub="mở một CV = 1 credit" sub2="mở rồi là của cả công ty, trong 90 ngày" />
       <Box x={col[2]} y={598} w={cw} h={82} title="Content → Boosting → New ad" sub="chọn dòng PO còn lượt đặt" sub2="vùng đã đủ booking ngày đó → bị từ chối" />
       <Box x={col[3]} y={598} w={cw} h={82} title="Service delivery → Manual services" sub="giao xong → ghi nhận 1 lượt" sub2="số còn lại tự trừ" />
 
@@ -495,7 +495,7 @@ export function MdOverviewFlow() {
     ['Duyệt Missing skills', 'Approve + back-fill · ghi skill_gap.adopt'],
   ]
   const right: [string, string][] = [
-    ['Form tin đăng', 'ngành nghề, cấp bậc, hợp đồng, kỹ năng, Job tags'],
+    ['Form tin đăng', 'ngành nghề, cấp bậc, hợp đồng, kỹ năng, Job badges'],
     ['Trang công ty / CRM', 'Industries, Company tags, Countries, Business forms'],
     ['Đăng ký / hồ sơ ứng viên', 'học vấn, kinh nghiệm, quốc tịch, ngành mong muốn'],
     ['Bộ lọc tìm CV', 'của nhà tuyển dụng'],
@@ -532,7 +532,7 @@ export function MdOverviewFlow() {
 
 export function MdDeleteFlow() {
   const rows: { cat: string; s1: string; s2?: string; out: string; o1: string; o2?: string; tone: Tone }[] = [
-    { cat: 'Business forms · Job tags', s1: 'chặn xóa khi đang được dùng', out: 'Còn bản ghi dùng → từ chối 409', o1: 'đổi giá trị trên bản ghi trước (Business forms: hoặc tắt Active)', o2: 'không còn ai dùng → xóa được', tone: 'stop' },
+    { cat: 'Business forms · Job badges', s1: 'chặn xóa khi đang được dùng', out: 'Còn bản ghi dùng → từ chối 409', o1: 'đổi giá trị trên bản ghi trước (Business forms: hoặc tắt Active)', o2: 'không còn ai dùng → xóa được', tone: 'stop' },
     { cat: 'Danh mục lưu MÃ', s1: 'Job taxonomy · Job levels · Job types · Contract types', s2: 'Education · Years of exp. · Nationalities · Countries · Highlights', out: 'Xóa ngay — bản ghi đang dùng hiện trống', o1: 'không khôi phục được', o2: 'đổi tên thì an toàn: bản ghi hiện tên mới', tone: 'stop' },
     { cat: 'Danh mục lưu CHỮ (chỉ là gợi ý)', s1: 'Industries · Benefits · Skills · Company tags', out: 'Xóa ngay — chữ trên bản ghi giữ nguyên', o1: 'chỉ mất gợi ý trong ô chọn', o2: 'đổi tên: bản ghi cũ giữ chữ cũ', tone: 'money' },
     { cat: 'Locations', s1: 'cây khu vực ~3.300 dòng', out: 'Xóa ngay — vùng con bị tách khỏi cha', o1: 'vùng con vẫn còn trong danh mục', tone: 'wait' },
@@ -759,7 +759,7 @@ export function CmOverviewFlow() {
       <path d="M 160 168 L 160 186 L 1045 186 L 1045 292" fill="none" stroke={BR} strokeWidth={1.8} markerEnd="url(#pf-b)" />
       <text x={760} y={181} fontSize={10} fontWeight={600} textAnchor="middle" fill={BR} {...HALO}>Saramin CV: luôn Qualified · Sent</text>
       <Arrow d="M 440 168 L 440 226" />
-      <Box x={330} y={228} w={220} h={52} title="Bóc tách 10 trường" sub="khoảng 3 phút" />
+      <Box x={330} y={228} w={220} h={52} title="Bóc tách 10 trường" sub="khoảng 15 giây" />
       <Arrow d="M 440 280 L 440 298" />
       <Box x={330} y={300} w={220} h={60} title="Đọc được?" sub="mở được, không mật khẩu" tone="wait" />
       <Arrow d="M 550 324 L 608 324" tone="brand" label="Có" lx={579} ly={316} />
@@ -767,7 +767,7 @@ export function CmOverviewFlow() {
       <Arrow d="M 860 320 L 918 320" tone="brand" label="Có" lx={889} ly={312} />
       <Box x={920} y={294} w={250} h={72} title="Qualified · Sent" sub="tự tạo thẻ bên NTD" tone="money" />
       <Arrow d="M 440 360 L 440 390" label="Không" lx={450} ly={380} anchor="start" />
-      <Box x={330} y={392} w={220} h={56} title="Cannot Read" sub="Application: Not Sent" tone="wait" />
+      <Box x={330} y={392} w={220} h={56} title="Can’t read" sub="Application: Not Sent" tone="wait" />
       <Arrow d="M 735 366 L 735 390" label="Không" lx={745} ly={382} anchor="start" />
       <Box x={610} y={392} w={250} h={56} title="Not Enough Information" sub="Application: Not Sent" tone="wait" />
       <Arrow d="M 1045 366 L 1045 390" tone="stop" dashed label="thu hồi sau khi đã gửi" lx={1055} ly={382} anchor="start" />
@@ -807,7 +807,7 @@ export function CmStatesFlow() {
       <Arrow d="M 210 196 C 270 196, 270 130, 328 130" tone="brand" />
       <Arrow d="M 210 216 C 270 216, 270 285, 328 285" />
       <Box x={330} y={100} w={260} h={60} title="Qualified · Sent" sub="đã đạt và đã gửi" tone="money" />
-      <Box x={330} y={250} w={260} h={70} title="Cannot Read / Not Enough Info" sub="· Not Sent" sub2="chờ Operator xử lý" tone="wait" />
+      <Box x={330} y={250} w={260} h={70} title="Can’t read / Not Enough Info" sub="· Not Sent" sub2="chờ Operator xử lý" tone="wait" />
       <Arrow d="M 460 250 L 460 162" tone="brand" label="Approve" lx={470} ly={210} anchor="start" />
       <Arrow d="M 590 130 L 798 130" tone="stop" label="Recall · hoặc cùng bản CV bị Reject" lx={694} ly={122} />
       <Box x={800} y={100} w={370} h={60} title="Rejected · Recall" sub="đã gửi rồi bị thu hồi — kết thúc" tone="stop" />
@@ -827,12 +827,12 @@ export function CmReviewFlow() {
       </Premise>
       <Box x={30} y={100} w={150} h={60} title="Upload file" sub="PDF / Word" />
       <Arrow d="M 180 130 L 208 130" />
-      <Box x={210} y={100} w={160} h={60} title="Bóc tách" sub="10 trường · ~3 phút" />
+      <Box x={210} y={100} w={160} h={60} title="Bóc tách" sub="10 trường · ~15 giây" />
       <Arrow d="M 370 130 L 398 130" />
       <Box x={400} y={100} w={190} h={60} title="Mở được?" sub="không hỏng, không mật khẩu" tone="wait" />
       <Arrow d="M 590 130 L 618 130" tone="brand" label="Có" lx={604} ly={122} />
       <Arrow d="M 495 160 L 495 208" label="Không" lx={505} ly={188} anchor="start" />
-      <Box x={400} y={210} w={190} h={60} title="Cannot Read" sub="Not Sent · hàng đợi Operator" tone="wait" />
+      <Box x={400} y={210} w={190} h={60} title="Can’t read" sub="Not Sent · hàng đợi Operator" tone="wait" />
       <Box x={620} y={100} w={150} h={60} title="Experienced?" sub="theo lựa chọn của ứng viên" tone="wait" />
       <Arrow d="M 770 118 L 798 94" label="Có" lx={784} ly={98} />
       <Arrow d="M 770 142 L 798 192" label="Không" lx={780} ly={178} anchor="end" />
@@ -862,7 +862,7 @@ export function CmDecisionFlow() {
       <Arrow d="M 230 232 C 260 232, 260 294, 288 294" tone="stop" label="Reject / Recall" lx={256} ly={280} anchor="end" />
       <Box x={290} y={96} w={230} h={60} title="Tìm mọi hồ sơ" sub="dùng cùng phiên bản CV" tone="brand" />
       <Arrow d="M 520 126 L 568 126" />
-      <Box x={570} y={96} w={200} h={60} title="Đang chờ xử lý?" sub="Cannot Read / NEI · Not Sent" tone="wait" />
+      <Box x={570} y={96} w={200} h={60} title="Đang chờ xử lý?" sub="Can’t read / NEI · Not Sent" tone="wait" />
       <Arrow d="M 770 116 L 828 95" tone="brand" label="Có" lx={800} ly={98} />
       <Arrow d="M 770 136 L 828 152" label="Không" lx={800} ly={158} />
       <Box x={830} y={70} w={340} h={50} title="Qualified · Sent" sub="thẻ ở Application Received của từng công ty" tone="money" />
@@ -996,7 +996,7 @@ export function CvReviewFlow() {
   return (
     <Frame label="CV review: Approve, Reject, Recall và Withdraw application" w={1200} h={530}>
       <Premise title="CV REVIEW — duyệt CV, không duyệt từng đơn; mọi quyết định không hoàn tác">
-        Mỗi quyết định áp cho <tspan fontWeight={700} fill={INK}>mọi hồ sơ dùng cùng phiên bản CV</tspan>. Riêng Withdraw application (đứt nét, đang triển khai) chỉ rút đúng một hồ sơ.
+        Mỗi quyết định áp cho <tspan fontWeight={700} fill={INK}>mọi hồ sơ dùng cùng phiên bản CV</tspan>. Riêng Withdraw application (đứt nét) chỉ rút đúng một hồ sơ.
       </Premise>
       <Box x={30} y={170} w={180} h={60} title="Ứng viên nộp đơn" />
       <Arrow d="M 210 200 L 258 200" />
@@ -1004,7 +1004,7 @@ export function CvReviewFlow() {
       <Arrow d="M 430 190 C 465 190, 465 125, 498 125" tone="brand" label="Đạt" lx={470} ly={150} anchor="start" />
       <Arrow d="M 430 210 C 465 210, 465 295, 498 295" label="Không đọc được / thiếu" lx={448} ly={262} anchor="start" />
       <Box x={500} y={90} w={300} h={70} title="Qualified · Sent" sub="NTD nhận hồ sơ" tone="money" />
-      <Box x={500} y={260} w={260} h={70} title="Cannot Read / NEI · Not Sent" sub="chờ người duyệt" tone="wait" />
+      <Box x={500} y={260} w={260} h={70} title="Can’t read / NEI · Not Sent" sub="chờ người duyệt" tone="wait" />
       <Arrow d="M 630 260 L 630 162" tone="brand" label="Approve CV" lx={640} ly={215} anchor="start" />
       <Arrow d="M 800 125 L 878 125" tone="stop" label="Recall CV" lx={839} ly={117} />
       <Box x={880} y={90} w={290} h={70} title="Rejected · Recall" sub="kết thúc" tone="stop" />
@@ -1013,7 +1013,7 @@ export function CvReviewFlow() {
       <Arrow d="M 785 160 L 785 398" dashed />
       <Arrow d="M 630 330 L 630 398" dashed />
       <text x={795} y={372} fontSize={10} fontWeight={600} fill={MUT} {...HALO}>Withdraw application</text>
-      <Box x={500} y={400} w={670} h={56} title="CV: giữ nguyên · Application: Withdrawn — kết thúc" sub="ĐANG TRIỂN KHAI — chưa có trên màn hình" tone="side" />
+      <Box x={500} y={400} w={670} h={56} title="CV: giữ nguyên · Application: Withdrawn" sub="đơn biến mất phía NTD · CO 10 · ứng tuyển lại được" tone="side" />
       <rect x={14} y={476} width={1172} height={40} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
       <text x={30} y={500} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>Đơn gắn CV đang chờ bị giữ ở <tspan fontWeight={700} fill={INK}>Not Sent vô thời hạn</tspan> — không gì tự gửi theo giờ. Hệ thống không bao giờ tự từ chối.</text>
     </Frame>
@@ -1025,7 +1025,7 @@ export function TalentPoolFlow() {
   return (
     <Frame label="Talent pool: ứng viên bật CV, NTD tìm, đọc, mở khoá" w={1200} h={300}>
       <Premise title="TALENT POOL — tìm là miễn phí; đọc cần gói hoặc lượt xem; thấy tên và liên hệ thì phải Unlock">
-        Mở khoá <tspan fontWeight={700} fill={INK}>một lần, dùng vĩnh viễn</tspan>, cho cả công ty — kể cả khi ứng viên đã nộp đơn vào chính công ty đó.
+        Mở khoá cho cả công ty, <tspan fontWeight={700} fill={INK}>khả dụng 90 ngày</tspan> — kể cả khi ứng viên đã nộp đơn vào chính công ty đó.
       </Premise>
       <Box x={30} y={110} w={210} h={76} title="Ứng viên bật" sub="Show CV to employers" />
       <Arrow d="M 240 148 L 268 148" />
@@ -1038,7 +1038,7 @@ export function TalentPoolFlow() {
       <Box x={980} y={110} w={190} h={76} title="Thấy tên, liên hệ, file" sub="trừ 1 credit" sub2="cột Unlocks trên Admin +1" tone="money" />
       <rect x={14} y={212} width={1172} height={60} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
       <text x={30} y={236} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>Mỗi ứng viên chỉ bật <tspan fontWeight={700} fill={INK}>1 CV</tspan>. Đơn ứng viên tự nộp thì NTD xem miễn phí ở Candidate management — Talent pool là đường riêng.</text>
-      <text x={30} y={256} fontSize={11} fill={MUT}>Reject CV hoàn credit cho mọi công ty đã mở khoá ứng viên đó.</text>
+      <text x={30} y={256} fontSize={11} fill={MUT}>Lượt mở khoá không bao giờ được hoàn — kể cả khi CV bị Reject / Not approved.</text>
     </Frame>
   )
 }
@@ -1065,7 +1065,7 @@ export function TalentPoolFolderFlow() {
       <Box x={1010} y={202} w={160} h={44} title="Not This Time" tone="side" />
       <rect x={14} y={284} width={1172} height={60} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
       <text x={30} y={308} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>Thẻ đã mở khoá, hoặc kéo giữa các cột không phải từ Saved: <tspan fontWeight={700} fill={INK}>không trừ credit</tspan>.</text>
-      <text x={30} y={328} fontSize={11} fill={MUT}>Mở khoá một lần dùng vĩnh viễn cho cả công ty — folder khác không trừ lại.</text>
+      <text x={30} y={328} fontSize={11} fill={MUT}>Mở khoá cho cả công ty, 90 ngày, gắn với ứng viên — folder khác không trừ lại.</text>
     </Frame>
   )
 }
@@ -1087,7 +1087,7 @@ export function TalentPoolSearchFlow() {
       <Arrow d="M 680 148 L 680 232" label="Save candidate" lx={690} ly={194} anchor="start" />
       <Arrow d="M 800 116 C 850 116, 850 185, 898 185" tone="brand" label="Unlock: 1 credit" lx={858} ly={140} anchor="start" />
       <Arrow d="M 800 266 C 850 266, 850 195, 898 195" tone="brand" label="kéo ra khỏi Saved (chưa mở khoá)" lx={858} ly={262} anchor="start" />
-      <Box x={900} y={150} w={270} h={70} title="Thấy tên, liên hệ, file CV" sub="một lần, vĩnh viễn, cho cả công ty" tone="money" />
+      <Box x={900} y={150} w={270} h={70} title="Thấy tên, liên hệ, file CV" sub="cho cả công ty, khả dụng 90 ngày" tone="money" />
       <rect x={14} y={318} width={1172} height={48} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
       <text x={30} y={340} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>Ứng viên đã nộp đơn vào công ty thì xem miễn phí ở <tspan fontWeight={700} fill={INK}>Candidate management › Jobs</tspan>; tìm thấy họ trong Talent pool thì vẫn cần mở khoá.</text>
     </Frame>
@@ -1187,13 +1187,14 @@ export function BoostSliderFlow() {
 export function DeleteAccountFlow() {
   const rows: [string, string, Tone][] = [
     ['JS 8 → ứng viên', 'xác nhận đã xoá tài khoản', 'brand'],
-    ['CO 11 → công ty đã nhận đơn hoặc đã mở khoá CV', 'hồ sơ chuyển sang ẩn định danh; bản công ty đã tải về không bị ảnh hưởng', 'brand'],
+    ['CO 11 → công ty đã nhận đơn', 'hồ sơ chuyển sang ẩn định danh; bản công ty đã tải về không bị ảnh hưởng', 'brand'],
+    ['CO 15 → công ty đã mở khoá CV trên Talent Pool', 'tên ứng viên che; lượt mở khoá đã dùng không hoàn', 'brand'],
     ['Ngừng mọi email gửi ứng viên', 'ngay tại T0 — không đợi hết 72 giờ', 'plain'],
     ['Rời tìm kiếm Talent Pool', 'không mở khoá mới được', 'plain'],
     ['Đơn ứng tuyển ở lại, KHÔNG bị rút', 'NTD mở CV đã nộp, thông tin cá nhân bị ẩn', 'wait'],
     ['CV NTD đã unlock hoặc đã lưu', 'mở được, thông tin cá nhân bị ẩn · quota không hoàn', 'wait'],
   ]
-  const y = (i: number) => 88 + i * 52
+  const y = (i: number) => 88 + i * 46
   return (
     <Frame label="Xoá tài khoản Phase 1: điều xảy ra tại T0 và sau 72 giờ" w={1200} h={560}>
       <Premise title="XOÁ TÀI KHOẢN — PHASE 1: mọi thứ xảy ra ngay tại T0, trừ việc xoá dữ liệu cá nhân (T0 + 72 giờ)">
@@ -1206,8 +1207,8 @@ export function DeleteAccountFlow() {
       <Box x={300} y={200} w={230} h={90} title="Vô hiệu hoá ngay — T0" sub="không đăng nhập được" sub2="mọi phiên kết thúc" tone="stop" />
       {rows.map(([t, s, tone], i) => (
         <g key={t}>
-          <Arrow d={`M 530 245 C 565 245, 565 ${y(i) + 22}, 598 ${y(i) + 22}`} tone={tone === 'stop' ? 'stop' : tone === 'brand' ? 'brand' : 'plain'} />
-          <Box x={600} y={y(i)} w={570} h={44} title={t} sub={s} tone={tone} />
+          <Arrow d={`M 530 245 C 565 245, 565 ${y(i) + 20}, 598 ${y(i) + 20}`} tone={tone === 'stop' ? 'stop' : tone === 'brand' ? 'brand' : 'plain'} />
+          <Box x={600} y={y(i)} w={570} h={40} title={t} sub={s} tone={tone} />
         </g>
       ))}
       <Arrow d="M 415 290 L 415 418" dashed label="chờ 72 giờ" lx={425} ly={360} anchor="start" />
@@ -1216,7 +1217,7 @@ export function DeleteAccountFlow() {
       <Box x={600} y={420} w={570} h={60} title="Không gửi email nào" sub="tại thời điểm xoá dữ liệu" tone="side" />
       <rect x={14} y={500} width={1172} height={48} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
       <text x={30} y={521} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>Đơn ứng tuyển <tspan fontWeight={700} fill={INK}>không bị rút</tspan>: dòng ở lại phía NTD, CV vẫn mở được với thông tin cá nhân bị ẩn — kể cả sau 72 giờ.</text>
-      <text x={30} y={539} fontSize={11} fill={MUT}>Chỉ gửi đúng hai email, đều tại T0: JS 8 cho ứng viên và CO 11 cho các công ty đã nhận đơn hoặc đã mở khoá CV.</text>
+      <text x={30} y={539} fontSize={11} fill={MUT}>Chỉ gửi ba loại email, đều tại T0: JS 8 cho ứng viên, CO 11 cho công ty đã nhận đơn, CO 15 cho công ty đã mở khoá CV. Công ty có cả hai thì nhận cả hai.</text>
     </Frame>
   )
 }
@@ -1286,7 +1287,7 @@ export function DeleteAccountTimeline() {
   return (
     <Frame label="Dòng thời gian xoá tài khoản: ứng viên, hệ thống, nhà tuyển dụng" w={1200} h={520}>
       <Premise title="DÒNG THỜI GIAN — mọi email đều gửi tại T0; lúc T0 + 72 giờ chỉ có hệ thống làm việc">
-        T0 = lúc ứng viên xác nhận xoá. Sau JS 8 và CO 11 <tspan fontWeight={700} fill={INK}>không còn email nào</tspan>.
+        T0 = lúc ứng viên xác nhận xoá. Sau JS 8, CO 11 và CO 15 <tspan fontWeight={700} fill={INK}>không còn email nào</tspan>.
       </Premise>
       {[[UV, 'Ứng viên', 'plain'], [SYS, 'Hệ thống Saramin', 'brand'], [NTD, 'Nhà tuyển dụng', 'plain']].map(([x, t, tone]) => (
         <g key={t as string}>
@@ -1296,7 +1297,8 @@ export function DeleteAccountTimeline() {
       ))}
       {msg(170, UV, SYS, 'Xác nhận xoá tài khoản (T0)', 'stop')}
       {msg(220, SYS, UV, 'JS 8 — xoá tài khoản thành công (ngay tại T0)', 'brand', true)}
-      {msg(270, SYS, NTD, 'CO 11 — ứng viên đã xoá tài khoản (T0, công ty đã nhận đơn / đã mở khoá)', 'brand', true)}
+      {msg(252, SYS, NTD, 'CO 11 — công ty đã nhận đơn (T0)', 'brand', true)}
+      {msg(284, SYS, NTD, 'CO 15 — công ty đã mở khoá CV trên Talent Pool (T0)', 'brand', true)}
       <rect x={330} y={296} width={540} height={56} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
       <text x={600} y={318} fontSize={11} textAnchor="middle" fill={INK}>Từ T0: không đăng nhập được · ngừng mọi email</text>
       <text x={600} y={336} fontSize={11} textAnchor="middle" fill={INK}>rời Talent Pool · NTD mở CV, thông tin cá nhân bị ẩn</text>
@@ -1496,6 +1498,520 @@ export function OnboardingFlow() {
   )
 }
 
+/* ── CV & Talent Pool — User Guide Phase 1 (tài liệu 17/11/2026) ────────────────
+   Fourteen drawings for the client's consolidated guide: the two channels, the
+   events that change what an employer sees, CV review, an application's life,
+   withdraw and recall, the Talent Pool decision tree, blocking a company, the
+   90-day unlock, dragging cards, account deletion, the Admin lookup, the emails
+   on deletion, and bilingual search. */
+const RuleBar = ({ y, children, h = 36 }: { y: number; children: ReactNode; h?: number }) => (
+  <g>
+    <rect x={14} y={y} width={1172} height={h} rx={8} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
+    <text x={30} y={y + 22} fontSize={11} fill={MUT}><tspan fontWeight={800} fill={AMB}>Luật · </tspan>{children}</text>
+  </g>
+)
+
+export function CvtpChannelsFlow() {
+  return (
+    <Frame label="Hai kênh NTD tiếp cận CV: đơn ứng tuyển và Talent Pool" w={1200} h={450}>
+      <Premise title="HAI KÊNH — đơn ứng tuyển và Talent Pool, mỗi kênh một quy tắc">
+        Đơn ứng tuyển: bản CV <tspan fontWeight={700} fill={INK}>lúc nộp</tspan>, xem không giới hạn. Talent Pool: bản <tspan fontWeight={700} fill={INK}>đang hiển thị</tspan>, che PI tới khi mở khoá, xem đầy đủ 90 ngày.
+      </Premise>
+      <Box x={30} y={190} w={150} h={70} title="Ứng viên" tone="brand" />
+      <Arrow d="M 180 210 C 205 210, 205 130, 228 130" label="Nộp đơn" lx={204} ly={150} anchor="end" />
+      <Arrow d="M 180 240 C 205 240, 205 300, 228 300" label="Bật CV" lx={204} ly={290} anchor="end" />
+      <Box x={230} y={100} w={240} h={60} title="Đơn ứng tuyển" sub="Quản lý ứng viên" />
+      <Arrow d="M 470 130 L 518 130" label="CV bản lúc nộp" lx={494} ly={122} />
+      <Box x={520} y={100} w={650} h={60} title="NTD xem trong Quản lý ứng viên" sub="bản CV tại thời điểm nộp · xem đầy đủ, không giới hạn thời gian" tone="money" />
+      <Box x={230} y={270} w={180} h={60} title="Talent Pool" sub="1 CV / ứng viên" />
+      <Arrow d="M 410 300 L 448 300" label="tìm kiếm" lx={429} ly={292} />
+      <Box x={450} y={270} w={180} h={60} title="Kết quả tìm kiếm" sub="đã che PI" />
+      <Arrow d="M 630 300 L 668 300" />
+      <Box x={670} y={270} w={200} h={60} title="Đã lưu" sub="chưa mở khoá" />
+      <Arrow d="M 870 300 L 908 300" tone="brand" label="−1 lượt" lx={889} ly={292} />
+      <Box x={910} y={270} w={260} h={60} title="Đã mở khoá" sub="xem đầy đủ 90 ngày" tone="money" />
+      <Arrow d="M 1040 330 C 1040 380, 770 380, 770 332" dashed label="hết 90 ngày → che PI lại" lx={905} ly={374} />
+      <RuleBar y={404}>Lượt mở khoá gắn với <tspan fontWeight={700} fill={INK}>ứng viên</tspan>, không với từng CV, và <tspan fontWeight={700} fill={INK}>không bao giờ được hoàn</tspan>.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpEventsFlow() {
+  const groups: [string, number, string[]][] = [
+    ['Ứng viên', 30, ['Rút đơn qua CS', 'Xoá tài khoản', 'Chặn công ty', 'Tắt hết CV', 'Đổi / sửa CV đang hiển thị']],
+    ['Saramin', 435, ['Thu hồi đơn', 'Chuyển CV sang Not approved', 'Admin vô hiệu hoá tài khoản']],
+    ['Thời gian', 840, ['Hết hạn mở khoá 90 ngày', 'Xoá dữ liệu gốc sau 72 giờ']],
+  ]
+  return (
+    <Frame label="Các sự kiện làm thay đổi những gì NTD thấy" w={1200} h={420}>
+      <Premise title="CÁC SỰ KIỆN LÀM THAY ĐỔI NHỮNG GÌ NTD THẤY">
+        Ba nguồn: <tspan fontWeight={700} fill={INK}>ứng viên</tspan>, <tspan fontWeight={700} fill={INK}>Saramin</tspan>, và <tspan fontWeight={700} fill={INK}>thời gian</tspan>.
+      </Premise>
+      <Box x={450} y={80} w={300} h={50} title="CV phía NTD" tone="brand" />
+      {groups.map(([t, x, items]) => (
+        <g key={t}>
+          <Arrow d={`M 600 130 C 600 150, ${x + 165} 150, ${x + 165} 168`} />
+          <Box x={x} y={170} w={330} h={40} title={t} tone={t === 'Saramin' ? 'stop' : t === 'Thời gian' ? 'wait' : 'plain'} />
+          {items.map((it, i) => <Chip key={it} x={x} y={226 + i * 36} w={330} label={it} />)}
+        </g>
+      ))}
+    </Frame>
+  )
+}
+
+export function CvtpReviewStates() {
+  return (
+    <Frame label="Trạng thái kiểm duyệt CV: Qualified, Not enough information, Not approved" w={1200} h={450}>
+      <Premise title="KIỂM DUYỆT CV — ba trạng thái; chỉ Qualified mới vào Talent Pool">
+        CV tạo trên Saramin <tspan fontWeight={700} fill={INK}>không qua kiểm duyệt</tspan> (tạo hay sửa đều tự đã duyệt) — nên chỉ CV tải lên mới có thể Not approved.
+      </Premise>
+      <circle cx={70} cy={230} r={12} fill={INK} />
+      <Arrow d="M 82 224 C 180 224, 200 125, 298 125" tone="brand" label="đủ trường bắt buộc" lx={190} ly={160} />
+      <Arrow d="M 82 236 C 180 236, 200 335, 298 335" label="thiếu trường bắt buộc" lx={190} ly={312} />
+      <Box x={300} y={90} w={260} h={70} title="Qualified" sub="vào Talent Pool nếu đang bật" tone="money" />
+      <Box x={300} y={300} w={260} h={70} title="Not enough information" sub="chờ Saramin duyệt tay trên Admin" tone="wait" />
+      <Arrow d="M 430 300 L 430 162" tone="brand" label="Saramin Approve" lx={440} ly={236} anchor="start" />
+      <Box x={840} y={195} w={330} h={70} title="Not approved" sub="Saramin từ chối CV" sub2="không vào Talent Pool" tone="stop" />
+      <Arrow d="M 560 125 C 700 125, 700 215, 838 215" tone="stop" label="Saramin từ chối CV đang hiển thị" lx={700} ly={150} />
+      <Arrow d="M 560 335 C 700 335, 700 245, 838 245" tone="stop" label="Saramin Reject" lx={700} ly={322} />
+      <Arrow d="M 1005 195 C 1005 60, 470 60, 470 88" dashed label="ứng viên cập nhật bản đạt chuẩn" lx={740} ly={70} />
+      <RuleBar y={404}>Trường bắt buộc: Fresher cần <tspan fontWeight={700} fill={INK}>Học vấn</tspan>; có kinh nghiệm cần <tspan fontWeight={700} fill={INK}>Học vấn + Kinh nghiệm</tspan>. Phase 1 không email ứng viên khi CV bị từ chối.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpAppLifecycle() {
+  return (
+    <Frame label="Vòng đời đơn ứng tuyển, góc nhìn nhà tuyển dụng" w={1200} h={480}>
+      <Premise title="VÒNG ĐỜI ĐƠN ỨNG TUYỂN — góc nhìn NTD">
+        Ba cách một đơn đã gửi kết thúc sớm: <tspan fontWeight={700} fill={INK}>rút đơn</tspan> (CO 10), <tspan fontWeight={700} fill={INK}>thu hồi</tspan> (CO 9), <tspan fontWeight={700} fill={INK}>xoá tài khoản</tspan> (CO 11).
+      </Premise>
+      <circle cx={60} cy={262} r={12} fill={INK} />
+      <Arrow d="M 72 256 C 110 256, 110 162, 148 162" label="CV chưa đạt" lx={110} ly={196} anchor="end" />
+      <Arrow d="M 72 268 C 110 268, 110 362, 148 362" tone="brand" label="CV đã duyệt" lx={110} ly={336} anchor="end" />
+      <Box x={150} y={130} w={240} h={64} title="Not Sent" sub="NTD chưa thấy" tone="wait" />
+      <Box x={150} y={330} w={240} h={64} title="Sent" sub="NTD có đơn" tone="money" />
+      <Arrow d="M 270 194 L 270 328" tone="brand" label="Saramin duyệt CV (CO 5)" lx={280} ly={266} anchor="start" />
+      <Box x={760} y={86} w={410} h={70} title="Withdrawn — đơn ẩn khỏi danh sách NTD" sub="ứng viên được ứng tuyển lại (đơn mới)" tone="side" />
+      <Box x={760} y={206} w={410} h={60} title="Recalled — dòng xám, không bấm được" sub="“Hồ sơ đã bị thu hồi”" tone="stop" />
+      <Box x={760} y={326} w={410} h={70} title="Tài khoản không khả dụng" sub="bấm xem CV đã ẩn PI" tone="wait" />
+      <Arrow d="M 390 150 C 560 150, 560 112, 758 112" label="Admin rút đơn (không email)" lx={575} ly={128} />
+      <Arrow d="M 390 345 C 560 345, 560 132, 758 132" label="Admin rút đơn (CO 10)" lx={540} ly={236} anchor="start" />
+      <Arrow d="M 390 362 C 600 362, 600 236, 758 236" tone="stop" label="Saramin thu hồi (CO 9)" lx={640} ly={290} anchor="start" />
+      <Arrow d="M 390 380 L 758 370" label="Ứng viên xoá tài khoản (CO 11)" lx={575} ly={392} />
+      <RuleBar y={430}>Chỉ đơn <tspan fontWeight={700} fill={INK}>Withdrawn</tspan> mới ứng tuyển lại được. Đơn bị thu hồi / từ chối vẫn chặn ứng tuyển lại.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpWithdrawFlow() {
+  return (
+    <Frame label="Quy trình rút đơn: ứng viên, Admin / CS, hệ thống, nhà tuyển dụng" w={1200} h={600}>
+      <Premise title="RÚT ĐƠN — ứng viên không tự rút; CS làm theo yêu cầu">
+        Đơn đã gửi tới NTD thì gửi <tspan fontWeight={700} fill={INK}>CO 10</tspan>; đơn chưa gửi thì không email. Cả hai: đơn ẩn khỏi danh sách NTD.
+      </Premise>
+      <Lane y={82} h={84} label="ỨNG VIÊN" />
+      <Box x={30} y={102} w={200} h={52} title="Muốn rút đơn" />
+      <Arrow d="M 230 128 L 268 128" />
+      <Box x={270} y={102} w={220} h={52} title="Liên hệ CS Saramin" />
+      <Box x={880} y={98} w={290} h={60} title="Đơn ghi Application Withdrawn" sub="nút Ứng tuyển mở lại nếu tin còn hiệu lực" tone="side" />
+      <Lane y={178} h={84} label="ADMIN / CS" />
+      <Arrow d="M 380 154 L 380 196" />
+      <Box x={270} y={198} w={220} h={52} title="Tìm đơn trên Admin" />
+      <Arrow d="M 490 224 L 528 224" />
+      <Box x={530} y={198} w={230} h={52} title="Withdraw application" tone="brand" />
+      <Lane y={274} h={150} label="HỆ THỐNG" />
+      <Arrow d="M 645 250 L 645 298" />
+      <Box x={530} y={300} w={230} h={60} title="Đơn đã gửi tới NTD?" tone="wait" />
+      <Arrow d="M 760 318 L 788 312" tone="brand" label="Có" lx={774} ly={306} />
+      <Arrow d="M 760 342 L 788 372" label="Không" lx={772} ly={370} anchor="end" />
+      <Box x={790} y={290} w={170} h={44} title="Gửi CO 10" tone="brand" />
+      <Box x={790} y={352} w={170} h={44} title="Không gửi email" tone="side" />
+      <Arrow d="M 960 312 L 988 325" />
+      <Arrow d="M 960 374 L 988 352" />
+      <Box x={990} y={300} w={180} h={70} title="Ẩn đơn" sub="khỏi danh sách" sub2="ứng viên của tin" />
+      <Arrow d="M 1080 300 L 1080 160" dashed />
+      <Lane y={440} h={84} label="NHÀ TUYỂN DỤNG" />
+      <Arrow d="M 1080 370 L 1080 456" />
+      <Box x={990} y={458} w={180} h={52} title="Đơn biến mất" sub="số đếm giảm" />
+      <RuleBar y={540} h={48}>Rút đơn thắng xoá tài khoản: đơn vẫn ẩn, không gửi CO 11 cho đơn đó. Ghi chú / đánh dấu của NTD vẫn lưu nhưng không hiện.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpRecallFlow() {
+  return (
+    <Frame label="Quy trình thu hồi đơn ứng tuyển" w={1200} h={400}>
+      <Premise title="THU HỒI — Saramin kéo lại đơn đã gửi vì CV vi phạm / không đạt">
+        Làm cho <tspan fontWeight={700} fill={INK}>1 đơn hoặc hàng loạt</tspan>. Ứng viên không ứng tuyển lại được vào tin đó.
+      </Premise>
+      <Box x={30} y={170} w={190} h={64} title="CV vi phạm / không đạt" tone="wait" />
+      <Arrow d="M 220 202 L 258 202" />
+      <Box x={260} y={170} w={220} h={64} title="Admin / CS Recall" sub="1 đơn hoặc hàng loạt" tone="stop" />
+      <Arrow d="M 480 202 L 518 202" tone="stop" />
+      <Box x={520} y={170} w={220} h={64} title="Đơn: Recalled" sub="CV ứng viên: Rejected" tone="stop" />
+      <Arrow d="M 740 190 C 760 190, 760 115, 778 115" />
+      <Arrow d="M 740 214 C 760 214, 760 300, 778 300" tone="brand" />
+      <Box x={780} y={90} w={390} h={50} title="NTD: dòng xám “Hồ sơ đã bị thu hồi”" tone="stop" />
+      <Arrow d="M 975 140 L 975 178" />
+      <Box x={780} y={180} w={390} h={50} title="Không bấm, không kéo thẻ" sub="không xem chi tiết CV" tone="side" />
+      <Box x={780} y={276} w={390} h={50} title="Gửi CO 9 cho NTD" sub="kể cả thu hồi hàng loạt" tone="brand" />
+      <RuleBar y={350}>Lượt mở khoá Talent Pool trên ứng viên này <tspan fontWeight={700} fill={INK}>không được hoàn</tspan>.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpDecisionTree() {
+  const Y = [86, 156, 226, 316, 396]
+  const qs = ['Ứng viên xoá tài khoản?', 'CV bị Saramin chuyển Not approved?', 'Ứng viên chặn công ty hoặc tắt hết CV?', 'NTD đã mở khoá?', 'Còn trong 90 ngày?']
+  return (
+    <Frame label="Cây quyết định: nhà tuyển dụng thấy gì trên Talent Pool" w={1200} h={540}>
+      <Premise title="TALENT POOL — NTD THẤY GÌ: kiểm từ trên xuống, gặp điều kiện đúng đầu tiên thì dừng">
+        Do <tspan fontWeight={700} fill={INK}>Saramin</tspan> quyết thì nêu lý do; do <tspan fontWeight={700} fill={INK}>ứng viên</tspan> (chặn, tắt CV) thì trạng thái chung — NTD không biết mình bị chặn.
+      </Premise>
+      {qs.map((q, i) => (
+        <g key={q}>
+          <Box x={30} y={Y[i]} w={310} h={50} title={q} tone="wait" />
+          {i < qs.length - 1 && <Arrow d={`M 185 ${Y[i] + 50} L 185 ${Y[i + 1] - 2}`} label={i === 3 ? 'Rồi' : 'Không'} lx={195} ly={Y[i] + 50 + (Y[i + 1] - Y[i] - 50) / 2 + 4} anchor="start" />}
+        </g>
+      ))}
+      <Arrow d={`M 340 ${Y[0] + 25} L 658 ${Y[0] + 25}`} tone="stop" label="Có" lx={499} ly={Y[0] + 17} />
+      <Box x={660} y={Y[0]} w={510} h={50} title="Tài khoản không khả dụng" sub="bấm xem CV đã ẩn PI · không mở khoá được · đã mở khoá: CO 15" tone="wait" />
+      <Arrow d={`M 340 ${Y[1] + 25} L 658 ${Y[1] + 25}`} tone="stop" label="Có" lx={499} ly={Y[1] + 17} />
+      <Box x={660} y={Y[1]} w={510} h={50} title="Dòng xám “CV không được duyệt”" sub="không bấm được · đã mở khoá: CO 14 (chờ chốt)" tone="stop" />
+      <Arrow d={`M 340 ${Y[2] + 25} L 378 ${Y[2] + 25}`} label="Có" lx={359} ly={Y[2] + 17} />
+      <Box x={380} y={Y[2]} w={220} h={50} title="NTD đã mở khoá trước đó?" tone="wait" />
+      <Arrow d={`M 600 ${Y[2] + 15} L 658 ${Y[2] - 8}`} tone="brand" label="Có" lx={628} ly={Y[2] - 4} />
+      <Arrow d={`M 600 ${Y[2] + 35} L 658 ${Y[2] + 52}`} label="Không" lx={628} ly={Y[2] + 60} />
+      <Box x={660} y={Y[2] - 30} w={510} h={42} title="Xem bình thường — bản tại thời điểm chặn / tắt" sub="không cập nhật thêm" tone="money" />
+      <Box x={660} y={Y[2] + 30} w={510} h={44} title="Tên che, tag “Không khả dụng”, nút Mở khoá tắt" sub="câu chữ tag chờ chốt" tone="side" />
+      <Arrow d={`M 340 ${Y[3] + 25} L 658 ${Y[3] + 25}`} label="Chưa" lx={499} ly={Y[3] + 17} />
+      <Box x={660} y={Y[3]} w={510} h={50} title="CV che PI · nút Mở khoá" />
+      <Arrow d={`M 340 ${Y[4] + 15} L 658 ${Y[4] - 4}`} tone="brand" label="Còn" lx={499} ly={Y[4] - 2} />
+      <Arrow d={`M 340 ${Y[4] + 35} L 658 ${Y[4] + 52}`} label="Hết" lx={499} ly={Y[4] + 58} />
+      <Box x={660} y={Y[4] - 26} w={510} h={42} title="Xem đầy đủ bản mới nhất" tone="money" />
+      <Box x={660} y={Y[4] + 30} w={510} h={44} title="Che PI lại · mở khoá lại trừ 1 lượt" tone="wait" />
+      <RuleBar y={492}>Chặn công ty / tắt CV / Not approved: ứng viên <tspan fontWeight={700} fill={INK}>không có trong kết quả tìm kiếm</tspan>. Chặn công ty: mở link trực tiếp cũng không xem được.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpBlockFlow() {
+  return (
+    <Frame label="Quy trình ứng viên chặn công ty" w={1200} h={520}>
+      <Premise title="ỨNG VIÊN CHẶN CÔNG TY — công ty không tìm thấy ứng viên, và không biết mình bị chặn">
+        Tối đa <tspan fontWeight={700} fill={INK}>50 công ty</tspan>. Áp cho mọi CV đang hiển thị và mọi tài khoản NTD của công ty đó.
+      </Premise>
+      <Lane y={82} h={84} label="ỨNG VIÊN" />
+      <Box x={30} y={100} w={240} h={56} title="Chặn công ty A" sub="theo tên hoặc website" tone="brand" />
+      <Lane y={178} h={170} label="HỆ THỐNG" />
+      <Arrow d="M 150 156 L 150 198" />
+      <Box x={30} y={200} w={240} h={60} title="Loại ứng viên khỏi" sub="kết quả tìm kiếm của A" />
+      <Arrow d="M 270 230 L 318 230" />
+      <Box x={320} y={200} w={220} h={60} title="A đã mở khoá ứng viên?" tone="wait" />
+      <Arrow d="M 540 218 L 598 212" tone="brand" label="Có" lx={569} ly={206} />
+      <Arrow d="M 540 244 L 598 296" label="Không" lx={562} ly={286} anchor="end" />
+      <Box x={600} y={190} w={280} h={50} title="Chụp lại bản CV" sub="tại thời điểm chặn" />
+      <Box x={600} y={270} w={280} h={60} title="Đánh dấu Không khả dụng" sub="trong thư mục của A" />
+      <Lane y={364} h={90} label="CÔNG TY A" />
+      <path d="M 880 215 L 1045 215 L 1045 380" fill="none" stroke={BR} strokeWidth={1.8} markerEnd="url(#pf-b)" />
+      <Box x={920} y={382} w={250} h={56} title="Vẫn xem bản đã chụp" sub="đầy đủ thông tin" tone="money" />
+      <Arrow d="M 740 330 L 740 380" />
+      <Box x={600} y={382} w={280} h={56} title="Tag Không khả dụng" sub="nút Mở khoá tắt" tone="side" />
+      <Arrow d="M 150 260 L 150 380" dashed />
+      <Box x={30} y={382} w={240} h={56} title="Đơn ứng tuyển cũ" sub="không ảnh hưởng" tone="side" />
+      <RuleBar y={470} h={40}>Không gửi email cho NTD (tránh lộ việc chặn). Chặn website áp cho mọi công ty trùng domain. Không chặn ứng tuyển.</RuleBar>
+    </Frame>
+  )
+}
+
+export function BlockOverviewFlow() {
+  return (
+    <Frame label="Ẩn hồ sơ với công ty: chặn công ty A thì điều gì xảy ra" w={1200} h={390}>
+      <Premise title="ẨN HỒ SƠ VỚI CÔNG TY — chỉ chặn Talent Pool, không chặn ứng tuyển">
+        Tối đa <tspan fontWeight={700} fill={INK}>50</tspan> công ty và website. Áp cho mọi CV đang hiển thị và mọi tài khoản NTD của công ty đó.
+      </Premise>
+      <Box x={30} y={170} w={280} h={64} title="Bạn chặn công ty A" sub="theo tên công ty hoặc website" tone="brand" />
+      <Arrow d="M 310 196 L 418 122" />
+      <Arrow d="M 310 202 L 418 202" />
+      <Arrow d="M 310 208 L 418 282" />
+      <Box x={420} y={94} w={740} h={56} title="Công ty A không tìm thấy và không mở được CV của bạn" sub="kể cả bằng đường link · không nhận cập nhật CV mới · không được thông báo" tone="stop" />
+      <Box x={420} y={174} w={740} h={56} title="Các công ty khác vẫn tìm thấy bạn bình thường" sub="nếu bạn đang hiển thị CV với nhà tuyển dụng" tone="money" />
+      <Box x={420} y={254} w={740} h={56} title="Bạn vẫn ứng tuyển được vào tin của công ty A" sub="A nhận đơn và xem CV trong đơn như bình thường" tone="side" />
+      <RuleBar y={334} h={40}>Công ty A thấy trạng thái <tspan fontWeight={700} fill={INK}>“Không khả dụng”</tspan> giống hệt khi bạn tắt hiển thị CV — A không biết mình bị chặn.</RuleBar>
+    </Frame>
+  )
+}
+
+export function AdminApplicationsFlow() {
+  return (
+    <Frame label="Applications: đơn ứng tuyển đi qua các thao tác Approve, Reject, Recall, Withdraw" w={1200} h={470}>
+      <Premise title="DUYỆT CV, KHÔNG DUYỆT TỪNG ĐƠN — Approve / Reject / Recall áp cho mọi đơn cùng phiên bản CV">
+        <tspan fontWeight={700} fill={INK}>Withdraw</tspan> chỉ áp cho đơn đang thao tác. Mọi quyết định <tspan fontWeight={700} fill={INK}>không hoàn tác được</tspan>.
+      </Premise>
+      <Box x={30} y={204} w={190} h={60} title="Ứng viên nộp đơn" />
+      <Arrow d="M 220 234 L 288 234" />
+      <Box x={290} y={204} w={170} h={60} title="CV Status lúc nộp" sub="hệ thống kiểm tra" tone="wait" />
+      <Arrow d="M 460 222 L 558 136" tone="brand" label="Qualified" lx={500} ly={170} />
+      <Arrow d="M 460 246 L 558 318" label="chưa quét / chưa đạt" lx={500} ly={302} anchor="end" />
+      <Box x={560} y={100} w={280} h={64} title="Qualified · Sent" sub="NTD nhận hồ sơ (Application Received)" tone="money" />
+      <Box x={560} y={290} w={280} h={70} title="Not Sent — đơn bị giữ" sub="Waiting for scan · Can’t read" sub2="Not Enough Information" tone="wait" />
+      <Arrow d="M 700 290 L 700 166" tone="brand" label="Quét xong đủ mục / Approve CV" lx={708} ly={232} anchor="start" />
+      <Box x={930} y={86} w={240} h={56} title="Rejected · Recall" sub="NTD: “Hồ sơ đã bị thu hồi” · CO 9" tone="stop" />
+      <Box x={930} y={204} w={240} h={56} title="… · Withdrawn" sub="đơn biến mất phía NTD · CO 10" tone="side" />
+      <Box x={930} y={322} w={240} h={56} title="Rejected · Not Sent" sub="NTD không bao giờ thấy" tone="stop" />
+      <Arrow d="M 840 122 L 928 114" tone="stop" label="Recall CV" lx={884} ly={108} />
+      <Arrow d="M 840 146 L 928 222" label="Withdraw" lx={872} ly={196} anchor="end" />
+      <Arrow d="M 840 306 L 928 244" label="Withdraw" lx={872} ly={262} anchor="end" />
+      <Arrow d="M 840 336 L 928 350" tone="stop" label="Reject CV" lx={884} ly={360} />
+      <RuleBar y={408} h={44}>Recall và Withdraw chỉ Admin / CS. Withdraw giữ nguyên CV Status, ứng viên <tspan fontWeight={700} fill={INK}>ứng tuyển lại được</tspan>; Recall / Reject thì không.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvStatusLifecycle() {
+  return (
+    <Frame label="Vòng đời CV Status: CV vào trạng thái nào và chuyển khi nào" w={1200} h={560}>
+      <Premise title="VÒNG ĐỜI CV STATUS — gắn với phiên bản CV; chỉ Qualified tới được NTD">
+        <tspan fontWeight={700} fill={INK}>Rejected</tspan> là trạng thái cuối. Muốn dùng lại, ứng viên tải bản CV mới (phiên bản mới, xét lại từ đầu).
+      </Premise>
+      <Box x={30} y={96} w={220} h={50} title="CV mới tải lên" tone="side" />
+      <Box x={30} y={164} w={220} h={56} title="CV từ hệ thống cũ" sub="chưa có dữ liệu parse" tone="side" />
+      <Box x={30} y={296} w={220} h={56} title="CV từ hệ thống cũ" sub="có dữ liệu parse cũ" tone="side" />
+      <Box x={300} y={118} w={200} h={64} title="Waiting for scan" sub="đang chờ quét (~15 giây / CV)" tone="wait" />
+      <Arrow d="M 250 121 L 298 140" />
+      <Arrow d="M 250 190 L 298 164" />
+      <Box x={560} y={96} w={220} h={56} title="Saramin CV" sub="tạo trong form, đủ mục" tone="side" />
+      <Box x={560} y={220} w={220} h={64} title="Đọc được và" sub="đủ mục bắt buộc?" tone="brand" />
+      <Arrow d="M 420 182 L 600 218" label="Quét xong" lx={500} ly={192} />
+      <Arrow d="M 250 324 L 558 266" />
+      <Box x={860} y={96} w={300} h={56} title="Qualified" sub="đơn được gửi · hiện trên Talent Pool" tone="money" />
+      <Box x={860} y={230} w={300} h={56} title="Not Enough Information" sub="thiếu mục · Not Sent, vào CV review" tone="wait" />
+      <Box x={860} y={330} w={300} h={56} title="Can’t read" sub="không đọc được chữ · vào CV review" tone="wait" />
+      <Box x={560} y={420} w={220} h={56} title="Rejected" sub="trạng thái cuối · chỉ xem" tone="stop" />
+      <Arrow d="M 780 124 L 858 124" tone="brand" />
+      <Arrow d="M 780 236 L 858 140" tone="brand" label="Đủ" lx={808} ly={182} />
+      <Arrow d="M 780 252 L 858 258" label="Thiếu mục" lx={818} ly={248} />
+      <Arrow d="M 780 268 L 858 352" label="Không đọc được" lx={806} ly={318} anchor="end" />
+      <Arrow d="M 1060 230 L 1060 154" tone="brand" label="Approve CV" lx={1068} ly={196} anchor="start" />
+      <Arrow d="M 900 286 L 762 418" tone="stop" label="Reject CV" lx={846} ly={372} anchor="start" />
+      <Arrow d="M 900 386 L 782 436" tone="stop" />
+      <path d="M 1160 124 L 1182 124 L 1182 452 L 784 452" fill="none" stroke="#e11d48" strokeWidth={1.8} strokeDasharray="5 4" markerEnd="url(#pf-s)" />
+      <text x={1176} y={470} textAnchor="end" fontSize={11} fill={MUT}>Recall CV · Reject CV (Talent pool)</text>
+      <RuleBar y={496} h={44}>Can’t read cũng <tspan fontWeight={700} fill={INK}>Approve</tspan> được → Qualified (NTD không lọc được theo kỹ năng). Quét lỗi: CV giữ Waiting for scan, Admin duyệt tay.</RuleBar>
+    </Frame>
+  )
+}
+
+export function OldCvScanFlow() {
+  return (
+    <Frame label="CV từ hệ thống cũ chưa parse được quét khi ứng viên ứng tuyển hoặc tải file mới" w={1200} h={450}>
+      <Premise title="CV TỪ HỆ THỐNG CŨ CHƯA PARSE — Waiting for scan, chỉ quét 1 lần khi ứng viên dùng CV">
+        Không hiện trên Talent Pool cho tới khi được quét. Chỉ sửa tên CV (không đổi file): <tspan fontWeight={700} fill={INK}>không quét</tspan>.
+      </Premise>
+      <Box x={30} y={188} w={230} h={64} title="Waiting for scan" sub="CV hệ thống cũ, chưa parse" tone="wait" />
+      <Box x={330} y={110} w={260} h={64} title="Ứng tuyển bằng CV này" sub="gửi đi quét 1 lần · đơn giữ Not Sent" />
+      <Box x={330} y={266} w={260} h={64} title="Tải lên file mới" sub="quét như CV mới tải lên" />
+      <Arrow d="M 260 208 L 328 146" label="ứng viên" lx={300} ly={168} anchor="end" />
+      <Arrow d="M 260 232 L 328 294" />
+      <Box x={650} y={188} w={160} h={64} title="Kết quả quét" tone="brand" />
+      <Arrow d="M 590 142 L 648 210" />
+      <Arrow d="M 590 298 L 648 230" />
+      <Box x={900} y={84} w={270} h={56} title="Qualified" sub="đơn được gửi" tone="money" />
+      <Box x={900} y={160} w={270} h={56} title="Not Enough Information" sub="vào CV review" tone="wait" />
+      <Box x={900} y={236} w={270} h={56} title="Can’t read" sub="vào CV review" tone="wait" />
+      <Box x={900} y={312} w={270} h={56} title="Giữ Waiting for scan" sub="quét lỗi · chờ Admin duyệt tay" tone="stop" />
+      <Arrow d="M 810 210 L 898 112" tone="brand" label="Đủ mục" lx={846} ly={150} anchor="end" />
+      <Arrow d="M 810 216 L 898 188" label="Thiếu mục" lx={856} ly={190} anchor="end" />
+      <Arrow d="M 810 228 L 898 264" label="Không đọc được" lx={852} ly={262} anchor="end" />
+      <Arrow d="M 810 238 L 898 340" tone="stop" label="Quét lỗi" lx={846} ly={308} anchor="end" />
+      <RuleBar y={390} h={44}>Quét lỗi thì lần ứng tuyển sau <tspan fontWeight={700} fill={INK}>không quét lại</tspan>. CV cũ đã có parse cũ: không quét lại khi ứng tuyển, chỉ quét khi tải file mới.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpUnlockLifecycle() {
+  const X0 = 60, PX = 1080 / 97
+  const dx = (d: number) => X0 + d * PX
+  return (
+    <Frame label="Vòng đời một lần mở khoá 90 ngày và ví dụ mở khoá 15/11/2026" w={1200} h={440}>
+      <Premise title="MỞ KHOÁ 90 NGÀY — xanh, vàng, xám; hết hạn thì che PI lại">
+        Hiệu lực đến <tspan fontWeight={700} fill={INK}>23:59:59 ngày thứ 90</tspan> (ngày mở khoá + 89 ngày), giờ Việt Nam. Gắn với ứng viên, không với CV.
+      </Premise>
+      <Box x={30} y={100} w={210} h={80} title="Đã lưu" sub="chưa mở khoá" />
+      <Arrow d="M 240 140 L 298 140" tone="brand" label="−1 lượt" lx={269} ly={132} />
+      <Box x={300} y={100} w={270} h={80} title="Còn hạn — nhãn xanh" sub="Khả dụng đến DD/MM/YYYY" sub2="còn N ngày" tone="brand" />
+      <Arrow d="M 570 140 L 628 140" label="còn 7 ngày" lx={599} ly={132} />
+      <Box x={630} y={100} w={250} h={80} title="Sắp hết — nhãn vàng" sub="còn ≤ 7 ngày" tone="wait" />
+      <Arrow d="M 880 140 L 938 140" tone="stop" label="qua 23:59:59" lx={909} ly={132} />
+      <Box x={940} y={100} w={230} h={80} title="Hết hạn — nhãn xám" sub="Hết hạn DD/MM/YYYY" sub2="tên che lại" tone="side" />
+      <Arrow d="M 1055 180 C 1055 232, 435 232, 435 182" dashed label="mở khoá lại — trừ 1 lượt, tính lại 90 ngày" lx={745} ly={226} />
+      <text x={X0} y={268} fontSize={10.5} fontWeight={800} letterSpacing="0.04em" fill={MUT}>VÍ DỤ: MỞ KHOÁ NGÀY 15/11/2026</text>
+      <rect x={dx(0)} y={280} width={dx(82) - dx(0)} height={30} fill="var(--color-brand-soft)" stroke={BR} strokeWidth={1.2} />
+      <rect x={dx(82)} y={280} width={dx(90) - dx(82)} height={30} fill="#fffbeb" stroke={AMB} strokeWidth={1.2} />
+      <rect x={dx(90)} y={280} width={dx(97) - dx(90)} height={30} fill="var(--color-surface)" stroke="var(--color-line)" strokeWidth={1.2} />
+      <text x={dx(0)} y={328} fontSize={10.5} fill={INK}>15/11/2026</text>
+      <text x={dx(41)} y={300} fontSize={10.5} textAnchor="middle" fill={BR}>xanh — còn &gt; 7 ngày</text>
+      <text x={dx(82)} y={328} fontSize={10.5} textAnchor="middle" fill={AMB}>05/02</text>
+      <text x={dx(90)} y={346} fontSize={10.5} textAnchor="end" fill={INK}>khả dụng đến hết 12/02/2027</text>
+      <text x={dx(93.5)} y={300} fontSize={10} textAnchor="middle" fill={MUT}>hết hạn</text>
+      <RuleBar y={384} h={44}>Đổi CV hiển thị: giữ ngày mở khoá và hạn, không trừ thêm lượt. Không gửi email hết hạn. Sales nhắc NTD tải CV về máy ngay sau khi mở khoá.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpKanbanDrag() {
+  return (
+    <Frame label="Kéo thẻ trong thư mục Talent Pool dạng bảng" w={1200} h={520}>
+      <Premise title="KÉO THẺ TRONG THƯ MỤC DẠNG BẢNG — thẻ hết hạn kéo sang cột khác là mở khoá lại">
+        Thẻ hết hạn <tspan fontWeight={700} fill={INK}>giữ nguyên cột</tspan> hiện tại; kéo về Saved thì không trừ lượt.
+      </Premise>
+      <Box x={30} y={196} w={220} h={70} title="Thẻ đang ở đâu," sub="trạng thái gì?" tone="wait" />
+      <Arrow d="M 250 215 C 285 215, 285 118, 318 118" label="chưa mở khoá" lx={284} ly={150} anchor="end" />
+      <Arrow d="M 250 231 L 318 195" tone="brand" label="còn hạn" lx={290} ly={204} anchor="end" />
+      <Arrow d="M 250 248 C 285 248, 285 282, 318 282" tone="stop" label="hết hạn" lx={290} ly={276} anchor="end" />
+      <Box x={320} y={90} w={330} h={56} title="Chỉ nằm ở cột Saved" sub="không kéo ra được nếu chưa mở khoá" tone="side" />
+      <Box x={320} y={170} w={330} h={50} title="Kéo tự do giữa các cột" tone="money" />
+      <Box x={320} y={250} w={330} h={64} title="Giữ nguyên cột hiện tại" sub="tên che, chân thẻ xám “Hết hạn”" tone="wait" />
+      <Arrow d="M 650 282 L 698 282" />
+      <Box x={700} y={255} w={180} h={54} title="Kéo đi đâu?" tone="wait" />
+      <Arrow d="M 880 270 L 938 225" label="về Saved" lx={905} ly={238} />
+      <Arrow d="M 880 296 L 938 322" tone="brand" label="cột khác" lx={905} ly={326} />
+      <Box x={940} y={200} w={230} h={50} title="Được" sub="không trừ lượt" tone="money" />
+      <Box x={940} y={296} w={230} h={54} title="Pop-up mở khoá lại" sub="trừ 1 lượt" tone="brand" />
+      <Arrow d="M 1000 350 C 1000 380, 660 380, 660 398" tone="brand" label="xác nhận" lx={830} ly={376} />
+      <Arrow d="M 1040 350 L 870 398" tone="stop" label="hết lượt" lx={980} ly={392} />
+      <Arrow d="M 1080 350 L 1080 398" label="huỷ" lx={1090} ly={380} anchor="start" />
+      <Box x={560} y={400} w={200} h={56} title="Thẻ sang cột mới" sub="hạn mới 90 ngày" tone="money" />
+      <Box x={780} y={400} w={180} h={56} title="Pop-up hết lượt" sub="như mở khoá thường" tone="stop" />
+      <Box x={980} y={400} w={190} h={56} title="Thẻ về cột cũ" tone="side" />
+      <RuleBar y={474}>Hết lượt khi kéo thẻ hết hạn: hiện pop-up hết lượt như mở khoá thường.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpDeleteSequence() {
+  const L = { UV: 130, SYS: 470, MAIL: 790, NTD: 1080 }
+  const rows: [number, keyof typeof L, keyof typeof L, string, ('plain' | 'brand' | 'stop')?][] = [
+    [1, 'UV', 'SYS', 'Yêu cầu xoá tài khoản, nhập đúng OTP', 'stop'],
+    [2, 'SYS', 'SYS', 'Lưu họ tên (để gửi email)'],
+    [3, 'SYS', 'SYS', 'Che PI trên mọi CV (“Đã ẩn”)'],
+    [4, 'SYS', 'MAIL', 'CO 11 cho mỗi đơn đã gửi (bỏ đơn đã rút)', 'brand'],
+    [5, 'SYS', 'MAIL', 'CO 15 cho mỗi công ty đã mở khoá', 'brand'],
+    [6, 'MAIL', 'NTD', 'Email thông báo', 'brand'],
+    [7, 'NTD', 'SYS', 'Mở đơn / Talent Pool'],
+    [8, 'SYS', 'NTD', '“Tài khoản không khả dụng”, CV đã ẩn PI'],
+    [9, 'SYS', 'SYS', 'Trong 72 giờ: xoá file CV gốc và PI gốc, giữ bản đã che', 'stop'],
+    [10, 'NTD', 'SYS', 'Mở lại sau 72 giờ'],
+    [11, 'SYS', 'NTD', 'Vẫn xem bản đã che'],
+  ]
+  const y = (i: number) => 160 + i * 42
+  return (
+    <Frame label="Trình tự xoá tài khoản: che thông tin cá nhân, email, lưu trữ 72 giờ" w={1200} h={660}>
+      <Premise title="ỨNG VIÊN XOÁ TÀI KHOẢN — che PI ngay, email CO 11 + CO 15, xoá bản gốc trong 72 giờ">
+        NTD <tspan fontWeight={700} fill={INK}>vẫn xem được nội dung CV</tspan> — với mọi ô PI ghi “Đã ẩn”, cả trước lẫn sau mốc 72 giờ.
+      </Premise>
+      {(Object.keys(L) as (keyof typeof L)[]).map((k) => (
+        <g key={k}>
+          <Box x={L[k] - 100} y={84} w={200} h={44} title={{ UV: 'Ứng viên', SYS: 'Hệ thống', MAIL: 'Email', NTD: 'Nhà tuyển dụng' }[k]} tone={k === 'SYS' ? 'brand' : 'plain'} />
+          <path d={`M ${L[k]} 128 L ${L[k]} 640`} fill="none" stroke="var(--color-line)" strokeWidth={1.5} strokeDasharray="4 5" />
+        </g>
+      ))}
+      {rows.map(([n, a, b, t, tone], i) => {
+        const yy = y(i)
+        if (a === b) {
+          return (
+            <g key={n}>
+              <path d={`M ${L.SYS} ${yy - 10} L ${L.SYS + 40} ${yy - 10} L ${L.SYS + 40} ${yy + 6} L ${L.SYS + 6} ${yy + 6}`} fill="none" stroke={tone === 'stop' ? '#e11d48' : '#b9b6ae'} strokeWidth={1.6} markerEnd={`url(#pf-${tone === 'stop' ? 's' : 'p'})`} />
+              <text x={L.SYS + 50} y={yy + 2} fontSize={11} fill={tone === 'stop' ? '#be123c' : INK} {...HALO}><tspan fontWeight={800}>{n}. </tspan>{t}</text>
+            </g>
+          )
+        }
+        const back = L[b] < L[a]
+        return (
+          <g key={n}>
+            <Arrow d={`M ${L[a]} ${yy} L ${L[b] + (back ? 4 : -4)} ${yy}`} tone={tone ?? 'plain'} dashed={back || a === 'MAIL'} />
+            <text x={(L[a] + L[b]) / 2} y={yy - 7} fontSize={11} textAnchor="middle" fill={INK} {...HALO}><tspan fontWeight={800}>{n}. </tspan>{t}</text>
+          </g>
+        )
+      })}
+    </Frame>
+  )
+}
+
+export function CvtpCsAdminFlow() {
+  return (
+    <Frame label="CS tra cứu lượt mở khoá CV trên Admin" w={1200} h={380}>
+      <Premise title="ADMIN — TRA CỨU MỞ KHOÁ: công ty nào mở khoá, còn bao nhiêu ngày, đang xem bản nào">
+        Admin chỉ có tiếng Anh, xem đầy đủ, không che thông tin. Mỗi cặp <tspan fontWeight={700} fill={INK}>ứng viên – công ty</tspan> một dòng (lần mở khoá gần nhất).
+      </Premise>
+      <Box x={30} y={150} w={170} h={64} title="CS nhận câu hỏi" />
+      <Arrow d="M 200 182 L 238 182" />
+      <Box x={240} y={150} w={170} h={64} title="Câu hỏi về…" tone="wait" />
+      <Arrow d="M 410 170 C 435 170, 435 112, 458 112" label="một ứng viên" lx={430} ly={136} anchor="end" />
+      <Arrow d="M 410 194 C 435 194, 435 262, 458 262" label="một CV cụ thể" lx={430} ly={248} anchor="end" />
+      <Box x={460} y={80} w={320} h={64} title="Users › Jobseeker users" sub="khu vực Talent Pool unlocks" />
+      <Box x={460} y={230} w={320} h={64} title="Talent pool › bấm 1 CV" sub="tab Unlocked by companies" />
+      <Arrow d="M 620 144 L 620 228" label="bấm tên CV" lx={630} ly={190} anchor="start" />
+      <Arrow d="M 780 262 C 800 262, 800 190, 818 190" tone="brand" />
+      <Box x={820} y={150} w={350} h={80} title="Công ty nào mở khoá," sub="còn bao nhiêu ngày," sub2="đang xem bản nào (tag Older version)" tone="money" />
+      <RuleBar y={326}>Bộ lọc All / Active / Expired, 20 dòng / trang, mới nhất lên đầu. Không có trạng thái “Refunded”.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpDeleteEmails() {
+  return (
+    <Frame label="Ứng viên xoá tài khoản: gửi email nào cho công ty nào" w={1200} h={470}>
+      <Premise title="XOÁ TÀI KHOẢN — EMAIL NÀO CHO CÔNG TY NÀO: CO 11 theo đơn, CO 15 theo lần mở khoá">
+        Duyệt <tspan fontWeight={700} fill={INK}>từng công ty liên quan</tspan>; một công ty có thể nhận cả hai.
+      </Premise>
+      <Box x={30} y={210} w={190} h={64} title="Ứng viên xoá" sub="tài khoản" tone="stop" />
+      <Arrow d="M 220 242 L 258 242" />
+      <Box x={260} y={210} w={200} h={64} title="Duyệt từng công ty" sub="liên quan" />
+      <Arrow d="M 460 228 C 480 228, 480 128, 498 128" />
+      <Arrow d="M 460 256 C 480 256, 480 352, 498 352" />
+      <Box x={500} y={100} w={230} h={56} title="Có đơn đã gửi tới công ty?" tone="wait" />
+      <Arrow d="M 730 118 L 768 95" tone="brand" label="Có" lx={749} ly={98} />
+      <Arrow d="M 730 140 L 768 168" label="Không" lx={749} ly={172} anchor="end" />
+      <Box x={770} y={70} w={170} h={50} title="Đơn đã bị rút?" tone="wait" />
+      <Arrow d="M 940 86 L 988 70" tone="brand" label="Chưa" lx={964} ly={70} />
+      <Arrow d="M 940 104 L 988 120" label="Rồi" lx={964} ly={124} />
+      <Box x={990} y={50} w={180} h={40} title="CO 11 cho từng đơn" tone="brand" />
+      <Box x={990} y={100} w={180} h={40} title="Không gửi cho đơn đó" tone="side" />
+      <Box x={770} y={150} w={400} h={40} title="Không gửi CO 11" tone="side" />
+      <Box x={500} y={324} w={230} h={56} title="Công ty đã mở khoá" sub="trên Talent Pool?" tone="wait" />
+      <Arrow d="M 730 342 L 768 328" tone="brand" label="Có" lx={749} ly={326} />
+      <Arrow d="M 730 362 L 768 378" label="Chỉ lưu" lx={749} ly={386} anchor="end" />
+      <Box x={770} y={306} w={400} h={40} title="CO 15 cho công ty" tone="brand" />
+      <Box x={770} y={358} w={400} h={40} title="Không gửi" tone="side" />
+      <RuleBar y={418}>Công ty vừa có đơn vừa đã mở khoá: nhận <tspan fontWeight={700} fill={INK}>cả</tspan> CO 11 (cho từng đơn) và CO 15.</RuleBar>
+    </Frame>
+  )
+}
+
+export function CvtpBilingualSearch() {
+  return (
+    <Frame label="Tìm kiếm song ngữ trong các ô chọn" w={1200} h={340}>
+      <Premise title="TÌM SONG NGỮ — gõ tiếng Việt hay tiếng Anh đều ra, bất kể giao diện đang ở ngôn ngữ nào">
+        Chỉ hiển thị tên theo ngôn ngữ giao diện; <tspan fontWeight={700} fill={INK}>không</tspan> thêm dòng dịch.
+      </Premise>
+      <Box x={30} y={150} w={180} h={60} title="Người dùng gõ" />
+      <Arrow d="M 210 180 L 258 180" />
+      <Box x={260} y={150} w={230} h={60} title="Khớp tên đang hiển thị?" tone="wait" />
+      <Arrow d="M 490 166 C 515 166, 515 105, 538 105" tone="brand" label="Có" lx={515} ly={128} anchor="end" />
+      <Arrow d="M 490 194 C 515 194, 515 230, 538 230" label="Không" lx={515} ly={222} anchor="end" />
+      <Box x={540} y={80} w={630} h={50} title="Hiện, tô vàng chữ đã gõ — xếp trước" tone="money" />
+      <Box x={540} y={200} w={230} h={60} title="Khớp tên ngôn ngữ kia?" tone="wait" />
+      <Arrow d="M 770 218 L 818 196" tone="brand" label="Có" lx={794} ly={198} />
+      <Arrow d="M 770 244 L 818 262" label="Không" lx={794} ly={266} anchor="end" />
+      <Box x={820} y={170} w={350} h={44} title="Hiện, không tô vàng — xếp sau" tone="brand" />
+      <Box x={820} y={240} w={350} h={44} title="Không hiện" tone="side" />
+      <RuleBar y={294}>Chỉ tìm trên tầng ô chọn cho chọn: Jobs / Occupations chỉ tầng role; Industry tìm cả 3 tầng. Dòng cuối: “Select all results for …”.</RuleBar>
+    </Frame>
+  )
+}
+
 export const DIAGRAMS: Record<string, () => JSX.Element> = {
   'onboarding': OnboardingFlow,
   'product-chain': ProductFlow,
@@ -1533,4 +2049,18 @@ export const DIAGRAMS: Record<string, () => JSX.Element> = {
   'del-timeline': DeleteAccountTimeline,
   'cv-delete-options': CvDeleteOptionsFlow,
   'board-strip-queue': BoardStripQueueFlow,
+  'cvtp-channels': CvtpChannelsFlow,
+  'cvtp-events': CvtpEventsFlow,
+  'cvtp-review': CvtpReviewStates,
+  'cvtp-app-life': CvtpAppLifecycle,
+  'cvtp-withdraw': CvtpWithdrawFlow,
+  'cvtp-recall': CvtpRecallFlow,
+  'cvtp-decision': CvtpDecisionTree,
+  'cvtp-block': CvtpBlockFlow, 'block-overview': BlockOverviewFlow, 'admin-applications': AdminApplicationsFlow, 'cv-status-life': CvStatusLifecycle, 'old-cv-scan': OldCvScanFlow,
+  'cvtp-unlock-life': CvtpUnlockLifecycle,
+  'cvtp-kanban-drag': CvtpKanbanDrag,
+  'cvtp-delete-seq': CvtpDeleteSequence,
+  'cvtp-cs-admin': CvtpCsAdminFlow,
+  'cvtp-delete-emails': CvtpDeleteEmails,
+  'cvtp-bilingual': CvtpBilingualSearch,
 }

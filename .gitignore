@@ -8,3 +8,6 @@ tsconfig.tsbuildinfo
 
 # Spec md / zip files as received (kept locally, not committed)
 _source-files/
+
+# Source md copies and their images (kept locally, not committed)
+docs/

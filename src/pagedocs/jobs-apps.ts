@@ -746,260 +746,731 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
   /* ── Applications (admin) ─────────────────────────────────────────────────── */
   applicants: {
     logic: [
-      '**Một dòng là một HỒ SƠ ỨNG TUYỂN, không phải một người.** Ứng viên nộp ba tin là ba dòng. Bảng gom hồ sơ của **mọi công ty** để Operator và Admin / CS giữ **cổng gửi** của Saramin: hồ sơ nào đang bị giữ, hồ sơ nào đã tới nhà tuyển dụng (NTD), và NTD đang để thẻ ở đâu. (Tên cũ *Applicants*; đường dẫn cũ `/recruitment/applicants` vẫn chuyển hướng và **giữ nguyên bộ lọc**.)',
-      '**Một nguồn dữ liệu, nhiều góc nhìn.** Mỗi hồ sơ lưu trạng thái một lần; màn này đọc đúng dữ liệu mà NTD và ứng viên đọc. Bốn thứ hiện cạnh nhau: **CV Status** (*Qualified · Cannot Read · Not Enough Information · Rejected*), **Application Status** (*Not Sent · Sent · Recall* — chỉ 3 giá trị), **Stage · Employer** (vị trí thẻ trên Kanban của NTD, chỉ đọc) và **2 flag** *Viewed* / *Downloaded*.',
-      '**Không có nút gửi tay.** Hồ sơ tới NTD **ngay lúc nộp** khi CV là *Qualified*; nếu không thì nằm *Not Sent* cho tới khi Operator **Approve** — một lần Approve gửi **mọi** hồ sơ đang chờ dùng cùng phiên bản CV, ở mọi công ty.',
-      '**Approve, Reject, Recall là quyết định trên PHIÊN BẢN CV**, không trên riêng một hồ sơ: chúng áp cho mọi hồ sơ dùng cùng phiên bản CV đó. Phiên bản CV khác và CV khác của cùng ứng viên không đổi. Chi tiết: **Candidate management §4**.',
-      '**Thứ NTD nhận bị đóng băng lúc nộp.** File CV và nội dung CV được chụp lại theo hồ sơ; ứng viên sửa hay thay CV sau đó không đổi hồ sơ đã gửi. Cột CV ghi `v.1/2` khi NTD giữ v.1 mà ứng viên đã có v.2.',
-      'Mọi bộ lọc nằm trong URL — gửi link cho đồng nghiệp là họ thấy đúng màn hình bạn đang xem.',
+      '**Một dòng là một ĐƠN ỨNG TUYỂN, không phải một người.** Ứng viên nộp ba tin là ba dòng. Màn **Recruitment › Applications** gom đơn của **mọi công ty** để theo dõi đơn đang ở đâu, vì sao còn *Not Sent*, và thao tác trên từng đơn: **Approve / Reject** (đơn chờ duyệt), **Recall** (đơn đã gửi), **Withdraw** (ứng viên xin rút). (Tên cũ *Applicants*; đường dẫn cũ `/recruitment/applicants` vẫn chuyển hướng và giữ nguyên bộ lọc.)',
+      '**Duyệt CV, không duyệt từng đơn.** Approve / Reject / Recall áp cho **mọi đơn dùng cùng phiên bản CV**, ở mọi công ty. Phiên bản khác của cùng CV không bị ảnh hưởng. **Withdraw** thì ngược lại: **chỉ đơn đang thao tác**.',
+      '**CV tự đạt được gửi đi ngay, không vào hàng đợi.** **Saramin CV** (tạo trong form) luôn tự đạt nếu đủ mục bắt buộc. Đơn gắn CV đang **chờ quét** (*Waiting for scan*) hoặc **chờ duyệt** bị giữ ở **Not Sent** cho tới khi CV đạt hoặc có người duyệt. **Không có nút gửi tay.**',
+      '**Mọi quyết định không hoàn tác được.**',
+      '**Admin chỉ có giao diện tiếng Anh, xem đầy đủ thông tin (không che).** Mỗi lần mở CV đều được ghi log.',
     ],
     how: [
-      '**Tìm một hồ sơ:** gõ tên / email ứng viên, tên tin hoặc tên công ty vào ô tìm (khớp theo đầu từ, mọi từ phải khớp), hoặc mở **Filters** chọn *Company* / *Job*. Từ trang chi tiết một tin, nút **Applications (N)** mở sẵn bảng này lọc theo tin đó.',
-      '**Hàng đợi của Operator:** tab **Not sent** → lọc *CV Status = Cannot Read* hoặc *Not Enough Information* → ⋮ → **Approve** hoặc **Reject** (bắt buộc chọn lý do). Đọc **số hồ sơ và số công ty bị ảnh hưởng** trong hộp thoại trước khi xác nhận.',
-      '**Thu hồi một hồ sơ đã gửi (Admin / CS):** trên dòng *Sent* → ⋮ → **Recall** → chọn 1 trong 4 lý do → ghi chú nội bộ (bắt buộc, ≤ 500 ký tự) → xác nhận. **Không hoàn tác.**',
-      '**Xem CV bị từ chối:** tab *Not sent* → lọc *CV Status = Rejected*. Không có tab *Rejected*.',
-      '**Mở hồ sơ:** bấm vào dòng (hoặc tên file CV) — trang chi tiết mở ở **tab mới**, danh sách giữ nguyên trang và bộ lọc. Bấm tên ứng viên mở **tài khoản** của họ ở *Jobseeker users*.',
-      '**Tìm việc tồn:** bật **Overview** để xem bốn ô số. **Export** tải file Excel theo đúng bộ lọc đang chọn.',
+      '**Hàng đợi chờ duyệt:** tab **Not sent** + lọc *CV status = Waiting for scan, Can’t read, Not enough information* → ⋮ → **Approve CV…** hoặc **Reject CV…** (§4, §5).',
+      '**Thu hồi một đơn đã gửi (Admin / CS):** dòng *Qualified · Sent* → ⋮ → **Recall** → lý do, lời nhắn, ghi chú nội bộ → **Recall CV** (§6).',
+      '**Ứng viên xin rút đơn (Admin / CS):** ⋮ → **Withdraw application** → ghi chú nội bộ ghi **kênh và thời điểm** ứng viên yêu cầu → xác nhận (§7).',
+      '**Xem CV bị từ chối:** lọc *CV status = Rejected*. Không có tab *Rejected*.',
+      '**Mở đơn:** ⋮ → **View detail** (§3.4). Bấm tên ứng viên mở trang **Jobseeker users** của họ.',
     ],
     watch: [
-      '**“Rejected” là CV Status, không phải Application Status.** Cột *Application Status* chỉ in *Not Sent · Sent · Recall*, không bao giờ in *Rejected*.',
-      '**Operator hoặc Admin mở / tải CV ở đây KHÔNG bật flag** Viewed / Downloaded — hai cột này chỉ phản ánh hành động của NTD.',
-      '**Recall không hoàn tác được** — ứng viên không nộp lại được vào job đó (*CV review §6*). Recall chỉ làm được từ hồ sơ *Sent*, và chỉ Admin / CS.',
-      'Hai Operator cùng xử lý 1 CV: thao tác đầu tiên được lưu, người sau nhận *“CV đã được xử lý”*.',
-      'Mở hồ sơ ứng viên là chạm dữ liệu cá nhân và **bị ghi log** — cả lần mở danh sách (kèm số dòng) lẫn lần mở từng hồ sơ (`application.read`).',
-      'Cách diễn đạt *Not Sent* / *Cannot Read* / *Not Enough Information* là **chỉ dành cho Admin**. Ứng viên ở đầu kia của dòng đó thấy **In Review**.',
+      '**Reject / Recall áp cho mọi đơn cùng phiên bản CV**, ở mọi công ty — đọc kỹ **khối ảnh hưởng** trong hộp thoại trước khi bấm.',
+      '**Recall khác Withdraw:** Recall là CV không hợp lệ (NTD thấy *“Hồ sơ đã bị thu hồi”*, ứng viên **không** nộp lại được); Withdraw là ứng viên muốn rút (đơn **biến mất** phía NTD, ứng viên **ứng tuyển lại được**).',
+      '**Chọn lý do trước, rồi mới sửa lời nhắn** — đổi lý do sẽ điền lại lời nhắn.',
+      '**“Rejected” là CV Status, không phải Application Status.** Cột *Application status* chỉ in *Not sent · Sent · Recall · Withdrawn*.',
+      '**Operator / Admin mở hay tải CV ở đây KHÔNG bật flag** *Viewed* / *Downloaded* — hai cột này chỉ phản ánh hành động của NTD.',
+      'Hai người cùng xử lý 1 CV: thao tác đầu tiên được lưu, người sau nhận *“CV đã được xử lý”*.',
     ],
     blocks: [
       {
+        kind: 'table',
+        heading: 'Thông tin tài liệu',
+        cols: ['Mục', 'Giá trị'],
+        rows: [
+          ['**Site**', 'Admin (chỉ tiếng Anh)'],
+          ['**Màn hình**', 'Trang riêng trong menu **Recruitment › Applications** · trang con **chi tiết đơn** (*View detail*)'],
+          ['**Đường dẫn**', '`/recruitment/applications` · chi tiết `/recruitment/applications/:id`'],
+          ['**Ai dùng**', 'Admin, Operator, CS. **Recall** và **Withdraw** chỉ Admin / CS'],
+          ['**Liên quan**', '**CV & application statuses** (tra cứu mọi trạng thái) · **All Jobseeker CVs** (cùng hộp thoại Approve / Reject) · **Talent pool** · **Candidate management** (phía NTD) · **CV & Talent Pool guide** §4'],
+          ['**Tài liệu gốc**', '*User Guide – Admin: Applications* — `docs/user-guide-admin-applications.md` (ảnh ở `docs/images/applications/`)'],
+        ],
+      },
+
+      /* ── §1 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§1 · Tổng quan' },
+      { kind: 'diagram', id: 'admin-applications' },
+
+      /* ── §2 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§2 · Trạng thái CV và đơn ứng tuyển', path: '/recruitment/applications' },
+      {
+        kind: 'shot',
+        src: '/shots/applications/app-02-cot-trang-thai.png',
+        where: 'Admin',
+        caption: 'Các cột *CV status · From old system · Application status · Stage · Employer · Viewed · Downloaded · Applied*.',
+      },
+      {
+        kind: 'table',
+        heading: '2.1 CV Status',
+        note: 'Mỗi đơn có 2 trạng thái: **CV Status** (phiên bản CV nộp kèm có dùng được không) và **Application Status** (đơn đã tới NTD chưa). Chi tiết từng trạng thái, vì sao CV ở trạng thái đó và mỗi bên thấy gì: **CV & application statuses**.',
+        cols: ['CV Status', 'Nghĩa là', 'Thao tác được'],
+        rows: [
+          ['**Waiting for scan** 🆕', 'CV chưa được quét lần nào (CV mới tải lên đang quét, hoặc CV từ hệ thống cũ chưa có dữ liệu parse)', 'Approve · Reject · Withdraw application'],
+          ['**Qualified**', 'CV đạt (đủ mục bắt buộc, hoặc đã được Approve)', 'Recall CV · Withdraw application'],
+          ['**Can’t read**', 'File hỏng, có mật khẩu, hoặc bản scan không có chữ', 'Approve · Reject · Withdraw application'],
+          ['**Not Enough Information**', 'Đọc được nhưng thiếu mục bắt buộc: có kinh nghiệm cần **Học vấn + Kinh nghiệm**; mới đi làm cần **Học vấn**', 'Approve · Reject · Withdraw application'],
+          ['**Rejected**', 'Bị Reject hoặc Recall', 'Chỉ xem'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '2.2 Application Status',
+        cols: ['Application Status', 'Nghĩa là', 'NTD thấy'],
+        rows: [
+          ['**Not Sent**', 'Đang chờ quét / chờ duyệt, hoặc CV đã bị từ chối', 'Không thấy'],
+          ['**Sent**', 'Đã gửi tới NTD', 'Thẻ ở cột Application Received trở đi'],
+          ['**Recall**', 'Đã gửi rồi bị Saramin thu hồi', 'Dòng xám *“Hồ sơ đã bị thu hồi”*, không bấm, không kéo'],
+          ['**Withdrawn**', 'Ứng viên rút đơn qua CS', 'Đơn **biến mất** khỏi danh sách'],
+        ],
+      },
+      {
         kind: 'p',
-        text:
-          'Trạng thái và thao tác theo tài liệu *Candidate Management: Luồng trạng thái ứng tuyển* (14/10/2026). Phần còn lại của màn hình (tìm, Overview, trang chi tiết) theo build 08/10/2026: `saramin-vn-admin` `45954108` · `svn-be` `ee1db5ea9`. Toàn bộ luồng qua ba site nằm ở trang **Candidate management**.',
+        text: '**Stage · Employer** là vị trí thẻ trên kanban của NTD (*Application Received · In Process · Passed · Not This Time*) — **NTD** kéo thẻ, Admin chỉ đọc. Đơn chưa gửi hiện “—”. **Viewed** / **Downloaded**: thời điểm NTD mở / tải CV lần đầu; chưa thì “—”.',
       },
-
-      { kind: 'h', text: '§1 · Các cột trạng thái — đọc đúng chủ của từng cột', path: '/recruitment/applications' },
       {
         kind: 'table',
-        heading: 'Trạng thái trên một hồ sơ ứng tuyển',
-        note: 'Thứ tự cột: **CV Status · Application Status · Stage · Employer · Viewed · Downloaded**. Admin không bao giờ ghi được Stage hay 2 flag.',
-        cols: ['Cột', 'Ai làm thay đổi', 'Giá trị'],
+        heading: '2.3 Tổ hợp và ứng viên thấy gì',
+        note: 'Không có tổ hợp nào khác — gặp *Qualified · Not Sent*, *Rejected · Sent*, *Qualified · Recall* là **dữ liệu sai**, báo lỗi.',
+        cols: ['CV Status · Application Status', 'Nghĩa là', 'Ứng viên thấy'],
         rows: [
-          ['**CV Status**', 'Hệ thống (tự động), Operator (Approve / Reject), Admin / CS (Recall)', 'Qualified · Cannot Read · Not Enough Information · Rejected'],
-          ['**Application Status**', 'Hệ thống (Sent khi Qualified), Admin / CS (Recall)', 'Not Sent · Sent · Recall — **3 giá trị**; thêm *Withdrawn* khi *Withdraw application* triển khai xong'],
-          ['**Stage · Employer**', '**NTD** (kéo thẻ) — Admin chỉ đọc', 'Application Received · In Process (gom mọi cột giữa) · Passed · Not This Time. “—” khi Not Sent'],
-          ['**Viewed**', 'NTD mở chi tiết CV (lần đầu)', '✓ kèm ngày. “—” nếu chưa hoặc Not Sent'],
-          ['**Downloaded**', 'NTD tải CV, từng file hoặc Download All (lần đầu)', '✓ kèm ngày. “—” nếu chưa hoặc Not Sent'],
+          ['Qualified · Sent', 'Đã đạt, đã gửi', 'Application Received trở đi'],
+          ['Waiting for scan · Not Sent', 'Đang chờ quét', 'In Review'],
+          ['Can’t read / Not Enough Information · Not Sent', 'Chờ duyệt', 'In Review'],
+          ['Rejected · Not Sent', 'Bị từ chối trước khi gửi', 'Invalid Application'],
+          ['Rejected · Recall', 'Đã gửi rồi bị thu hồi', 'Application Withdrawn'],
+          ['(giữ nguyên) · Withdrawn', 'Ứng viên rút đơn', 'Application Withdrawn; **ứng tuyển lại được** nếu tin còn hiệu lực'],
         ],
       },
       {
         kind: 'table',
-        heading: 'Năm tổ hợp hợp lệ (CV Status · Application Status)',
-        note: 'Không có tổ hợp nào khác — *Qualified · Not Sent*, *Rejected · Sent*, *Qualified · Recall* đều là **dữ liệu sai**; gặp thì báo lỗi.',
-        cols: ['CV Status', 'Application Status', 'Nghĩa là', 'Ứng viên thấy'],
+        heading: '2.4 Menu ⋮ theo trạng thái',
+        cols: ['Trạng thái', 'Thao tác'],
         rows: [
-          ['Qualified', 'Sent', 'Đã đạt và đã gửi; thẻ ở Kanban của NTD', 'Theo thẻ và flag (Application Received / Viewed / Saved / In Process / Passed / Not This Time)'],
-          ['Cannot Read', 'Not Sent', 'Chờ Operator xử lý', 'In Review'],
-          ['Not Enough Information', 'Not Sent', 'Chờ Operator xử lý', 'In Review'],
-          ['Rejected', 'Not Sent', 'Bị từ chối trước khi gửi, kết thúc', 'Invalid Application'],
-          ['Rejected', 'Recall', 'Đã gửi rồi bị thu hồi, kết thúc', 'Application Withdrawn'],
+          ['Waiting for scan / Can’t read / Not Enough Information · Not Sent', 'View detail · **Approve CV…** · **Reject CV…** · **Withdraw application**'],
+          ['Qualified · Sent', 'View detail · **Recall** · **Withdraw application**'],
+          ['Rejected · … / … · Withdrawn', 'Chỉ View detail'],
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/app-04-menu-cho-duyet.png',
+        where: 'Admin',
+        caption: 'Menu ⋮ của đơn **đang chờ duyệt** (*Not enough information · Not sent*): View detail, Approve CV…, Reject CV…, Withdraw application.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/app-03-menu-da-gui.png',
+        where: 'Admin',
+        caption: 'Menu ⋮ của đơn **đã gửi** (*Qualified · Sent*): View detail, Recall, Withdraw application.',
+      },
+
+      /* ── §3 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§3 · Màn Applications' },
+      {
+        kind: 'shot',
+        src: '/shots/admin-apps/app-1-danh-sach.jpg',
+        where: 'Admin',
+        caption: 'Màn **Applications** (production, 25/12/2026): 6 thẻ tổng quan, tab, ô kỳ **Applied**, bộ lọc và danh sách đơn.',
+      },
+      {
+        kind: 'table',
+        heading: '3.1 Thẻ tổng quan',
+        note: 'Các thẻ tính theo kỳ ở ô **Applied** (ngày nộp đơn), cùng bộ lọc với bảng, trừ tab. Nút **Overview** ẩn / hiện các thẻ.',
+        cols: ['Thẻ', 'Ý nghĩa'],
+        rows: [
+          ['**Total applications**', 'Tổng số đơn nộp trong kỳ.'],
+          ['**Unique candidates**', 'Số ứng viên khác nhau đã nộp trong kỳ. Một người nộp 5 job đếm 1.'],
+          ['**Overdue (24h+)**', 'Đơn có CV **chưa duyệt xong** (chưa Qualified / Rejected) quá 24 giờ — việc trễ của Operator.'],
+          ['**New**', 'Đơn mới trong kỳ.'],
+          ['**Waiting on employer (7+ days)**', 'Đơn đã gửi, NTD **quá 7 ngày** chưa xử lý — danh sách gọi của CS / Sales.'],
+          ['**Avg time to rule**', 'Thời gian trung bình từ lúc nộp đến lúc đơn có kết quả kiểm tra (gửi hoặc không gửi). **Không tính đơn được gửi ngay lúc nộp** — nếu tính, các đơn CV đạt sẵn sẽ kéo con số về gần 0 và che mất thời gian chờ duyệt thật.'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '3.2 Tab, tìm kiếm, lọc',
+        note: 'Xem hàng đợi chờ duyệt: tab **Not sent** + *CV status = Waiting for scan, Can’t read, Not enough information*.',
+        cols: ['Phần', 'Chi tiết'],
+        rows: [
+          ['**Tab**', '**All · Not sent · Sent · Recall · Withdrawn** (theo Application Status)'],
+          ['**Search all columns**', 'Tìm trên mọi cột (tên ứng viên, tên CV, job, công ty…). Khớp **đầu từ**; gõ nhiều từ thì **mọi từ** phải khớp'],
+          ['**Filter**', 'Lọc theo **Company**, **Job**, **Location**, **CV status** (chọn nhiều giá trị), **CV type** (*Saramin CV / Upload / Profile*), NTD **đã tải / đã xem**, **From old system** (*All / Yes / No*), **Job IT / Job Non-IT**. **Clear all** bỏ hết bộ lọc. Xem CV bị từ chối: *CV status = Rejected*'],
+          ['**Applied**', 'Chọn kỳ theo ngày nộp đơn — áp cho cả thẻ và danh sách'],
+          ['**Sort**', 'Mặc định **Newest applied**'],
+          ['**Export**', 'Xuất Excel danh sách **đang lọc**, hoặc xuất CV (cần quyền `job:export`; tải về ở *Export history*)'],
+          ['Nút cột (góc phải)', 'Ẩn / hiện cột'],
+          ['Phân trang', '**Rows per page** (mặc định 20), chuyển trang'],
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/admin-apps/app-4-bo-loc.jpg',
+        where: 'Admin',
+        caption: 'Bảng **Filter**: Company, Job, Location, CV status, CV type, Employer downloaded / viewed, From old system, Job IT / Job Non-IT.',
+      },
+      {
+        kind: 'table',
+        heading: '3.3 Các cột',
+        cols: ['Cột', 'Ý nghĩa'],
+        rows: [
+          ['**Candidate**', 'Tên ứng viên, bấm để mở trang **Jobseeker user**'],
+          ['**CV**', 'Tên CV, nguồn (**Saramin CV** / file tải lên), phiên bản **v.x/y** của bản đã nộp. Phiên bản **màu cam** khi đơn đang dùng bản cũ hơn bản hiện tại của CV (vd `v.3/4`)'],
+          ['**Basic information**', 'Giới tính · ngày sinh · quốc tịch · số năm kinh nghiệm'],
+          ['**Work preference**', 'Nghề mong muốn · nơi làm việc · mức lương'],
+          ['**Contact**', 'Email, số điện thoại'],
+          ['**Applied to**', 'Tên job, bấm để mở job'],
+          ['**Company**', 'Công ty đăng job'],
+          ['**CV status**', 'Waiting for scan / Qualified / Not enough information / Can’t read / Rejected'],
+          ['**From old system**', 'Yes / No. CV từ hệ thống cũ chưa có dữ liệu parse ở *Waiting for scan*, được quét khi ứng viên ứng tuyển hoặc tải file mới'],
+          ['**Job IT / Job Non-IT**', 'Nhãn IT của **job** (không phải của CV) — theo nhóm *IT Development & Data* trong **Master data §3**'],
+          ['**Application status**', 'Not sent / Sent / Recall / Withdrawn'],
+          ['**Stage · Employer**', 'Vị trí thẻ trên kanban của NTD (Application Received, Passed…). Chưa gửi: “—”'],
+          ['**Viewed**', 'NTD đã mở xem CV chưa (thời điểm); chưa: “—”'],
+          ['**Downloaded**', 'NTD đã tải CV chưa (thời điểm); chưa: “—”'],
+          ['**Applied**', 'Thời gian nộp (vd *“4h ago”*)'],
+          ['**Actions**', 'Menu ⋮ (§2.4)'],
+        ],
+      },
+      { kind: 'h', text: '3.4 Trang chi tiết đơn (View detail)', path: '/recruitment/applications/:id' },
+      {
+        kind: 'p',
+        text: 'Mở bằng **View detail** trong menu ⋮. Đường dẫn: *Recruitment › Applications › {tên CV}* — **trang con** của Applications. Đơn không tồn tại và đơn ngoài phạm vi của bạn trả **cùng một lỗi**, để không dò được đơn của công ty khác.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/app-05-chi-tiet-cho-duyet.png',
+        where: 'Admin',
+        caption: 'Chi tiết đơn **đang chờ duyệt** (*Not enough information · Not sent*): nút **Approve CV…**, **Reject CV…**, **Withdraw application**.',
+      },
+      {
+        kind: 'table',
+        cols: ['Khu vực', 'Nội dung'],
+        rows: [
+          ['Đầu trang', 'Tên job / tên CV + phiên bản (vd `v.1/1`), tên ứng viên'],
+          ['Thông tin ứng viên', 'Tên, nhãn *Experienced* (nếu có), chức danh, giới tính · năm sinh · quốc tịch'],
+          ['5 ô tóm tắt', '*Work experience* (kèm tổng kinh nghiệm) · *Education* · *Desired job role* · *Desired salary* · *Preferred location*'],
+          ['**CV sent with this application**', 'Bản CV **đã nộp kèm đơn** (tên + phiên bản), xem trực tiếp, nút **Download**'],
+          ['**Parsed data**', 'Những gì hệ thống đọc được từ file (kèm **tên file và thời điểm đọc**): About, Education, Work experience… Dùng để **đối chiếu với file trước khi duyệt**'],
+          ['**Working preference set by the user**', 'Nghề, lĩnh vực, nơi làm việc, hình thức làm việc mong muốn'],
+          ['**Contact** (bên phải)', 'Số điện thoại, email, tổng kinh nghiệm, *Applications · Saved · Unlock*, *Last active*, *Updated*'],
+          ['**Application** (bên phải)', 'Tên CV + phiên bản, CV status, From old system, **Job IT / Job Non-IT**, Application status, Stage · employer, và **nút thao tác theo trạng thái**'],
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/app-06-chi-tiet-parsed-data.png',
+        where: 'Admin',
+        caption: '**Parsed data** (*“What the system extracted from {file} on {thời điểm}. Check it against the document above.”*) và **Working preference set by the user**.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/app-07-chi-tiet-da-gui.png',
+        where: 'Admin',
+        caption: 'Chi tiết đơn **đã gửi** (*Qualified · Sent*): nút **Recall**, **Withdraw application**.',
+      },
+      {
+        kind: 'table',
+        heading: 'Nút trong khung Application',
+        cols: ['Trạng thái đơn', 'Nút'],
+        rows: [
+          ['Chờ quét / chờ duyệt (Waiting for scan / Can’t read / Not enough information · Not sent)', '**Approve CV…** · **Reject CV…** · **Withdraw application**'],
+          ['Đã gửi (Qualified · Sent)', '**Recall** · **Withdraw application**'],
+          ['Rejected / Recall / Withdrawn', 'Không có nút (chỉ xem)'],
         ],
       },
       {
         kind: 'warn',
-        text:
-          '**Recall không phải ứng viên tự rút.** Recall nói *“đã tới công ty, rồi Saramin lấy lại”* — ứng viên **không tự thu hồi được** hồ sơ. Pipeline Status và 2 flag **giữ nguyên** giá trị lúc Recall để Admin tra cứu, nên cột Stage vẫn hiện vị trí thẻ lúc bị thu hồi.',
+        text: '**Khi tranh chấp “tôi đã gửi gì”, tin file trong *CV sent with this application*** — đó là đúng bản NTD nhận lúc nộp. Kiểm tra tên file trong dòng *Parsed data* trùng với bản đã nộp trước khi dùng phần đã phân tích để duyệt.',
       },
 
-      { kind: 'h', text: '§2 · Danh sách — cột, tab, lọc, xuất' },
+      /* ── §4 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§4 · Approve CV' },
+      { kind: 'p', text: '**Dùng khi:** CV đang chờ duyệt (hoặc **kẹt ở *Waiting for scan***) nhưng thực ra dùng được.' },
       {
-        kind: 'table',
-        heading: 'Cột (ẩn bớt bằng *chọn cột*)',
-        cols: ['Cột', 'In gì', 'Bấm vào'],
-        rows: [
-          ['**Candidate**', 'Họ tên trên CV. Tag *Deleted account* khi ứng viên đã xoá tài khoản; sau khi xoá hẳn (72 giờ) tag thay cho tên và không còn link', 'Mở **tài khoản** ở *Jobseeker users* (tab mới) — không phải CV'],
-          ['**CV**', 'Dòng 1: tên CV ứng viên đặt (hoặc tên file). Dòng 2: chip nguồn — *Saramin CV* · *Upload* · *Profile* — và phiên bản `v.1/2`', 'Tên CV mở **trang chi tiết** (tab mới)'],
-          ['**Basic information**', '*Giới tính · ngày sinh · quốc tịch* trên *học vấn cao nhất · số năm kinh nghiệm*', '—'],
-          ['**Work preference**', 'Vị trí / ngành mong muốn trên nơi làm, mức lương, hình thức', '—'],
-          ['**Contact**', 'Email trên số điện thoại', '—'],
-          ['**Applied to**', 'Tên tin', 'Mở tin trong console (tab mới)'],
-          ['**Company**', 'Tên công ty', 'Mở hồ sơ công ty ở CRM (tab mới)'],
-          ['**CV Status** · **Application Status** · **Stage · Employer** · **Viewed** · **Downloaded**', 'Năm cột trạng thái ở §1, đúng thứ tự này. 2 cột flag chỉ đọc, **hover hiện đầy đủ ngày giờ**', '—'],
-          ['**Applied**', 'Bao lâu trước (*3 days ago*); rê chuột thấy giờ chính xác', '—'],
-          ['**Actions** (⋮)', '*View details* · *Approve* · *Reject* · *Recall* — theo trạng thái (§3)', '—'],
-        ],
+        kind: 'shot',
+        src: '/shots/applications/cvr-approve-dialog.png',
+        where: 'Admin',
+        caption: 'Hộp thoại **Send this CV to the employer?** — phiên bản CV đang chờ ở bao nhiêu đơn, sẽ gửi tới bao nhiêu công ty, kèm file hiện tại (`v.1`). Nút **Approve and send**.',
       },
       {
         kind: 'table',
-        heading: 'Tab',
-        cols: ['Tab', 'Điều kiện lọc'],
+        cols: ['', 'Sau Approve'],
         rows: [
-          ['**All**', 'Tất cả'],
-          ['**Not sent**', 'Application Status = Not Sent (gồm Cannot Read, Not Enough Information, Rejected)'],
-          ['**Sent**', 'Application Status = Sent'],
-          ['**Recall**', 'Application Status = Recall'],
-          ['**Withdrawn** — *đang triển khai*', 'Application Status = Withdrawn (ứng viên xin rút đơn, CS thực hiện — **CV review §7**)'],
-        ],
-      },
-      {
-        kind: 'list',
-        heading: 'Lọc, tìm, sắp xếp, xuất',
-        items: [
-          '**Không có tab *Rejected*.** Xem CV bị từ chối: tab *Not sent* rồi lọc *CV Status = Rejected*. Xem hàng đợi chờ Operator: tab *Not sent* rồi lọc *CV Status = Cannot Read* hoặc *Not Enough Information*.',
-          '**Ô tìm** (*Search all columns…*): khớp **đầu từ** trong tên + email ứng viên, tên tin và tên công ty; gõ nhiều từ thì **mọi từ** phải khớp ở đâu đó.',
-          '**Filters**: *Company* · *Job* · **CV Status** (chọn nhiều giá trị) · **Viewed** (Có / Chưa) · **Downloaded** (Có / Chưa) · *Stage* · *Location* (so với **địa chỉ tự do trên CV**, không phải địa điểm của tin) · *CV type* (*Saramin CV · Upload · Profile*).',
-          '**Applied** ở đầu trang: khoảng ngày nộp — chọn sẵn (*This week*, *This month*…) hoặc tự chọn.',
-          '**Sort**: *Newest applied* (mặc định) · *Oldest applied* · *Candidate A → Z* · *Candidate Z → A*.',
-          '**Export** (cần `job:export`): file Excel theo bộ lọc + tab đang chọn, có thêm **4 cột** *Viewed (Yes / No)*, *Viewed at*, *Downloaded (Yes / No)*, *Downloaded at*. Tải về từ *Export history*.',
-        ],
-      },
-      {
-        kind: 'table',
-        heading: 'Overview — bốn ô số (nút *Overview* ở đầu trang bật / tắt, nhớ theo trình duyệt)',
-        note: 'Bốn ô tính trên **cùng bộ lọc với bảng, trừ tab**.',
-        cols: ['Ô', 'Đếm gì', 'Dùng để'],
-        rows: [
-          ['**Overdue · 24h**', 'Hồ sơ *Not Sent* nằm quá **24 giờ** chưa có quyết định', 'Việc trễ của Operator'],
-          ['**New · 7 days**', 'Hồ sơ nộp trong 7 ngày qua', 'Lượng vào mà cổng phải theo kịp'],
-          ['**Waiting on employer**', 'Hồ sơ đã gửi mà NTD **7 ngày chưa kéo thẻ**', 'Danh sách gọi điện của CS / Sales'],
-          ['**Avg time to rule**', 'Số giờ trung bình từ lúc nộp tới quyết định của Operator, 7 ngày qua. *—* khi 7 ngày không có quyết định nào', 'Đo tốc độ cổng'],
-        ],
-      },
-
-      { kind: 'h', text: '§3 · Thao tác: Approve, Reject, Recall (menu ⋮)' },
-      {
-        kind: 'table',
-        heading: 'Thao tác theo trạng thái',
-        cols: ['CV Status · Application Status', 'View details', 'Approve', 'Reject', 'Recall'],
-        rows: [
-          ['Cannot Read · Not Sent', 'Có', 'Có', 'Có', 'Không'],
-          ['Not Enough Information · Not Sent', 'Có', 'Có', 'Có', 'Không'],
-          ['Qualified · Sent', 'Có', 'Không', 'Không', 'Có (chỉ Admin / CS)'],
-          ['Rejected · Not Sent', 'Có', 'Không', 'Không', 'Không'],
-          ['Rejected · Recall', 'Có', 'Không', 'Không', 'Không'],
-        ],
-      },
-      {
-        kind: 'table',
-        heading: 'Một thao tác làm gì với mọi hồ sơ dùng cùng phiên bản CV',
-        cols: ['Thao tác', 'Hồ sơ đang là', 'Sau thao tác', 'Ứng viên thấy'],
-        rows: [
-          ['**Approve**', 'Đang chờ (Cannot Read / Not Enough Information · Not Sent)', 'Qualified · Sent, tạo thẻ ở cột Application Received của từng công ty; NTD nhận email', 'Application Received'],
-          ['**Approve**', 'Rejected, hoặc đã Sent', 'Không đổi', 'Không đổi'],
-          ['**Reject / Recall**', 'Chưa gửi (Not Sent)', 'Rejected · Not Sent', 'Invalid Application'],
-          ['**Reject / Recall**', 'Đã gửi (Sent, bất kỳ cột nào)', 'Rejected · Recall', 'Application Withdrawn'],
-        ],
-      },
-      {
-        kind: 'list',
-        heading: 'Luật của từng thao tác',
-        items: [
-          '**Reject:** bắt buộc chọn lý do. Hồ sơ chưa gửi → Rejected · Not Sent, NTD không bao giờ thấy. Hồ sơ đã gửi dùng cùng phiên bản CV → Rejected · Recall.',
-          '**Recall:** chỉ Admin / CS, chỉ từ hồ sơ *Sent* (ở bất kỳ cột nào). Chọn 1 trong 4 lý do — *Can’t read · Not a CV · CV but not enough information · Khác* — rồi nhập **ghi chú nội bộ** (bắt buộc, ≤ 500 ký tự); *Khác* có thêm ô lý do (bắt buộc, ≤ 200 ký tự). **Lý do nào cũng cùng kết quả.** Lý do và ghi chú chỉ lưu nội bộ.',
-          '**Hộp thoại** của cả ba thao tác hiện **số hồ sơ và số công ty bị ảnh hưởng** trước khi xác nhận.',
-          '**Lịch sử** của từng hồ sơ: ai thao tác, lúc nào, lý do, theo hồ sơ nào.',
-        ],
-      },
-
-      { kind: 'h', text: '§4 · Trang chi tiết hồ sơ', path: '/recruitment/applications/:id' },
-      {
-        kind: 'table',
-        note: 'Mở ở tab mới từ dòng hoặc tên CV. Hồ sơ không tồn tại và hồ sơ ngoài phạm vi của bạn trả **cùng một lỗi** (*“It does not exist, or it is outside the jobs you have access to.”*) — cố ý, để không dò được hồ sơ của công ty khác.',
-        cols: ['Khung', 'Đọc để biết'],
-        rows: [
-          ['**Thẻ ứng viên**', 'Họ tên, ứng tuyển lúc nào, tag *Deleted account* nếu có.'],
-          ['**Application**', 'Tên CV (*CV:*), nút *Open file*, chip nguồn, *CV Status*, và khối **CV version**: bản nào đang hiển thị trên tổng số bản (`v.1/2`).'],
-          ['**Contact**', 'Email, điện thoại, số năm kinh nghiệm.'],
-          ['**Working preference set by the user**', 'Nghề, ngành, nơi làm, lương, hình thức mong muốn.'],
-          ['**CV**', 'File ứng viên **đã gửi** được nhúng ngay trên trang (PDF), rồi các mục CV đã phân tích.'],
+          ['Đơn đang chờ **cùng phiên bản CV**', '**Qualified · Sent**, gửi cùng lúc'],
+          ['NTD', 'Thẻ mới ở cột Application Received, email báo đơn mới'],
+          ['Ứng viên', 'Application Received'],
+          ['Talent Pool', 'CV xuất hiện nếu ứng viên đang bật hiển thị'],
         ],
       },
       {
         kind: 'warn',
-        text:
-          '**File và các mục phân tích có thể là hai phiên bản khác nhau.** File nhúng là **đúng bản NTD đã nhận lúc nộp** (`v.1`); các mục phân tích bên dưới đọc CV **hiện tại** của ứng viên (`v.2`). Khi tranh chấp *“tôi đã gửi gì”*, **tin file, không tin các mục**.',
+        text: '**Đơn chuyển từ hệ thống cũ không tự gửi** cho NTD khi CV được duyệt — để một lần duyệt không gửi lại hàng loạt đơn cũ mà NTD đã xử lý từ trước. Các đơn này ở lại tab **Not sent**.',
       },
 
-      { kind: 'h', text: '§5 · Ai đổi được gì trên một hồ sơ' },
+      /* ── §5 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§5 · Reject CV' },
+      {
+        kind: 'p',
+        text: '**Dùng khi:** CV chưa đạt và không thể gửi tới NTD. Có ở **All Jobseeker CVs**, **Applications** và **Talent pool**, **cùng một hộp thoại**. Ở Talent pool, Reject được cả CV đã Qualified.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/cvr-reject-dialog-not-enough-info.png',
+        where: 'Admin',
+        caption: 'Hộp thoại **Reject this CV**, lý do *CV but not enough information* (chọn sẵn).',
+      },
+      {
+        kind: 'list',
+        heading: 'Các bước',
+        items: [
+          '**Chọn lý do trước** (nội bộ, ứng viên không thấy). Lý do điền sẵn lời nhắn.',
+          'Sửa **lời nhắn cho ứng viên** (bắt buộc, ≤ 300 ký tự). Ứng viên thấy tag **“Chưa được duyệt”** (mọi lý do dùng chung tag này) và một **nút** dưới lời nhắn — chọn trong 4 lựa chọn, ví dụ *Upload another CV* hoặc *No button* (theo ảnh).',
+          'Nhập **ghi chú nội bộ** (bắt buộc, ≤ 500 ký tự).',
+          'Kiểm tra **khối ảnh hưởng**: số đơn bị từ chối, số đơn bị thu hồi, số công ty. Bấm **Reject CV**.',
+        ],
+      },
       {
         kind: 'table',
-        cols: ['Ai', 'Làm được', 'Hồ sơ đổi thế nào'],
+        heading: 'Lý do và lời nhắn điền sẵn',
+        cols: ['Lý do', 'Lời nhắn điền sẵn'],
         rows: [
-          ['**Ứng viên**', 'Nộp · khoá hoặc xoá tài khoản. **Không** tự thu hồi được hồ sơ, **không** xoá được CV (Phase 1)', 'Tạo hồ sơ mới · xoá tài khoản: hồ sơ ở lại, NTD thấy *“Tài khoản đã bị xóa”*'],
-          ['**Hệ thống**', 'Kiểm tra CV lúc nộp', 'Qualified → *Sent*, tạo thẻ ở Application Received, email cho NTD · Cannot Read / Not Enough Information → *Not Sent*'],
-          ['**Operator**', '**Approve** / **Reject** hồ sơ đang chờ', 'Áp cho mọi hồ sơ cùng phiên bản CV (§3)'],
-          ['**Admin / CS**', '**Recall** hồ sơ đã gửi (cùng Approve / Reject)', '→ Rejected · Recall, áp cho mọi hồ sơ cùng phiên bản CV. Không hoàn tác'],
-          ['**NTD**', 'Kéo thẻ giữa các cột · mở / tải CV', 'Đổi Pipeline Status · bật flag Viewed / Downloaded (lần đầu). Chỉ trên hồ sơ *Sent*'],
+          ['**Can’t read**', '*“Hệ thống không đọc được nội dung trong file này. Bạn thử tải lên bản PDF xuất trực tiếp từ Word hoặc Google Docs giúp nhé.”*'],
+          ['**Not a CV**', '*“File bạn tải lên không phải một CV. Bạn kiểm tra và tải lại đúng file giúp nhé.”*'],
+          ['**CV but not enough information** (chọn sẵn)', '*“Hồ sơ chưa đủ thông tin để gửi tới nhà tuyển dụng. CV cần có học vấn, và có thêm kinh nghiệm làm việc nếu bạn đã đi làm. Bạn tải lên bản đầy đủ hơn, hoặc tạo CV trên Saramin giúp nhé.”*'],
+          ['**Other**', 'Tự viết (không có lời nhắn soạn sẵn)'],
+        ],
+      },
+      {
+        kind: 'warn',
+        text: '**Câu chữ lý do *CV but not enough information* trong tài liệu và trên hộp thoại khác nhau.** Hộp thoại: *“…CV cần có ít nhất một kinh nghiệm làm việc — hoặc học vấn nếu bạn chưa đi làm…”*; tài liệu: *“…CV cần có học vấn, và có thêm kinh nghiệm làm việc nếu bạn đã đi làm…”*. Câu của tài liệu khớp quy tắc ở §2.1 (người có kinh nghiệm cần cả hai) — cần sửa câu trên hộp thoại.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/cvr-reject-dialog-cant-read.png',
+        where: 'Admin',
+        caption: 'Lý do **Can’t read**.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/cvr-reject-dialog-not-a-cv.png',
+        where: 'Admin',
+        caption: 'Lý do **Not a CV**.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/cvr-reject-dialog-other.png',
+        where: 'Admin',
+        caption: 'Lý do **Other**: lời nhắn để trống, phải tự viết; nút mặc định *No button*.',
+      },
+      {
+        kind: 'table',
+        cols: ['', 'Sau Reject CV'],
+        rows: [
+          ['Đơn **chưa gửi**, cùng phiên bản CV', '**Rejected · Not Sent**. NTD không bao giờ thấy. Ứng viên: Invalid Application'],
+          ['Đơn **đã gửi**, cùng phiên bản CV', '**Tự động Recall** (§6)'],
+          ['Đơn đã Withdrawn / phiên bản CV khác', 'Không đổi'],
+          ['Talent Pool', 'Ứng viên rời kết quả tìm kiếm. NTD đã lưu / mở khoá thấy dòng *“CV không được duyệt”*. **Không hoàn lượt mở khoá**'],
+          ['Ứng viên', 'Nhãn từ chối trên danh sách CV, rê chuột xem lời nhắn. **Không gửi email**'],
         ],
       },
 
-      { kind: 'h', text: '§6 · Khoá tài khoản, xoá tài khoản' },
+      /* ── §6 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§6 · Recall CV' },
+      {
+        kind: 'p',
+        text: '**Dùng khi:** CV **đã gửi** tới NTD (*Qualified · Sent*) nhưng sau đó phát hiện không hợp lệ. **Chỉ Admin / CS.**',
+      },
+      {
+        kind: 'list',
+        heading: 'Các bước',
+        items: [
+          'Chọn **lý do** (như Reject CV), lời nhắn điền sẵn.',
+          'Phần ứng viên thấy: tag **“Application Withdrawn”** + lời nhắn (bắt buộc, ≤ 300 ký tự).',
+          '**Ghi chú nội bộ** (bắt buộc, ≤ 500 ký tự).',
+          'Kiểm tra khối ảnh hưởng, bấm **Recall CV**. **Có thể recall hàng loạt.**',
+        ],
+      },
+      {
+        kind: 'table',
+        cols: ['', 'Sau Recall CV'],
+        rows: [
+          ['Đơn **đã gửi**, cùng phiên bản CV', '**Rejected · Recall**'],
+          ['Đơn **chưa gửi**, cùng phiên bản CV', '**Rejected · Not Sent**'],
+          ['NTD', 'Dòng xám **“Hồ sơ đã bị thu hồi”**, không bấm, không kéo thẻ, không xem CV. Nhận email **CO 9** (*“Hồ sơ ứng tuyển vị trí … đã được thu hồi”*)'],
+          ['Ứng viên', 'Application Withdrawn kèm lời nhắn. **Không nộp lại được** vào job đó'],
+          ['Admin', 'Tab **Recall**. Vị trí thẻ và flag Viewed / Downloaded **giữ** để tra cứu'],
+        ],
+      },
+
+      /* ── §7 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§7 · Withdraw application' },
+      {
+        kind: 'p',
+        text: '**Dùng khi:** ứng viên liên hệ CS xin **rút đơn khỏi một job** (ứng viên không tự rút được). **Chỉ Admin / CS.** Áp dụng cho đơn **đã gửi** (*Qualified · Sent*) hoặc **đang chờ duyệt** (*· Not Sent*).',
+      },
+      {
+        kind: 'p',
+        text: '**Các bước:** menu ⋮ → **Withdraw application** → hộp thoại hiện công ty, job → nhập **ghi chú nội bộ** (kênh và thời điểm ứng viên yêu cầu) → xác nhận.',
+      },
+      {
+        kind: 'table',
+        cols: ['', 'Sau Withdraw application'],
+        rows: [
+          ['Đơn đang thao tác', 'Application Status = **Withdrawn**, CV Status **giữ nguyên**'],
+          ['Đơn khác (kể cả cùng phiên bản CV)', 'Không đổi'],
+          ['NTD (đơn đã gửi)', 'Đơn **biến mất** khỏi danh sách và mọi cột kanban; số đếm giảm. Nhận email **CO 10** (cùng nội dung với CO 9: *“Hồ sơ ứng tuyển vị trí … đã được thu hồi”*)'],
+          ['NTD (đơn chưa gửi)', 'Không thấy gì, không gửi email'],
+          ['Ứng viên', '*“Application Withdrawn”*. **Ứng tuyển lại được** vào tin đó nếu tin còn hiệu lực (đơn mới, đi qua kiểm duyệt như thường)'],
+          ['Admin', 'Tab **Withdrawn**. Đơn đang chờ duyệt rời hàng đợi'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Recall CV và Withdraw application, đặt cạnh nhau',
+        cols: ['', 'Recall CV', 'Withdraw application'],
+        rows: [
+          ['Lý do', 'CV không hợp lệ', 'Ứng viên muốn rút'],
+          ['CV Status', 'Rejected', 'Giữ nguyên'],
+          ['Phạm vi', 'Mọi đơn cùng phiên bản CV', 'Chỉ đơn đang thao tác'],
+          ['NTD thấy', 'Dòng *“Hồ sơ đã bị thu hồi”*', 'Đơn biến mất'],
+          ['Ứng tuyển lại', 'Không', 'Được'],
+        ],
+      },
+
+      /* ── §8 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§8 · Tóm tắt: mỗi thao tác, mỗi bên thấy gì' },
+      {
+        kind: 'table',
+        cols: ['Thao tác', 'Áp dụng cho', 'Phạm vi', 'Admin', 'NTD', 'Ứng viên'],
+        rows: [
+          ['**Approve CV**', 'Đơn chờ duyệt', 'Mọi đơn cùng phiên bản CV đang chờ', 'Qualified · Sent', 'Nhận hồ sơ, email', 'Application Received'],
+          ['**Reject CV**', 'Đơn chờ duyệt / CV ở Talent pool', 'Mọi đơn cùng phiên bản CV', 'Rejected · Not Sent (đã gửi: Recall)', 'Không thấy (đã gửi: *“Hồ sơ đã bị thu hồi”*)', 'Invalid Application'],
+          ['**Recall CV**', 'Đơn đã gửi', 'Mọi đơn cùng phiên bản CV', 'Rejected · Recall', '*“Hồ sơ đã bị thu hồi”*, CO 9', 'Application Withdrawn'],
+          ['**Withdraw application**', 'Đơn đã gửi / chờ duyệt', 'Chỉ đơn đó', '… · Withdrawn', 'Đơn biến mất, CO 10 (nếu đã gửi)', 'Application Withdrawn, ứng tuyển lại được'],
+        ],
+      },
+
+      /* ── §9 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§9 · Lưu ý khi sử dụng' },
+      {
+        kind: 'list',
+        items: [
+          '**Reject / Recall áp dụng cho mọi đơn cùng phiên bản CV**, ở mọi công ty. Đọc kỹ khối ảnh hưởng trước khi bấm.',
+          '**Recall và Withdraw khác nhau:** Recall là CV không hợp lệ (NTD thấy *“Hồ sơ đã bị thu hồi”*, ứng viên không nộp lại được); Withdraw là ứng viên muốn rút (đơn biến mất phía NTD, ứng viên ứng tuyển lại được).',
+          '**Withdraw:** ghi rõ trong ghi chú nội bộ **kênh và thời điểm** ứng viên yêu cầu.',
+          '**Chọn lý do trước, rồi mới sửa lời nhắn.**',
+          '**Không gỡ được quyết định.**',
+          '**Đơn kẹt ở *Waiting for scan*** (lượt quét lỗi): mở CV và **Approve / Reject tay** — hệ thống không tự quét lại.',
+        ],
+      },
+
+      /* ── §10 ────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§10 · Khoá tài khoản, xoá tài khoản' },
       {
         kind: 'table',
         note: 'Khoá tài khoản và xoá tài khoản đều **không rút hồ sơ nào** — hồ sơ ở nguyên cột cũ; hồ sơ đang chờ duyệt thì không được gửi đi (**Jobseeker users §4–§5**). Phase 1 **không có xoá CV**.',
         cols: ['Cách', 'Ai bấm', 'NTD được báo', 'Trên bảng này'],
         rows: [
-          ['**Ứng viên tự khoá tài khoản**', 'Ứng viên', 'Có — mỗi hồ sơ đã gửi một thông báo *ngừng sử dụng dữ liệu*', 'Không nhãn riêng'],
+          ['**Ứng viên tự khoá tài khoản**', 'Ứng viên', 'Có — mỗi đơn đã gửi một thông báo *ngừng sử dụng dữ liệu*', 'Không nhãn riêng'],
           ['**Admin *Deactivate***', 'HQ ở *Jobseeker users*', 'Có, như trên', 'Không nhãn riêng'],
-          ['**Xoá tài khoản** (ứng viên tự xoá, hoặc Admin *Delete*) — Phase 1', 'Ứng viên / HQ', 'Có — email **CO 11** cho các công ty đã nhận đơn hoặc đã mở khoá CV, ngay khi xác nhận xoá', 'Tag *Deleted account*; hồ sơ **không bị rút**. Phía NTD CV vẫn mở được nhưng **thông tin cá nhân bị ẩn**; NTD không đổi cột được nữa. Sau 72 giờ dữ liệu cá nhân bị xoá hẳn: tag thay cho tên'],
+          ['**Xoá tài khoản** (ứng viên tự xoá, hoặc Admin *Delete*) — Phase 1', 'Ứng viên / HQ', 'Có — ngay khi xác nhận xoá: **CO 11** cho các công ty đã nhận đơn, **CO 15** cho các công ty đã mở khoá CV; công ty vừa nhận đơn vừa đã mở khoá thì nhận **cả hai**', 'Tag *Deleted account*; hồ sơ **không bị rút**. Phía NTD CV vẫn mở được nhưng **thông tin cá nhân bị ẩn**; NTD không đổi cột được nữa. Sau 72 giờ dữ liệu cá nhân bị xoá hẳn: tag thay cho tên'],
           ['**Admin *Reactivate* / *Restore***', 'HQ', '—', 'Không có hồ sơ nào cần khôi phục — khoá không rút hồ sơ'],
         ],
       },
       {
         kind: 'warn',
-        text:
-          '**Khoá một người dùng KHÔNG từ chối CV của họ.** Nó chặn đăng nhập, gỡ họ khỏi CV search và rút các hồ sơ đang xử lý — nhưng CV Status giữ nguyên. Muốn CV bị từ chối thì phải **Reject / Recall** — một thao tác riêng, có chủ đích.',
+        text: '**Khoá một người dùng KHÔNG từ chối CV của họ.** CV Status giữ nguyên. Muốn CV bị từ chối thì phải **Reject / Recall** — một thao tác riêng, có chủ đích.',
       },
 
-      { kind: 'h', text: '§7 · Phía NTD — chuyện gì xảy ra sau khi hồ sơ được gửi' },
+      /* ── §11 ────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§11 · Phía NTD — sau khi đơn được gửi' },
       {
         kind: 'table',
-        note: '**Admin không bao giờ kéo thẻ thay NTD.** Kanban của mỗi tin: **Application Received** (cột đầu cố định) · các cột giữa do NTD thêm / xóa / đổi tên (*In Process*) · **Passed** và **Not This Time** (2 cột cuối cố định). Job mới mặc định: Application Received, Interview 1, Interview 2, Passed, Not This Time. Chi tiết: **Candidate management §5**.',
+        note: '**Admin không bao giờ kéo thẻ thay NTD.** Chi tiết kanban: **Candidate management §5**.',
         cols: ['Điều', 'Chi tiết'],
         rows: [
-          ['**Chỉ hồ sơ Sent lên Kanban**', 'Hồ sơ Not Sent **không bao giờ** xuất hiện — kể cả ô đếm, tìm kiếm, filter, Download All. Chặn ở tầng API.'],
-          ['**Liên hệ mở sẵn**', 'Nộp đơn **chính là sự đồng ý của ứng viên**, nên liên hệ trên bảng ứng viên mở sẵn, không tốn credit.'],
-          ['**Passed / Not This Time không phải điểm khoá**', 'NTD vẫn kéo thẻ **vào và ra** hai cột cuối được.'],
-          ['**Hồ sơ đã Recall**', 'Nhãn thu hồi, toàn bộ thông tin CV **bị khoá** (không xem, không tải, không kéo thẻ), nhận email.'],
-          ['**Ứng viên được cập nhật ngay**', 'Mỗi lần kéo thẻ đổi trạng thái ứng viên thấy trên *Việc đã ứng tuyển* ngay, không email lẻ; cuối tuần có 1 email tổng hợp.'],
+          ['**Chỉ đơn Sent lên kanban**', 'Đơn Not Sent **không bao giờ** xuất hiện — kể cả ô đếm, tìm kiếm, filter, Download All'],
+          ['**Liên hệ mở sẵn**', 'Nộp đơn chính là sự đồng ý của ứng viên — liên hệ trên bảng ứng viên mở sẵn, không tốn credit'],
+          ['**Passed / Not This Time không phải điểm khoá**', 'NTD vẫn kéo thẻ vào và ra hai cột cuối được'],
+          ['**Đơn đã Recall**', 'Dòng xám *“Hồ sơ đã bị thu hồi”*, không bấm, không kéo, không xem CV; NTD nhận **CO 9**'],
+          ['**Đơn đã Withdrawn**', 'Biến mất khỏi danh sách và mọi cột; NTD nhận **CO 10** (nếu đơn đã gửi)'],
         ],
       },
-
       {
         kind: 'example',
-        heading: 'Ví dụ — một CV, ba hồ sơ, từ lúc nộp tới lúc thu hồi',
+        heading: 'Ví dụ — một CV, ba đơn: Approve, Withdraw, Recall',
         scenario:
-          'Lan tải lên *CV_Lan.pdf* (bản 1.1), file thiếu mục Work Experience dù Lan chọn *Experienced* → **Not Enough Information**. Lan nộp tin *Kế toán* của công ty X, rồi nộp thêm hai tin của công ty Y và Z — cùng bản CV.',
-        cols: ['Bước', 'Lan thấy (Việc đã ứng tuyển)', 'Applications (Admin)', 'NTD thấy'],
+          'Lan tải lên *CV_Lan.pdf* (v.1), file thiếu mục Work Experience dù Lan chọn *Experienced* → **Not Enough Information**. Lan nộp tin của công ty X, Y và Z — cùng phiên bản CV.',
+        cols: ['Bước', 'Lan thấy', 'Applications (Admin)', 'NTD thấy'],
         rows: [
-          ['1 · Nộp ba tin', '*In Review* ×3', '3 dòng Not Enough Information · **Not Sent**, Stage “—”. Ô *Overdue · 24h* bắt đầu đếm sau 24 giờ', 'Không gì cả'],
-          ['2 · Operator **Approve** một dòng (hộp thoại: 3 hồ sơ, 3 công ty)', '*Application Received* ×3', 'Cả 3 dòng sang Qualified · **Sent** cùng lúc, Stage *Application Received*', 'X, Y, Z: mỗi công ty một thẻ mới ở cột đầu + email'],
-          ['3 · X mở CV, rồi tải CV', 'Đơn X: *Application Viewed* → *Application Saved*', 'Đơn X: ✓ Viewed, ✓ Downloaded', '—'],
-          ['4 · X kéo Lan sang *Interview 1*', 'Đơn X: *In Process*', 'Đơn X: Stage *In Process*', 'X: thẻ ở *Interview 1*'],
-          ['5 · Y kéo Lan sang *Not This Time*', 'Đơn Y: *Not This Time*', 'Đơn Y: Stage *Not This Time*', '—'],
-          ['6 · CS **Recall** đơn Z (lý do *Not a CV*)', 'Cả 3 đơn: *Application Withdrawn*', 'Cả 3 dòng: Rejected · **Recall**; Stage giữ vị trí lúc thu hồi', 'X, Y, Z: nhãn thu hồi, thông tin CV bị khoá, mỗi công ty nhận email'],
+          ['1 · Nộp ba tin', '*In Review* ×3', '3 dòng Not Enough Information · **Not Sent**, Stage “—”', 'Không gì cả'],
+          ['2 · Operator **Approve** một dòng (hộp thoại: 3 đơn, 3 công ty)', '*Application Received* ×3', 'Cả 3 dòng sang Qualified · **Sent** cùng lúc', 'X, Y, Z: mỗi công ty một thẻ mới + email'],
+          ['3 · Lan gọi CS xin rút đơn Y → CS **Withdraw application**', 'Đơn Y: *Application Withdrawn* (ứng tuyển lại được)', 'Chỉ đơn Y: Qualified · **Withdrawn**', 'Y: đơn biến mất, email CO 10. X, Z không đổi'],
+          ['4 · CS phát hiện file không hợp lệ → **Recall** đơn Z', 'Đơn X, Z: *Application Withdrawn* kèm lời nhắn', 'X, Z: Rejected · **Recall**; Y vẫn Withdrawn', 'X, Z: *“Hồ sơ đã bị thu hồi”*, email CO 9'],
         ],
-        note: 'Bước 6 là chỗ dễ quên nhất: Recall một hồ sơ thu hồi **mọi** hồ sơ dùng cùng bản CV 1.1 — kể cả đơn X đang ở *Interview 1*. Nếu Lan đã nộp X bằng một **bản CV khác**, đơn X không bị đụng tới.',
+        note: 'Bước 4 thu hồi **mọi** đơn cùng phiên bản CV (X và Z) — trừ đơn đã Withdrawn. Đơn nộp bằng một **phiên bản CV khác** không bị đụng tới.',
+      },
+    ],
+  },
+
+  'cv-application-statuses': {
+    logic: [
+      'Trang **tra cứu**, không phải một màn hình: mọi trạng thái một CV và một đơn ứng tuyển có thể có — nghĩa là gì, vì sao CV ở trạng thái đó, tự chuyển khi nào, Admin làm được gì, NTD và ứng viên thấy gì. Dùng chung cho **Applications**, **CV review**, **Talent pool**.',
+      'Mỗi đơn có **2 trạng thái riêng**: **CV Status** (phiên bản CV nộp kèm có dùng được không — *Waiting for scan · Qualified · Can’t read · Not Enough Information · Rejected*) và **Application Status** (đơn đã tới NTD chưa — *Not Sent · Sent · Recall · Withdrawn*).',
+      '**CV Status gắn với phiên bản CV**, không gắn với từng đơn: một phiên bản dùng cho nhiều đơn thì mọi đơn có cùng CV Status. **Chỉ CV Qualified mới tới được NTD.**',
+      'Admin chỉ có giao diện tiếng Anh, nên tên trạng thái giữ nguyên tiếng Anh.',
+    ],
+    how: [
+      'Đơn còn *Not Sent* mà không biết vì sao: **§7**.',
+      'Một tổ hợp CV Status · Application Status thì mỗi bên thấy gì, menu ⋮ có gì: **§6**.',
+      'CV từ hệ thống cũ (*From old system = Yes*) ở trạng thái nào: **§4**.',
+    ],
+    watch: [
+      '**Waiting for scan** là trạng thái mới: CV chưa được quét lần nào (CV mới tải lên đang quét, hoặc CV hệ thống cũ chưa parse). Đơn giữ *Not Sent* tới khi quét xong. Quét lỗi thì CV **kẹt** ở Waiting for scan — hệ thống **không tự quét lại**, Admin phải Approve / Reject tay.',
+      '**Approve một file Can’t read** vẫn làm CV Qualified, nhưng NTD **không tìm thấy** CV đó khi lọc theo kỹ năng (không có dữ liệu kỹ năng).',
+      '**Rejected là trạng thái cuối** — không đổi được. Ứng viên phải tải bản CV mới.',
+      '**Không hoàn tín dụng** cho NTD đã mở khoá trên Talent Pool khi CV bị từ chối.',
+    ],
+    blocks: [
+      {
+        kind: 'table',
+        heading: 'Thông tin tài liệu',
+        cols: ['Mục', 'Giá trị'],
+        rows: [
+          ['**Site**', 'Admin (chỉ tiếng Anh)'],
+          ['**Loại tài liệu**', '**Trang tra cứu riêng**, không phải một màn hình. Dùng chung cho Applications, All Jobseeker CVs, Talent pool'],
+          ['**Trạng thái hiện ở**', 'Cột **CV status** và **Application status** trên màn Applications; khung **Application** trên trang chi tiết đơn'],
+          ['**Ai dùng**', 'Admin, Operator, CS'],
+          ['**Liên quan**', '**Applications** · **All Jobseeker CVs** · **Talent pool**'],
+          ['**Tài liệu gốc**', '*User Guide – Admin: Trạng thái CV và đơn ứng tuyển* — `docs/user-guide-trang-thai-cv.md` (ảnh ở `docs/images/applications/`)'],
+        ],
       },
 
+      /* ── §1 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§1 · Tổng quan', path: '/recruitment/applications' },
       {
-        kind: 'open',
-        text:
-          '**Còn cần chốt.** (1) Nộp lại vào job sau Recall — tài liệu và chữ trên hộp Recall nói khác nhau (**CV review §6**). (2) Hồ sơ nộp trong lúc CV đang bóc tách (~3 phút): chặn nút tạo CV, hay giữ Not Sent rồi tự xử lý. (3) Hồ sơ bị rút do khoá tài khoản (§6). (4) Hiện tên từng vòng ở cột Stage (*In Process · Interview 1*) là **giai đoạn 2**.',
-      },
-      {
-        kind: 'p',
-        text: '**Màn hình thật** — chụp trên dev ngày 08/10/2026, **trước** khi đổi theo tài liệu 14/10 (ảnh còn tab *Rejected*, chưa có cột Viewed / Downloaded).',
-      },
-      {
-        kind: 'shot',
-        src: '/shots/rec/applications-list.jpg',
-        where: 'Admin',
-        caption: 'Danh sách hồ sơ (bản 08/10): bốn ô Overview và các tab trạng thái. Mỗi dòng ghi CV nào (tải lên hay CV Saramin, version mấy).',
+        kind: 'table',
+        cols: ['Trạng thái', 'Nói về', 'Giá trị'],
+        rows: [
+          ['**CV Status**', 'Phiên bản CV đã nộp kèm đơn có dùng được không', 'Waiting for scan · Qualified · Can’t read · Not Enough Information · Rejected'],
+          ['**Application Status**', 'Đơn đã tới tay NTD chưa', 'Not Sent · Sent · Recall · Withdrawn'],
+        ],
       },
       {
         kind: 'shot',
-        src: '/shots/rec/application-detail.jpg',
+        src: '/shots/applications/app-02-cot-trang-thai.png',
         where: 'Admin',
-        caption: 'Chi tiết một hồ sơ **Sent** (bản 08/10): hồ sơ ứng viên, mong muốn công việc, bản CV đúng version đã nộp; bên phải *Contact* và khung *Application* với **CV Status**.',
+        caption: 'Các cột *CV status*, *From old system*, *Application status* trên màn Applications.',
+      },
+      { kind: 'diagram', id: 'cv-status-life' },
+
+      /* ── §2 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§2 · CV Status: bảng tóm tắt' },
+      {
+        kind: 'table',
+        cols: ['CV Status', 'Nghĩa là', 'Thường gặp khi', 'Tự chuyển sang', 'Admin làm được', 'Nằm ở CV review?'],
+        rows: [
+          ['**Waiting for scan**', 'CV chưa được hệ thống quét lần nào', 'CV mới tải lên đang được quét; CV từ hệ thống cũ chưa có dữ liệu parse', 'Qualified / Not Enough Information / Can’t read khi quét xong', 'Approve CV, Reject CV, Withdraw application', 'Có'],
+          ['**Qualified**', 'CV đạt: đủ mục bắt buộc, hoặc đã được Approve', 'Quét xong đủ mục; Saramin CV đủ mục; Admin Approve', '–', 'Recall CV, Withdraw application (Talent pool: Reject CV)', 'Không'],
+          ['**Can’t read**', 'Hệ thống không đọc được chữ trong file', 'File scan / ảnh, file hỏng, file có mật khẩu', '–', 'Approve CV, Reject CV, Withdraw application', 'Có'],
+          ['**Not Enough Information**', 'Đọc được nhưng thiếu mục bắt buộc', 'Có kinh nghiệm mà thiếu Học vấn hoặc Kinh nghiệm; mới đi làm mà thiếu Học vấn', 'Qualified nếu ứng viên tải bản mới đủ mục (phiên bản mới)', 'Approve CV, Reject CV, Withdraw application', 'Có'],
+          ['**Rejected**', 'Saramin đã từ chối hoặc thu hồi CV', 'Admin Reject CV hoặc Recall CV', '–', 'Chỉ xem', 'Tab Rejected'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Mục bắt buộc',
+        cols: ['Loại ứng viên', 'Mục bắt buộc'],
+        rows: [
+          ['Mới đi làm (Fresher)', 'Học vấn'],
+          ['Có kinh nghiệm', 'Học vấn + Kinh nghiệm làm việc'],
+        ],
+      },
+
+      /* ── §3 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§3 · Chi tiết từng CV Status' },
+      {
+        kind: 'table',
+        heading: '3.1 Waiting for scan — CV chưa được quét (đọc nội dung file) lần nào',
+        cols: ['', 'Chi tiết'],
+        rows: [
+          ['Vì sao', 'CV mới tải lên, đang trong hàng đợi quét (**khoảng 15 giây mỗi CV**, lâu hơn khi nhiều người tải cùng lúc). Hoặc CV từ hệ thống cũ chưa có dữ liệu parse (§4)'],
+          ['Đơn ứng tuyển', 'Giữ ở **Not Sent** cho tới khi quét xong'],
+          ['Talent Pool', 'Không hiện với NTD'],
+          ['NTD thấy', 'Không thấy đơn'],
+          ['Ứng viên thấy', 'Đơn: **In Review**. Thẻ CV: các ô tóm tắt hiện “-”'],
+          ['Tự chuyển', 'Quét xong: đủ mục → **Qualified** (đơn được gửi); thiếu mục → **Not Enough Information**; không đọc được → **Can’t read**'],
+          ['Quét lỗi', 'CV **giữ** Waiting for scan, vẫn nằm trong All Jobseeker CVs để Admin duyệt tay'],
+          ['Admin làm được', 'Approve CV, Reject CV, Withdraw application'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '3.2 Qualified — CV đạt, được gửi tới NTD',
+        note: 'CV đã Approve thì **giữ Qualified**, không bị kiểm tra lại khi ứng tuyển hay hiển thị. **Saramin CV** không qua kiểm duyệt: tạo / sửa xong đủ mục là Qualified.',
+        cols: ['', 'Chi tiết'],
+        rows: [
+          ['Vì sao', 'Quét xong đủ mục bắt buộc; Saramin CV (tạo trong form) đủ mục; CV từ hệ thống cũ có dữ liệu parse cũ đủ mục; Admin Approve'],
+          ['Đơn ứng tuyển', '**Sent** ngay khi nộp, hoặc ngay khi CV chuyển sang Qualified'],
+          ['Talent Pool', 'Hiện với NTD nếu ứng viên đang bật hiển thị CV'],
+          ['NTD thấy', 'Thẻ ở cột Application Received trở đi'],
+          ['Ứng viên thấy', 'Application Received trở đi'],
+          ['Admin làm được', 'Recall CV, Withdraw application (ở Talent pool: Reject CV)'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '3.3 Can’t read — hệ thống không đọc được chữ trong file',
+        note: 'Approve một file không đọc được vẫn làm CV Qualified, nhưng NTD **không tìm thấy** CV này khi lọc theo kỹ năng, vì hệ thống không có dữ liệu kỹ năng.',
+        cols: ['', 'Chi tiết'],
+        rows: [
+          ['Vì sao', 'File scan / ảnh chụp không có lớp chữ, file hỏng, file có mật khẩu'],
+          ['Đơn ứng tuyển', 'Giữ ở **Not Sent** chờ duyệt'],
+          ['Talent Pool', 'Không hiện với NTD'],
+          ['Ứng viên thấy', 'Đơn: In Review'],
+          ['Admin làm được', '**Approve CV** (nếu mở file thấy dùng được) · **Reject CV** (lý do gợi ý: *Can’t read*) · Withdraw application'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '3.4 Not Enough Information — đọc được file nhưng thiếu mục bắt buộc (§2)',
+        note: 'Xem phần **Parsed data** trên trang chi tiết đơn để đối chiếu hệ thống đọc được gì với file gốc trước khi quyết định.',
+        cols: ['', 'Chi tiết'],
+        rows: [
+          ['Vì sao', 'CV thiếu Học vấn, hoặc ứng viên có kinh nghiệm mà CV thiếu Kinh nghiệm làm việc'],
+          ['Đơn ứng tuyển', 'Giữ ở **Not Sent** chờ duyệt'],
+          ['Talent Pool', 'Không hiện với NTD'],
+          ['Ứng viên thấy', 'Đơn: In Review'],
+          ['Admin làm được', '**Approve CV** (nếu thực ra đủ thông tin, hệ thống đọc sót) · **Reject CV** (lý do gợi ý: *CV but not enough information*) · Withdraw application'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '3.5 Rejected — Saramin đã từ chối hoặc thu hồi phiên bản CV này (trạng thái cuối)',
+        cols: ['Cách vào Rejected', 'Đơn chưa gửi', 'Đơn đã gửi'],
+        rows: [
+          ['**Reject CV** (CV review, Applications, Talent pool)', 'Rejected · Not Sent', 'Tự động thu hồi: Rejected · Recall'],
+          ['**Recall CV** (Applications)', 'Rejected · Not Sent', 'Rejected · Recall'],
+        ],
+      },
+      {
+        kind: 'table',
+        cols: ['Bên', 'Thấy gì'],
+        rows: [
+          ['NTD', 'Đơn chưa gửi: không bao giờ thấy. Đơn đã gửi: dòng xám **“Hồ sơ đã bị thu hồi”**, không bấm, không kéo thẻ; nhận email thông báo hồ sơ đã được thu hồi. Đã mở khoá trên Talent Pool: trạng thái *“CV không được duyệt”*'],
+          ['Ứng viên', 'Đơn chưa gửi: **Invalid Application**. Đơn đã gửi: **Application Withdrawn** kèm lời nhắn. Thẻ CV có nhãn từ chối, rê chuột xem lời nhắn'],
+          ['Admin', 'Chỉ xem. Muốn dùng lại, ứng viên phải tải bản CV mới (phiên bản mới, xét lại từ đầu)'],
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/ung-vien-cv-not-approved.png',
+        where: 'Jobseeker site',
+        caption: 'Phía ứng viên: CV bị từ chối hiện **“This CV wasn’t approved”**.',
+      },
+
+      /* ── §4 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§4 · CV từ hệ thống cũ' },
+      {
+        kind: 'table',
+        note: 'Cột **From old system = Yes** cho biết CV được chuyển từ hệ thống Saramin cũ.',
+        cols: ['Nhóm CV từ hệ thống cũ', 'CV Status'],
+        rows: [
+          ['Có dữ liệu parse cũ, đủ mục bắt buộc', 'Qualified'],
+          ['Có dữ liệu parse cũ, thiếu mục bắt buộc', 'Not Enough Information (chờ Admin duyệt)'],
+          ['**Không có dữ liệu parse cũ**', '**Waiting for scan**, không hiện trên Talent Pool cho tới khi được quét'],
+        ],
+      },
+      { kind: 'diagram', id: 'old-cv-scan' },
+      {
+        kind: 'list',
+        heading: 'CV hệ thống cũ chưa parse chỉ được quét 1 lần, khi ứng viên dùng CV đó',
+        items: [
+          '**Ứng tuyển bằng CV đó:** hệ thống gửi CV đi quét, đơn giữ Not Sent tới khi có kết quả.',
+          '**Tải lên file mới:** file mới được quét như mọi CV tải lên mới.',
+          'Chỉ sửa tên CV (không đổi file): **không quét**.',
+          'Lượt quét lỗi thì lần ứng tuyển sau **không quét lại**; CV ở Waiting for scan trong All Jobseeker CVs, chờ Admin duyệt tay hoặc ứng viên tải file mới.',
+          'CV từ hệ thống cũ **đã có** dữ liệu parse cũ thì **không quét lại** khi ứng tuyển; chỉ quét lại khi ứng viên tải file mới.',
+        ],
+      },
+
+      /* ── §5 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§5 · Application Status' },
+      { kind: 'diagram', id: 'admin-applications' },
+      {
+        kind: 'table',
+        note: '**Stage · Employer** là vị trí thẻ trên kanban của NTD (*Application Received · In Process · Passed · Not This Time*). Đơn chưa gửi hiện “—”.',
+        cols: ['Application Status', 'Nghĩa là', 'NTD thấy', 'Tab trên Applications'],
+        rows: [
+          ['**Not Sent**', 'Đơn chưa tới NTD: CV đang chờ quét / chờ duyệt, hoặc CV đã bị từ chối trước khi gửi', 'Không thấy', 'Not sent'],
+          ['**Sent**', 'Đã gửi tới NTD', 'Thẻ ở cột Application Received trở đi', 'Sent'],
+          ['**Recall**', 'Đã gửi rồi bị Saramin thu hồi', 'Dòng xám *“Hồ sơ đã bị thu hồi”*, không bấm, không kéo', 'Recall'],
+          ['**Withdrawn**', 'Ứng viên xin rút đơn qua CS', 'Đơn **biến mất** khỏi danh sách, số đếm giảm', 'Withdrawn'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Recall và Withdraw khác nhau',
+        cols: ['', 'Recall CV', 'Withdraw application'],
+        rows: [
+          ['Lý do', 'CV không hợp lệ', 'Ứng viên muốn rút'],
+          ['CV Status', 'Rejected', 'Giữ nguyên'],
+          ['Phạm vi', 'Mọi đơn cùng phiên bản CV', 'Chỉ đơn đang thao tác'],
+          ['NTD thấy', 'Dòng *“Hồ sơ đã bị thu hồi”*', 'Đơn biến mất'],
+          ['Email NTD', 'Thông báo hồ sơ đã được thu hồi (CO 9)', 'Cùng nội dung (CO 10), chỉ khi đơn đã gửi'],
+          ['Ứng tuyển lại', 'Không', 'Được, nếu tin còn hiệu lực'],
+        ],
+      },
+
+      /* ── §6 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§6 · Tổ hợp hai trạng thái: mỗi bên thấy gì' },
+      {
+        kind: 'table',
+        cols: ['CV Status · Application Status', 'Nghĩa là', 'NTD thấy', 'Ứng viên thấy', 'Menu ⋮ trên Applications'],
+        rows: [
+          ['Waiting for scan · Not Sent', 'Đang chờ quét', 'Không thấy', 'In Review', 'View detail · Approve CV · Reject CV · Withdraw application'],
+          ['Can’t read · Not Sent', 'Chờ duyệt', 'Không thấy', 'In Review', 'View detail · Approve CV · Reject CV · Withdraw application'],
+          ['Not Enough Information · Not Sent', 'Chờ duyệt', 'Không thấy', 'In Review', 'View detail · Approve CV · Reject CV · Withdraw application'],
+          ['Qualified · Sent', 'Đã đạt, đã gửi', 'Thẻ từ Application Received trở đi', 'Application Received trở đi', 'View detail · Recall CV · Withdraw application'],
+          ['Rejected · Not Sent', 'Bị từ chối trước khi gửi', 'Không thấy', 'Invalid Application', 'Chỉ View detail'],
+          ['Rejected · Recall', 'Đã gửi rồi bị thu hồi', 'Dòng xám *“Hồ sơ đã bị thu hồi”*', 'Application Withdrawn', 'Chỉ View detail'],
+          ['(giữ nguyên) · Withdrawn', 'Ứng viên rút đơn', 'Đơn biến mất', 'Application Withdrawn; ứng tuyển lại được', 'Chỉ View detail'],
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/app-04-menu-cho-duyet.png',
+        where: 'Admin',
+        caption: 'Menu ⋮ của đơn **đang chờ duyệt** (*Not enough information · Not sent*).',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/applications/app-03-menu-da-gui.png',
+        where: 'Admin',
+        caption: 'Menu ⋮ của đơn **đã gửi** (*Qualified · Sent*).',
+      },
+
+      /* ── §7 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§7 · Vì sao đơn còn Not Sent?' },
+      {
+        kind: 'table',
+        note: 'Xem nhanh hàng đợi: màn **Applications** → tab **Not sent** → lọc *CV status = Waiting for scan, Can’t read, Not enough information*. Hoặc dùng màn **CV review**.',
+        cols: ['CV Status của đơn', 'Lý do đơn chưa gửi', 'Cần làm'],
+        rows: [
+          ['Waiting for scan', 'CV đang được quét, hoặc lượt quét bị lỗi', 'Chờ vài giây rồi tải lại trang. Nếu vẫn Waiting for scan: mở CV, **Approve** hoặc **Reject** tay'],
+          ['Can’t read', 'Hệ thống không đọc được file', 'Mở file: dùng được thì Approve, không thì Reject (*Can’t read*)'],
+          ['Not Enough Information', 'Thiếu mục bắt buộc', 'Xem *Parsed data* và file: đủ thì Approve, thiếu thì Reject'],
+          ['Rejected', 'CV đã bị từ chối', 'Không cần làm gì; ứng viên phải tải bản CV mới'],
+        ],
+      },
+
+      /* ── §8 ─────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§8 · Quy tắc chung' },
+      {
+        kind: 'list',
+        items: [
+          '**Duyệt theo phiên bản CV, không theo đơn.** Approve / Reject / Recall áp cho **mọi đơn dùng cùng phiên bản CV**, ở mọi công ty. Phiên bản khác của cùng CV không bị ảnh hưởng.',
+          '**Ứng viên sửa CV sau khi nộp:** đơn cũ giữ phiên bản lúc nộp. Bản mới là phiên bản mới, được xét lại từ đầu.',
+          '**Đơn chờ duyệt được gửi ngay** khi CV chuyển sang Qualified (quét xong đủ mục hoặc Approve).',
+          '**Mọi quyết định không hoàn tác được.** Rejected là trạng thái cuối.',
+          '**Ghi chú nội bộ bắt buộc** với Approve, Reject, Recall, Withdraw.',
+          '**Không hoàn tín dụng** cho NTD đã mở khoá trên Talent Pool khi CV bị từ chối.',
+        ],
       },
     ],
   },
@@ -1014,7 +1485,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
       'Ứng viên nộp đơn **từ trang chi tiết của một tin** — không có form nộp đơn riêng. Một lần nộp = **một CV** gửi tới **một tin**.',
       'Nộp xong, site mở ngay hộp **Batch apply**: gợi ý các tin **cùng ngành nghề** với tin vừa nộp, cho chọn **tối đa 5** tin để nộp tiếp **bằng chính CV vừa dùng**. Mỗi tin là **một đơn riêng**, qua đúng các kiểm tra của một lần nộp thường.',
       '**Đơn đóng băng đúng bản CV đã chọn.** File và nội dung CV được chụp lại theo đơn ngay trong lúc nộp; ứng viên sửa CV sau đó không đổi thứ công ty đã nhận.',
-      '**Nộp được không có nghĩa là đã tới nhà tuyển dụng.** CV *Qualified* thì đơn đi ngay (*Sent*); file upload *Cannot Read* / *Not Enough Information* thì đơn được tạo nhưng **giữ lại** (*Not Sent*) tới khi Operator xử lý — ứng viên thấy **In Review**.',
+      '**Nộp được không có nghĩa là đã tới nhà tuyển dụng.** CV *Qualified* thì đơn đi ngay (*Sent*); file upload *Can’t read* / *Not Enough Information* thì đơn được tạo nhưng **giữ lại** (*Not Sent*) tới khi Operator xử lý — ứng viên thấy **In Review**.',
       'Mọi đơn đã nộp nằm ở **Việc đã ứng tuyển** (*My applications*, `/my-profile/applications`), mỗi đơn hiện **1 trong 9 trạng thái** và kèm đúng bản CV đã gửi.',
     ],
     how: [
@@ -1026,7 +1497,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
       '**Chưa đăng nhập, hoặc đang đăng nhập bằng tài khoản nhà tuyển dụng** → bấm Apply chỉ mở lời mời đăng nhập, không mở panel.',
       '**Batch apply gửi cùng một CV và không kèm cover letter**, mỗi tin một đơn riêng. Cây bút cạnh tên CV trong hộp chỉ đổi **tên hiển thị** của CV — **không** đổi CV được gửi đi.',
       '**Hộp Batch apply chỉ hiện khi có gợi ý.** Tin vừa nộp không còn tin Open nào cùng ngành nghề thì nộp xong là xong — không phải lỗi.',
-      '**Build 08/10 làm mờ mọi CV *Not enough information*, kể cả file tải lên** — trong khi tài liệu 14/10 cho file upload thiếu trường **nộp được** và giữ ở *Not Sent* (*In Review*, AC3). Ứng viên báo *“CV của tôi không chọn được”* thì xem CV Status ở *CV review* / *Talent pool*.',
+      '**Build 08/10 làm mờ mọi CV *Not enough information*, kể cả file tải lên** — trong khi tài liệu 14/10 cho file upload thiếu trường **nộp được** và giữ ở *Not Sent* (*In Review*, AC3). Ứng viên báo *“CV của tôi không chọn được”* thì xem CV Status ở *All Jobseeker CVs* / *Talent pool*.',
       '**Tin bị ẩn (Exposure Off) cũng không nộp được** — cổng nộp đơn đòi *Open + Exposure On*, y như danh sách công khai. Ứng viên đang mở panel đúng lúc tin bị ẩn sẽ nhận *This job posting is no longer available.*',
     ],
     blocks: [
@@ -1079,11 +1550,11 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['#', 'Kiểm', 'Không đạt thì'],
         rows: [
           ['1', '**Tin còn nhận đơn**: *Open* · Exposure On · công ty Active **và có MST** · chưa qua hạn hiển thị', '*This job posting is no longer available.* — cùng một câu cho tin không tồn tại, bị ẩn hay đã hết hạn; **kể cả người từng nộp tin đó**'],
-          ['2', '**Chưa có đơn đang chạy** vào tin này', '*You have already applied to this job.* Mỗi ứng viên **chỉ nộp 1 lần vào mỗi job** — kể cả khi hồ sơ cũ đã bị Recall (*CV review §6*, còn chưa chốt)'],
+          ['2', '**Chưa có đơn đang chạy** vào tin này', '*You have already applied to this job.* Mỗi ứng viên **chỉ nộp 1 lần vào mỗi job** — kể cả khi hồ sơ cũ đã bị Recall (*All Jobseeker CVs §6*, còn chưa chốt)'],
           ['3', '**Đồng ý đúng phiên bản hiện hành** của văn bản xử lý dữ liệu', 'Bị từ chối — phiên bản cũ (mở panel từ trước khi văn bản đổi) không được ghi nhận'],
           ['4', '**CV thuộc đúng ứng viên** và **chưa bị HQ từ chối**', '*That CV can’t be sent yet. Pick another one.* — panel vẫn mở để chọn CV khác'],
           ['5', 'Tạo đơn, **chụp lại** file + nội dung CV theo đơn, ghi nguồn (UTM / referrer lần chạm đầu)', '—'],
-          ['6', '**Gửi ngay hay giữ lại**: CV *Qualified* → đơn *Sent*, thẻ ở cột **Application Received** của tin, công ty nhận email. *Cannot Read* / *Not Enough Information* → *Not Sent* tới khi Operator Approve hoặc Reject', '—'],
+          ['6', '**Gửi ngay hay giữ lại**: CV *Qualified* → đơn *Sent*, thẻ ở cột **Application Received** của tin, công ty nhận email. *Can’t read* / *Not Enough Information* → *Not Sent* tới khi Operator Approve hoặc Reject', '—'],
         ],
       },
       {
@@ -1101,7 +1572,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'warn',
         text:
-          '**Nộp được không có nghĩa là đã tới nhà tuyển dụng.** Đơn nộp bằng **file upload Cannot Read / Not Enough Information** vẫn được tạo — ứng viên thấy **In Review** — nhưng nằm ở **Not Sent** cho tới khi Operator xử lý: Approve thì đơn tự đi (*Application Received*), Reject thì kết thúc (*Invalid Application*). Đơn đã gửi mà phiên bản CV đó bị Reject / Recall thì bị **thu hồi** (*Application Withdrawn*). Saramin CV không thể chưa đạt — nút Lưu / Nộp bị khoá tới khi đủ trường bắt buộc. Xem **Candidate management**, **CV review** và **Applications**.',
+          '**Nộp được không có nghĩa là đã tới nhà tuyển dụng.** Đơn nộp bằng **file upload Can’t read / Not Enough Information** vẫn được tạo — ứng viên thấy **In Review** — nhưng nằm ở **Not Sent** cho tới khi Operator xử lý: Approve thì đơn tự đi (*Application Received*), Reject thì kết thúc (*Invalid Application*). Đơn đã gửi mà phiên bản CV đó bị Reject / Recall thì bị **thu hồi** (*Application Withdrawn*). Saramin CV không thể chưa đạt — nút Lưu / Nộp bị khoá tới khi đủ trường bắt buộc. Xem **Candidate management**, **CV review** và **Applications**.',
       },
 
       { kind: 'h', text: '§2 · Batch apply — nộp tiếp các tin tương tự' },
@@ -1180,7 +1651,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Ở phía sau', 'Việc đã ứng tuyển đọc'],
         rows: [
           ['Nộp bằng CV *Qualified* (Saramin CV, hoặc file đọc được và đủ trường)', '*Application Received*'],
-          ['Nộp bằng file *Cannot Read* / *Not Enough Information*', '*In Review*'],
+          ['Nộp bằng file *Can’t read* / *Not Enough Information*', '*In Review*'],
           ['Operator **Approve** (từ hồ sơ này hay hồ sơ khác cùng phiên bản CV)', '*Application Received*'],
           ['Operator **Reject**, hồ sơ chưa gửi', '*Invalid Application*'],
           ['NTD mở CV / tải CV khi thẻ ở cột Application Received', '*Application Viewed* / *Application Saved*'],
@@ -1192,7 +1663,7 @@ export const JOBS_APPS_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'open',
         text:
-          '**Nộp lại cùng một tin.** Tài liệu *Create CV* và *CV review* (15/10): mỗi ứng viên **chỉ nộp 1 lần vào mỗi job**, kể cả sau Recall / Withdraw. Nhưng hộp Recall ghi *“the candidate must apply again”* và tài liệu *Candidate management* (14/10) ghi “phải nộp hồ sơ mới” — chưa thống nhất (**CV review §6**). Cũng chưa chốt: hồ sơ bị rút do khoá tài khoản hiện trạng thái gì.',
+          '**Nộp lại cùng một tin.** Đã chốt (**CV & Talent Pool guide** 17/11): chỉ đơn **Withdrawn** được ứng tuyển lại (đơn hoàn toàn mới, qua kiểm duyệt như thường); đơn **Recall / Reject** thì không. Hộp Recall vẫn ghi *“the candidate must apply again”* — câu chữ cần sửa cho khớp (**All Jobseeker CVs §6**). Cũng chưa chốt: hồ sơ bị rút do khoá tài khoản hiện trạng thái gì.',
       },
       {
         kind: 'open',
@@ -1213,9 +1684,9 @@ export const JOBS_APPS_MODULE_DOCS: Record<string, ModuleDoc> = {
     lead:
       'Đời một hồ sơ ứng tuyển: **ứng viên** nộp từ trang tin ở site jobseeker → **Admin** kiểm tra CV: CV *Qualified* thì gửi ngay, không thì giữ ở *Not Sent* cho **Operator** Approve / Reject → **nhà tuyển dụng (NTD)** kéo thẻ trên Kanban của tin tới *Passed* hoặc *Not This Time*. Ứng viên thấy 1 trong 9 trạng thái, tính từ cùng dữ liệu đó. Luồng trạng thái đầy đủ: trang **Candidate management** (tài liệu 14/10/2026).',
     headline: [
-      '**Một nguồn dữ liệu, ba góc nhìn.** Mỗi hồ sơ lưu **CV Status** (*Qualified · Cannot Read · Not Enough Information · Rejected*), **Application Status** (*Not Sent · Sent · Recall* — chỉ 3 giá trị), **Pipeline Status** (vị trí thẻ) và **2 flag** (Viewed, Downloaded). Admin, NTD và ứng viên chỉ đọc chúng theo cách khác nhau.',
+      '**Một nguồn dữ liệu, ba góc nhìn.** Mỗi hồ sơ lưu **CV Status** (*Waiting for scan · Qualified · Can’t read · Not Enough Information · Rejected*), **Application Status** (*Not Sent · Sent · Recall · Withdrawn*), **Pipeline Status** (vị trí thẻ) và **2 flag** (Viewed, Downloaded). Admin, NTD và ứng viên chỉ đọc chúng theo cách khác nhau.',
       '**Hồ sơ chỉ tới NTD khi CV Status = Qualified** — ngay lúc nộp, hoặc lúc Operator **Approve**. Approve, Reject và Recall áp cho **mọi hồ sơ dùng cùng phiên bản CV**, ở mọi công ty.',
-      '**Ứng viên không tự thu hồi được hồ sơ.** Chỉ Admin / CS **Recall** một hồ sơ đã gửi — không hoàn tác; ứng viên không nộp lại được vào job đó (*CV review §6*). Ứng viên muốn rút đơn thì liên hệ CS (*Withdraw application* — **đang triển khai**).',
+      '**Ứng viên không tự thu hồi được hồ sơ.** Chỉ Admin / CS **Recall** một hồ sơ đã gửi — không hoàn tác; ứng viên không nộp lại được vào job đó (*All Jobseeker CVs §6*). Ứng viên muốn rút đơn thì liên hệ CS (*Withdraw application*, chốt 16/11): đơn biến mất phía NTD và ứng viên **ứng tuyển lại được** nếu tin còn hiệu lực.',
     ],
     blocks: [
       { kind: 'h', text: '§0 · Ba site, năm màn hình' },
@@ -1226,7 +1697,7 @@ export const JOBS_APPS_MODULE_DOCS: Record<string, ModuleDoc> = {
           ['**How to apply**', 'Jobseeker site · `/jobs/:slug` (+ hộp Batch apply)', 'Ứng viên', 'Tôi nộp tin này bằng CV nào, và nộp thêm tin tương tự thế nào?'],
           ['**Việc đã ứng tuyển** (*My applications*)', 'Jobseeker site · `/my-profile/applications`', 'Ứng viên', 'Hồ sơ của tôi đang ở đâu — 1 trong 9 trạng thái'],
           ['**Applications**', 'Admin · `/recruitment/applications`', 'Operator, Admin / CS', 'Hồ sơ nào đang bị giữ, hồ sơ nào đã tới NTD, NTD đã xem / tải chưa? Approve · Reject · Recall'],
-          ['**CV review**', 'Admin · `/recruitment/cv-review`', 'Operator', 'CV đang nghi ngờ này có gửi được không? — quyết định này kéo theo mọi hồ sơ cùng phiên bản CV'],
+          ['**CV review**', 'Admin · `/recruitment/jobseeker-cvs`', 'Operator', 'CV đang nghi ngờ này có gửi được không? — quyết định này kéo theo mọi hồ sơ cùng phiên bản CV'],
           ['**Kanban của job**', 'Company site · `/applicants`', 'NTD', 'Ai đã nộp tin của tôi, thẻ đang ở cột nào?'],
         ],
       },
@@ -1242,7 +1713,7 @@ export const JOBS_APPS_MODULE_DOCS: Record<string, ModuleDoc> = {
         rows: [
           ['1', 'Bấm **Apply** trên tin *Open*, chọn CV, tick đồng ý, **Apply job**', 'Ứng viên', 'Một hồ sơ; file + nội dung CV chụp lại theo hồ sơ', '—'],
           ['2a', 'CV **Qualified** (Saramin CV, hoặc file đọc được và đủ trường) → **gửi ngay**', 'Hệ thống', '*Sent*, thẻ ở **Application Received**; NTD nhận email', 'Application Received'],
-          ['2b', 'File **Cannot Read** / **Not Enough Information** → **giữ lại**', 'Hệ thống', '*Not Sent* — NTD không thấy gì', 'In Review'],
+          ['2b', 'File **Can’t read** / **Not Enough Information** → **giữ lại**', 'Hệ thống', '*Not Sent* — NTD không thấy gì', 'In Review'],
           ['3', '**Approve** hoặc **Reject**', 'Operator', 'Approve: *Sent* (mọi hồ sơ đang chờ cùng phiên bản CV). Reject: *Rejected · Not Sent*', 'Application Received · Invalid Application'],
           ['4', 'NTD mở / tải CV khi thẻ còn ở cột đầu', 'NTD', 'Flag Viewed / Downloaded', 'Application Viewed · Application Saved'],
           ['5', 'Kéo thẻ qua các cột giữa, rồi **Passed** hoặc **Not This Time**', 'NTD', 'Pipeline Status đổi theo cột', 'In Process · Passed · Not This Time'],
@@ -1256,8 +1727,8 @@ export const JOBS_APPS_MODULE_DOCS: Record<string, ModuleDoc> = {
         note: 'Đây là bảng nên dùng để viết test case. Năm tổ hợp hợp lệ của CV Status · Application Status và mỗi bên thấy gì nằm ở **Candidate management §2**.',
         cols: ['Nhóm', 'Giá trị', 'Ai ghi', 'Ai thấy'],
         rows: [
-          ['**CV Status**', 'Qualified · Cannot Read · Not Enough Information · Rejected', 'Hệ thống (tự động), Operator (Approve / Reject), Admin / CS (Recall)', 'Admin. NTD và ứng viên **không** thấy'],
-          ['**Application Status**', 'Not Sent · Sent · Recall', 'Hệ thống (Sent khi Qualified), Admin / CS (Recall)', 'Admin. NTD chỉ thấy hồ sơ *Sent*'],
+          ['**CV Status**', 'Waiting for scan · Qualified · Can’t read · Not Enough Information · Rejected', 'Hệ thống (tự động), Operator (Approve / Reject), Admin / CS (Recall)', 'Admin. NTD và ứng viên **không** thấy'],
+          ['**Application Status**', 'Not Sent · Sent · Recall · Withdrawn', 'Hệ thống (Sent khi Qualified), Admin / CS (Recall, Withdraw)', 'Admin. NTD chỉ thấy hồ sơ *Sent*'],
           ['**Pipeline Status**', 'Application Received · In Process · Passed · Not This Time', '**Chỉ NTD** (kéo thẻ)', 'NTD (với tên cột NTD đặt); Admin đọc ở *Stage · Employer*'],
           ['**2 flag**', '`viewed_at` · `downloaded_at` (lần đầu, không reset)', 'Hành động của NTD — không phải Operator / Admin', 'Admin (cột Viewed, Downloaded)'],
           ['**Trạng thái ứng viên thấy**', '9 trạng thái — tính từ 4 thứ trên', 'Không ai ghi — hệ thống tính', 'Ứng viên (*Việc đã ứng tuyển*)'],
@@ -1269,7 +1740,7 @@ export const JOBS_APPS_MODULE_DOCS: Record<string, ModuleDoc> = {
         cols: ['Sự việc', 'CV · Application', 'Thẻ trên Kanban', 'Ứng viên thấy', 'NTD thấy'],
         rows: [
           ['Nộp, CV Qualified', 'Qualified · Sent', 'Application Received', 'Application Received', 'Thẻ mới + email'],
-          ['Nộp, file Cannot Read / Not Enough Information', '… · Not Sent', '—', 'In Review', 'Không gì'],
+          ['Nộp, file Can’t read / Not Enough Information', '… · Not Sent', '—', 'In Review', 'Không gì'],
           ['Operator Approve', 'Not Sent → Qualified · Sent', 'Application Received', 'Application Received', 'Thẻ mới + email'],
           ['Operator Reject, hồ sơ chưa gửi', 'Rejected · Not Sent', '—', 'Invalid Application', 'Không gì'],
           ['NTD mở CV (thẻ ở cột đầu)', 'Giữ nguyên', 'Giữ nguyên; lưu `viewed_at`', 'Application Viewed', '—'],
@@ -1306,7 +1777,7 @@ export const JOBS_APPS_MODULE_DOCS: Record<string, ModuleDoc> = {
           ['**NTD**', 'Hồ sơ chuyển sang **Sent** (CV đạt lúc nộp, hoặc Operator Approve)', 'Email báo có đơn ứng tuyển mới. Hồ sơ Not Sent không gửi email'],
           ['**NTD**', 'Hồ sơ bị thu hồi', '**Email** thông báo; thẻ mang nhãn thu hồi, thông tin CV bị khoá'],
           ['**NTD**', 'Ứng viên bị khoá / tự tạm dừng tài khoản (build 08/10)', 'Email + chuông *ngừng sử dụng dữ liệu* — chỉ công ty đang giữ hồ sơ đã gửi'],
-          ['**NTD**', 'Ứng viên **xoá tài khoản** (Phase 1)', 'Email **CO 11** — các công ty đã nhận đơn hoặc đã mở khoá CV, ngay khi xác nhận xoá'],
+          ['**NTD**', 'Ứng viên **xoá tài khoản** (Phase 1)', 'Ngay khi xác nhận xoá: **CO 11** cho các công ty đã nhận đơn, **CO 15** cho các công ty đã mở khoá CV; công ty vừa nhận đơn vừa đã mở khoá thì nhận **cả hai**'],
           ['**Ứng viên**', 'Xoá tài khoản (Phase 1)', 'Email **JS 8**; mọi email khác dừng ngay. Không có email lúc dữ liệu bị huỷ (72 giờ)'],
         ],
       },
@@ -1340,7 +1811,7 @@ export const JOBS_APPS_MODULE_DOCS: Record<string, ModuleDoc> = {
       {
         kind: 'open',
         text:
-          '**Những điểm cần chốt.** (1) Nộp lại vào job sau **Recall** — tài liệu và chữ trên hộp Recall nói khác nhau (**CV review §6**). (2) **CV Search Status** — đề xuất chỉ CV Qualified mới *Showing*. (3) Hồ sơ nộp trong lúc CV đang **bóc tách** (~3 phút). (4) Hồ sơ bị rút do **khoá tài khoản** chưa có trong 9 trạng thái. (5) **Thư xin việc** chưa được lưu lên hồ sơ (xem *How to apply*). (6) Hiện tên từng vòng ở cột Stage là **giai đoạn 2**.',
+          '**Những điểm cần chốt.** (1) **Thư xin việc** chưa được lưu lên hồ sơ (xem *How to apply*). (2) Hiện tên từng vòng ở cột Stage là **giai đoạn 2**.',
       },
     ],
   },

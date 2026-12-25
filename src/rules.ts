@@ -72,9 +72,9 @@ export const RULE_CATS: RuleCat[] = [
     note: 'Nhóm gây tranh cãi nhiều nhất. Gần như mọi câu hỏi “sao nó lại thế này” cuối cùng đều quy về một trong bảy vòng đời dưới đây.',
     rules: [
       {
-        title: 'CV có bốn trạng thái, và chỉ con người mới chuyển được sang Rejected',
+        title: 'CV có năm trạng thái (thêm Waiting for scan), và chỉ con người mới chuyển được sang Rejected',
         summary:
-          'Qualified · Not Enough Information · Cannot Read · Rejected. CV upload được kiểm hai bước theo thứ tự: đọc được file trước, đủ trường bắt buộc sau. Saramin CV thì luôn Qualified vì nút Lưu bị khoá cho tới khi điền đủ. Hệ thống chỉ **cảnh báo**, không bao giờ tự từ chối — chuyển sang Rejected là thao tác của Operator/CS. Ở phase này ứng viên không nhìn thấy trạng thái Not Enough Information.',
+          '**Waiting for scan** · Qualified · Not Enough Information · Can’t read · Rejected. *Waiting for scan* (thêm 19/11): CV chưa quét lần nào — đang quét (~15 giây) hoặc CV hệ thống cũ chưa parse; đơn giữ Not Sent, quét lỗi thì Admin duyệt tay. CV upload được kiểm hai bước theo thứ tự: đọc được file trước, đủ trường bắt buộc sau. Saramin CV thì luôn Qualified vì nút Lưu bị khoá cho tới khi điền đủ. Hệ thống chỉ **cảnh báo**, không bao giờ tự từ chối — chuyển sang Rejected là thao tác của Operator/CS. Ở phase này ứng viên không nhìn thấy trạng thái Not Enough Information.',
         kind: 'both', group: 'Resume management', heading: 'Rule — Bốn trạng thái CV và hai bước kiểm',
         src: 'BA chốt 16/10 · meeting 23/10 · build khớp',
       },
@@ -133,11 +133,14 @@ export const RULE_CATS: RuleCat[] = [
         src: 'svn-be CV_UNLOCK_AND_QUOTA',
       },
       {
-        title: 'Một lần unlock trừ đúng 1 quota, và mở lại cùng một CV không trừ lần hai',
+        title: 'Một lần unlock trừ đúng 1 quota, gắn với ứng viên, khả dụng 90 ngày — không bao giờ hoàn',
         summary:
-          'Giá mở khoá cố định bằng CHECK trong DB, không thay đổi theo CV. Thao tác idempotent theo cặp (CV, công ty): bấm nhiều lần hay hai tab cùng bấm đều chỉ trừ một lần. Admin mở khoá hộ thì tiêu credit của **công ty được chọn**, không phải của admin — admin không có số dư. Thiếu số dư trả 409.',
-        kind: 'ab', group: 'Resume management', heading: 'Rule — Một unlock trừ bao nhiêu, và trừ của ai',
-        src: 'svn-be · admin resumes',
+          'Giá mở khoá cố định bằng CHECK trong DB, không thay đổi theo CV. Lượt mở khoá gắn với **ứng viên**, không với từng CV: ứng viên đổi CV hiển thị thì công ty còn hạn xem luôn CV mới, không trừ thêm. Khả dụng **90 ngày** (đến 23:59:59 ngày thứ 90); hết hạn thì che lại, mở khoá lại trừ 1 lượt. Lượt đã dùng **không hoàn** trong mọi trường hợp. Admin mở khoá hộ thì tiêu credit của **công ty được chọn**. Thiếu số dư trả 409.',
+        kind: 'lech',
+        conflict:
+          'Build: idempotent theo cặp **(CV, công ty)** và mở khoá **không hết hạn**. User Guide 17/11: gắn với ứng viên, hạn 90 ngày (lịch làm chưa chốt). Lượt mở khoá **không hoàn** trong mọi trường hợp, kể cả khi CV bị Not approved.',
+        group: 'Resume management', heading: 'Rule — Một unlock trừ bao nhiêu, và trừ của ai',
+        src: 'svn-be · admin resumes · User Guide CV & Talent Pool 17/11',
       },
       {
         title: 'Gói CV search có hai mốc thời gian, tính từ hai thời điểm khác nhau',

@@ -29,8 +29,9 @@ export const RULE_DETAIL: Record<string, DocBlock[]> = {
     { kind: 'p', text: INTRO },
 
     rule('Rule — Bốn trạng thái CV và hai bước kiểm', [
+      '**Cập nhật 19/11 — thêm trạng thái thứ năm *Waiting for scan*:** CV chưa được quét lần nào (CV mới tải lên đang trong hàng đợi, ~15 giây / CV; hoặc CV từ hệ thống cũ chưa có dữ liệu parse). Đơn giữ *Not Sent*; quét xong thì tự chuyển Qualified / Not Enough Information / Can’t read. Quét lỗi thì CV kẹt ở Waiting for scan trong All Jobseeker CVs — hệ thống không tự quét lại, Admin duyệt tay. Chi tiết: **CV & application statuses**.',
       '**Saramin CV** (điền theo form): kiểm ngay khi nộp. Nút Lưu/Nộp bị khoá cho tới khi điền đủ trường bắt buộc, nên trên thực tế không có đường nào tạo ra một Saramin CV thiếu thông tin — nó **luôn** đạt Qualified.',
-      '**CV tải lên** (PDF/Word): hệ thống bóc tách rồi kiểm **hai bước theo thứ tự**. Bước 1 — *Readable*: file mở được, không lỗi, không đặt mật khẩu; không đạt thì `Cannot Read`. Bước 2 — *đủ trường bắt buộc*: ứng viên chọn Experienced cần đủ cả Học vấn và Kinh nghiệm, chọn No experience chỉ cần Học vấn; không đạt thì `Not Enough Information`.',
+      '**CV tải lên** (PDF/Word): hệ thống bóc tách rồi kiểm **hai bước theo thứ tự**. Bước 1 — *Readable*: file mở được, không lỗi, không đặt mật khẩu; không đạt thì `Can’t read`. Bước 2 — *đủ trường bắt buộc*: ứng viên chọn Experienced cần đủ cả Học vấn và Kinh nghiệm, chọn No experience chỉ cần Học vấn; không đạt thì `Not Enough Information`.',
       'Qua cả hai bước thì CV thành **Qualified** và đơn ứng tuyển chuyển sang *Sent*. Hai trạng thái nghi ngờ thì vào hàng đợi **In Review**, đơn giữ ở *Not Sent*.',
       '**Hệ thống không bao giờ tự từ chối CV.** Parse thiếu thông tin chỉ sinh ra một cảnh báo cho Admin. Chuyển sang `Rejected` luôn là thao tác của Operator/CS, kèm lý do và lời nhắn gửi ứng viên.',
       'Trong lúc CV chờ CS duyệt, ứng viên **vẫn dùng CV đó ứng tuyển được**, nhưng hồ sơ chưa tới tay NTD cho đến khi CV đạt Qualified.',
@@ -42,6 +43,7 @@ export const RULE_DETAIL: Record<string, DocBlock[]> = {
       'Thao tác **idempotent theo cặp (CV, công ty)**: mở lại cùng một CV không bao giờ trừ lần hai, kể cả khi người dùng bấm nhiều lần hay hai tab cùng bấm.',
       'Admin mở khoá hộ thì tiêu credit của **công ty được chọn**, không phải của admin — admin không có số dư credit, công ty mới có. Thiếu số dư trả `409`.',
       'Đã mở khoá rồi thì dòng đó giữ `unlocked: true` kể cả khi ứng viên sau đó xoá tài khoản: credit đã tiêu, và nói ngược lại sẽ khiến giao diện mời mua lại lần nữa.',
+      '**User Guide 17/11 (chưa có trong build):** lượt mở khoá gắn với **ứng viên**, không với CV — đổi CV hiển thị thì công ty còn hạn xem luôn CV mới, không trừ thêm. Khả dụng **90 ngày** (đến 23:59:59 ngày thứ 90); hết hạn thì che lại, mở khoá lại trừ 1 lượt. Lượt đã dùng **không hoàn trong mọi trường hợp**, kể cả khi CV bị Not approved. Chi tiết: trang **CV & Talent Pool guide** §6–§7.',
     ]),
 
 

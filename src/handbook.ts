@@ -186,7 +186,7 @@ export const WORKFLOW: Workflow = {
             rows: [
               [
                 '1. Đăng ký tài khoản',
-                'Jobseeker site `/auth/sign-up` (hoặc Google · Facebook · LinkedIn · GitHub) · Console: **Users → Jobseeker users** (`/users/jobseekers`)',
+                'Jobseeker site `/auth/sign-up` (hoặc Google · Facebook · LinkedIn · GitHub) · Console: **Users → Jobseeker users** (`/users/jobseeker-users`)',
                 'Tài khoản **Active** ngay khi nhập đúng **mã OTP 6 số gửi qua Zalo** tới số điện thoại. Trước khi nhập mã **không có dòng nào** ở console. Từ 08/10/2026 (SRM-903) **chỉ còn kênh Zalo**: bỏ hẳn lựa chọn “Tôi đang sống ở nước ngoài” và mã qua email lúc đăng ký. *Unverified* giờ chỉ sinh ra từ nút **Create** của HQ.',
                 'Không thấy ứng viên ở Jobseeker users → họ chưa nhập xong mã. Không có số điện thoại Việt Nam nhận được Zalo → **không đăng ký được**. Console **không còn chip Verified** cạnh email / số điện thoại (bỏ cùng SRM-903).',
               ],
@@ -204,7 +204,7 @@ export const WORKFLOW: Workflow = {
               ],
               [
                 '4. Máy quét CV / CV review',
-                'Console: **Recruitment → CV review** (`/recruitment/cv-review`)',
+                'Console: **Recruitment → All Jobseeker CVs** (`/recruitment/jobseeker-cvs`)',
                 'CV được chấm *Đạt* · *Chưa đủ thông tin* · *Không đọc được*. Luật: **≥ 1 Education**, cộng **≥ 1 Work experience** trừ khi CV khai *No experience*; file không có lớp chữ → *Không đọc được*. CV nghi ngờ vào hàng đợi; người duyệt *Duyệt* hoặc *Từ chối*.',
                 '**Máy quét đang TẮT mặc định** (`SVN_CV_QUALIFICATION_ENABLED=false`) → file tải lên **sinh ra đã Đạt**, hàng đợi gần như rỗng. Bật hay không là **quyết định sản phẩm**, chưa ai bật.',
               ],
@@ -223,7 +223,7 @@ export const WORKFLOW: Workflow = {
               [
                 '7. Đơn tới nhà tuyển dụng',
                 'Console: **Recruitment → Applications** (`/recruitment/applications`) · Site công ty: **Candidate management** `/applicants` (tab *Jobs*)',
-                'Console hiện **CV Status** (*Qualified · Cannot Read · Not Enough Information · Rejected*), **Application Status** (*Not Sent · Sent · Recall* — chỉ 3 giá trị), **Stage · Employer** (vị trí thẻ trên Kanban, chỉ đọc) và 2 flag **Viewed / Downloaded**. Đơn chỉ tới NTD khi **Sent**; thẻ vào cột **Application Received**.',
+                'Console hiện **CV Status** (*Waiting for scan · Qualified · Can’t read · Not Enough Information · Rejected*), **Application Status** (*Not Sent · Sent · Recall · Withdrawn*), **Stage · Employer** (vị trí thẻ trên Kanban, chỉ đọc) và 2 flag **Viewed / Downloaded**. Đơn chỉ tới NTD khi **Sent**; thẻ vào cột **Application Received**.',
                 'NTD không thấy đơn → đơn còn *Not Sent* vì file chưa *Qualified*. Console **không có nút Forward** — Operator **Approve** (⋮ trên Applications) là thứ gửi đi mọi đơn đang chờ dùng cùng phiên bản CV, một lần.',
               ],
               [
@@ -251,10 +251,10 @@ export const WORKFLOW: Workflow = {
               ['**Tin nhận đơn**', 'Tin *Open*, chưa qua hạn nộp, công ty *Active*. Slot tier **đã tiêu lúc đăng tin**.', 'Tài khoản đăng nhập được; một CV gửi được (Saramin CV *Đạt*, hoặc file tải lên chưa bị *Từ chối*).', '**Không gì cả.** Mỗi đơn chỉ tăng bộ đếm ứng tuyển của tin.'],
               ['**Đơn trên bảng NTD** (tab *Jobs*)', 'Một tài khoản công ty có quyền xem ứng viên.', 'CV của đơn đã *Đạt* (đơn *Sent*).', '**Không gì cả.** Người tự nộp đơn thì liên hệ mở sẵn, không phải mở khoá.'],
               ['**Tìm và lưu ứng viên** (`/search`)', 'Gói CV search **đang chạy** → đọc bản che của mọi CV. Không có gói → **10 CV** đọc miễn phí (bản che), sau đó thấy bản mờ.', 'Đã bật *Show CV to employers*, CV *Đạt*, tài khoản *Active*.', '**Miễn phí** — tìm, lọc, lưu vào folder.'],
-              ['**Mở khoá CV**', 'Còn lượt trong một gói CV search. Gói **sắp hết hạn trước** trả trước; gói **chưa kích hoạt** tự kích hoạt ở lần mở đầu tiên; hết lượt thì lấy từ công ty bảo trợ (shared quota) nếu có.', '—', '**1 lượt / ứng viên**, một lần, cho cả công ty. Hết lượt: lỗi hết credit; gói đã hết hạn mà còn lượt: báo **gói đã hết hạn**, không phải “hết credit”.'],
-              ['**CV bị từ chối sau khi đã mở khoá**', '—', 'HQ *Từ chối* CV ở CV review.', 'Lượt mở khoá của CV đó được **hoàn lại**; đơn đã gửi bằng đúng version bị từ chối chuyển *Recall* (thu hồi).'],
+              ['**Mở khoá CV**', 'Còn lượt trong một gói CV search. Gói **sắp hết hạn trước** trả trước; gói **chưa kích hoạt** tự kích hoạt ở lần mở đầu tiên; hết lượt thì lấy từ công ty bảo trợ (shared quota) nếu có.', '—', '**1 lượt / ứng viên**, cho cả công ty, khả dụng **90 ngày** (hết hạn mở lại trừ 1 lượt). Hết lượt: lỗi hết credit; gói đã hết hạn mà còn lượt: báo **gói đã hết hạn**, không phải “hết credit”.'],
+              ['**CV bị từ chối sau khi đã mở khoá**', '—', 'HQ *Từ chối* CV ở CV review.', 'Lượt mở khoá **không hoàn**; đơn đã gửi bằng đúng version bị từ chối chuyển *Recall* (thu hồi).'],
               ['**Ứng viên rút / khoá**', 'Nhận thông báo ngừng dùng dữ liệu.', 'Tự tắt hoặc bị HQ khoá.', 'Lượt mở khoá **đã trả không hoàn** — công ty vẫn giữ danh tính đã mua.'],
-              ['**Ứng viên xoá tài khoản** (Phase 1)', 'Nhận email **CO 11** nếu ứng viên đã ứng tuyển vào công ty hoặc công ty đã mở khoá CV.', 'Ứng viên tự xoá tài khoản.', 'Công ty vẫn mở được CV — kể cả CV đã mở khoá — nhưng **thông tin cá nhân bị ẩn**; lượt mở khoá **không hoàn**.'],
+              ['**Ứng viên xoá tài khoản** (Phase 1)', 'Nhận email **CO 11** nếu ứng viên đã ứng tuyển vào công ty; **CO 15** nếu công ty đã mở khoá CV trên Talent Pool. Có cả hai thì nhận cả hai.', 'Ứng viên tự xoá tài khoản.', 'Công ty vẫn mở được CV — kể cả CV đã mở khoá — nhưng **thông tin cá nhân bị ẩn**; lượt mở khoá **không hoàn**.'],
             ],
           },
         },
@@ -284,8 +284,8 @@ export const WORKFLOW: Workflow = {
         {
           kind: 'links',
           items: [
-            { label: 'Jobseeker users', path: '/users/jobseekers' },
-            { label: 'CV review', path: '/recruitment/cv-review' },
+            { label: 'Jobseeker users', path: '/users/jobseeker-users' },
+            { label: 'All Jobseeker CVs', path: '/recruitment/jobseeker-cvs' },
             { label: 'Talent pool', path: '/recruitment/talent-pool' },
             { label: 'Applications', path: '/recruitment/applications' },
             { label: 'Jobs', path: '/recruitment/jobs' },

@@ -1461,7 +1461,7 @@ export const PRODUCT_SERVICE_MODULE_DOCS: Record<string, ModuleDoc> = {
         rows: [
           ['Huỷ một hoá đơn đã Issued', '**Không**', 'Quyết định có chủ đích (D-SLS-21): sửa trên cổng hoá đơn điện tử; quyền lợi đã cấp giữ nguyên'],
           ['Thu hồi gói CV', '**Có** — *Withdraw this package*', 'Credit chưa dùng mất ngay; CV đã mở vẫn mở; bắt buộc ghi lý do (khách được báo); tiền **không** tự hoàn'],
-          ['Hoàn credit mở CV', '**Tự động**', 'Khi Admin từ chối một CV mà công ty đã mở bằng credit: credit về **ví** của công ty đã trả, có dòng sổ'],
+          ['Hoàn credit mở CV', '**Không**', 'Admin từ chối một CV mà công ty đã mở bằng credit: lượt mở khoá **không hoàn** (**CV & Talent Pool guide** §7)'],
           ['Trả lượt đăng tin khi tin đóng / xoá', '**Không**', 'Không có đường nào cộng lại bể ngoài hoá đơn'],
           ['Cộng / trừ quota tay', '**Không có nút**', 'svn-be có endpoint cấp tay quota đăng tin; console không gọi'],
           ['Sửa / xoá một lần giao manual service', '**Không**', 'Nhật ký chỉ ghi thêm'],

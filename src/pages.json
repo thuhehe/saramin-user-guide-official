@@ -16,37 +16,37 @@
   "path": "/dashboards/sales-planning",
   "perm": "dashboard_sales_planning:read",
   "flag": "",
-  "what": "Kế hoạch và chỉ tiêu của đội Sales, đối chiếu với thực tế.",
+  "what": "Theo ngày: đơn ứng tuyển, CV mới, job đang mở (miễn phí / trả phí), so với kỳ trước; cộng doanh thu theo danh mục ngành nghề. Phục vụ lên kế hoạch bán hàng.",
   "sub": []
  },
  {
   "group": "Dashboards",
-  "key": "dashboard-marketing",
-  "label": "Marketing",
-  "path": "/dashboards/marketing",
-  "perm": "dashboard_marketing:read",
-  "flag": "",
-  "what": "Bảng theo dõi của đội Marketing.",
-  "sub": []
- },
- {
-  "group": "Dashboards",
-  "key": "dashboard-product",
-  "label": "Product",
-  "path": "/dashboards/product",
+  "key": "dashboard-service",
+  "label": "Service",
+  "path": "/dashboards/service",
   "perm": "dashboard_product:read",
   "flag": "",
-  "what": "Bảng theo dõi của đội Sản phẩm.",
+  "what": "Bảng theo dõi toàn hệ thống, 6 tab: tài khoản ứng viên, CV, đơn ứng tuyển, KPI chính, job (cung – cầu) và nguồn truy cập. Trước đây tên là **Product**.",
   "sub": []
  },
  {
   "group": "Dashboards",
   "key": "call-ranking",
   "label": "Ranking",
-  "path": "/call-center/ranking",
+  "path": "/dashboards/ranking",
   "perm": "telephony_call:read",
   "flag": "",
-  "what": "Xếp hạng nhân viên theo hoạt động gọi trong kỳ.",
+  "what": "Xếp hạng nhân viên sales theo **tổng hoạt động bán hàng** (gọi, chat, gặp khách), cùng doanh thu, PO và mức đạt chỉ tiêu; trang **KPI targets** để nhập chỉ tiêu và ngày nghỉ.",
+  "sub": []
+ },
+ {
+  "group": "Dashboards",
+  "key": "metrics-dictionary",
+  "label": "Metrics dictionary",
+  "path": "/dashboards",
+  "perm": "",
+  "flag": "",
+  "what": "Trang **tra cứu** mọi con số trên Admin: nghĩa là gì, hiện ở đâu, đếm theo ngày nào, và phải bằng số nào ở màn khác — Sales planning, Service, Applications, All Jobseeker CVs, Talent pool.",
   "sub": []
  },
  {
@@ -94,14 +94,13 @@
  {
   "group": "Resume management",
   "key": "cv-review",
-  "label": "CV review",
-  "path": "/recruitment/cv-review",
+  "label": "All Jobseeker CVs",
+  "path": "/recruitment/jobseeker-cvs",
   "perm": "cv_review:read",
   "flag": "",
-  "what": "Hàng đợi CV cần người kiểm: các CV máy quét còn nghi ngờ, cùng hai nhánh kết quả.",
+  "what": "Mọi CV của ứng viên, một dòng một CV. Tab **Needs review** là hàng đợi CV máy quét còn nghi ngờ (*Waiting for scan · Can’t read · Not enough information*); Approve / Reject ở đây. Trước đây tên là **CV review**.",
   "sub": [
-   "/recruitment/cv-review/:cvId",
-   "/recruitment/cv-review/:cvId/detail"
+   "/recruitment/jobseeker-cvs/:cvId"
   ]
  },
  {
@@ -146,6 +145,35 @@
   ]
  },
  {
+  "group": "Resume management",
+  "key": "cv-talent-pool-guide",
+  "label": "CV & Talent Pool guide",
+  "path": "/search",
+  "perm": "",
+  "flag": "",
+  "site": "Company site",
+  "what": "User Guide tổng hợp **Phase 1** (quyết định tới 17/11/2026): hai kênh NTD có CV (đơn ứng tuyển · Talent Pool), che thông tin cá nhân, kiểm duyệt và phiên bản CV, ẩn hồ sơ với công ty, rút đơn / thu hồi / xoá tài khoản, **mở khoá 90 ngày**, credit **không hoàn**, tab Unlocked / Archived, Admin theo dõi mở khoá và email CO 9 · 10 · 11 · 14 · 15.",
+  "sub": [
+   "/my-profile/cv-resume",
+   "/applicants?tab=talent-pool",
+   "/recruitment/talent-pool",
+   "/users/jobseekers"
+  ]
+ },
+ {
+  "group": "Resume management",
+  "key": "hide-from-companies",
+  "label": "Hide resume from companies",
+  "path": "/my-profile/cv-resume",
+  "perm": "",
+  "flag": "",
+  "site": "Jobseeker site",
+  "what": "Ứng viên chặn tối đa **50** công ty / website để họ **không tìm thấy, không mở được** CV trên Talent Pool — công ty không được báo, ứng viên vẫn ứng tuyển được. Admin xem box **Blocked employers** (chỉ xem); CS hỗ trợ ứng viên và NTD.",
+  "sub": [
+   "/users/jobseekers"
+  ]
+ },
+ {
   "group": "Application management",
   "key": "how-to-apply",
   "label": "How to apply",
@@ -166,9 +194,22 @@
   "path": "/recruitment/applications",
   "perm": "job:read",
   "flag": "",
-  "what": "Mọi hồ sơ ứng tuyển của mọi công ty — CV Status, đã tới nhà tuyển dụng chưa (*Not Sent · Sent · Recall*), thẻ đang ở cột nào, NTD đã xem / tải chưa. Operator *Approve* / *Reject*, Admin / CS *Recall* — theo phiên bản CV.",
+  "what": "Màn **Recruitment › Applications**: mọi đơn ứng tuyển của mọi công ty — CV status, Application status (*Not Sent · Sent · Recall · Withdrawn*), thẻ đang ở cột nào, NTD đã xem / tải chưa. Approve / Reject / Recall theo **phiên bản CV**; **Withdraw** chỉ đơn đó (Admin / CS).",
   "sub": [
    "/recruitment/applications/:id"
+  ]
+ },
+ {
+  "group": "Application management",
+  "key": "cv-application-statuses",
+  "label": "CV & application statuses",
+  "path": "/recruitment/applications",
+  "perm": "job:read",
+  "flag": "",
+  "what": "Trang **tra cứu** mọi trạng thái của CV (*Waiting for scan · Qualified · Can’t read · Not Enough Information · Rejected*) và của đơn (*Not Sent · Sent · Recall · Withdrawn*): vì sao, tự chuyển khi nào, Admin làm được gì, NTD và ứng viên thấy gì, vì sao đơn còn Not Sent.",
+  "sub": [
+   "/recruitment/cv-review",
+   "/recruitment/talent-pool"
   ]
  },
  {
@@ -231,7 +272,7 @@
   "group": "Users",
   "key": "jobseeker-users",
   "label": "Jobseeker users",
-  "path": "/users/jobseekers",
+  "path": "/users/jobseeker-users",
   "perm": "candidate:read",
   "flag": "jobseekerUsers",
   "what": "Tài khoản người tìm việc. 4 trạng thái API hiện thành 5 trạng thái trên màn hình.",
@@ -558,12 +599,22 @@
  },
  {
   "group": "Content",
+  "key": "product-inquiries",
+  "label": "Product inquiries",
+  "path": "/content/product-inquiries",
+  "perm": "",
+  "flag": "",
+  "what": "Yêu cầu mua hàng (Purchase Inquiry) nhà tuyển dụng gửi từ các trang sản phẩm trên site tuyển dụng, và cài đặt popup gửi yêu cầu.",
+  "sub": []
+ },
+ {
+  "group": "Content",
   "key": "pages",
-  "label": "Pages",
+  "label": "Policies",
   "path": "/content/pages",
   "perm": "",
   "flag": "contentPages",
-  "what": "Trang tĩnh trên site jobseeker.",
+  "what": "Trang độc lập (Pages) và văn bản pháp lý có phiên bản (Legal documents) trên site ứng viên.",
   "sub": []
  },
  {
@@ -710,7 +761,7 @@
   "path": "/notifications/rules",
   "perm": "notification_workflow:read",
   "flag": "",
-  "what": "Quy tắc tự gửi email: sự kiện nào thì gửi nội dung nào. Mọi quy tắc seed sẵn đang tắt.",
+  "what": "Quy tắc tự gửi email: sự kiện nào thì gửi nội dung nào, cho đối tượng nào (*Jobseeker / Company / Admin*). Quy tắc mới sinh ra ở trạng thái tắt.",
   "sub": [
    "/notifications/rules/new",
    "/notifications/rules/:id/edit"

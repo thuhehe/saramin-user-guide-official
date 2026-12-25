@@ -48,7 +48,7 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
     ],
     watch: [
       'Tắt một quy tắc **không** thu hồi những tin đã gửi — nó chỉ ngừng gửi tiếp. Email đã vào hàng đợi (*Queued*) trước lúc tắt **vẫn đi** — bộ gửi chạy mỗi 15 giây và không hỏi lại quy tắc.',
-      '**Hai quy tắc bật trên cùng một sự kiện = hai email** cho cùng một người. Không có gì gộp hay chặn trùng.',
+      '**Hai quy tắc bật trên cùng một sự kiện = hai email** cho cùng một người. Hệ thống không gộp hay chặn trùng — dùng bộ lọc **Duplicate active rules** để tìm.',
       '**Mọi email đi bằng tiếng Việt.** Phần EN/KO soạn ra được lưu nhưng **chưa bao giờ được gửi** — svn-be chưa lưu ngôn ngữ ưa thích của người nhận (D-NOTI-13).',
       'Mẫu mà quy tắc trỏ tới bị **Deactivate** thì mỗi lần sự kiện xảy ra sinh một dòng *Skipped — Template turned off* trong lịch sử, không phải lỗi im lặng.',
       'Sửa hay xoá quy tắc **không ghi vào Audit log** (chỉ gửi tay và Resend được ghi).',
@@ -57,10 +57,44 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
     blocks: [
       {
         kind: 'shot',
-        src: '/shots/notif/rules.jpg',
+        src: '/shots/notif/noti-1-automation-rules.jpg',
         where: 'Admin',
-        caption: 'Màn hình này trên console tên là **Automation rules**. Mỗi quy tắc nối một **sự kiện** với **kênh** và **nội dung**; cột **Active** cho biết quy tắc đang bật hay tắt.',
-        note: 'Ảnh môi trường staging ngày 25/11/2026. Trạng thái bật / tắt trong ảnh là của môi trường staging.',
+        caption: 'Màn hình này trên console tên là **Automation rules**. Mỗi dòng: **khi sự kiện xảy ra thì gửi nội dung này qua kênh này**. Lọc theo **Type** và **Duplicate active rules** ở đầu bảng.',
+        note: 'Ảnh production ngày 25/12/2026. Trạng thái bật / tắt trong ảnh là của production.',
+      },
+      {
+        kind: 'table',
+        heading: 'Danh sách quy tắc',
+        cols: ['Cột / nút', 'Đọc thế nào'],
+        rows: [
+          ['**Rule name**', 'Tên quy tắc. Mã như *[JS 10]*, *[CO 13]* theo danh sách email đã thống nhất — **JS** gửi ứng viên, **CO** gửi công ty'],
+          ['**Type**', 'Đối tượng nhận: *Jobseeker*, *Company*, *Admin* (nhân viên Saramin)'],
+          ['**Event**', 'Sự kiện kích hoạt (vd ứng viên tạo CV đầu tiên, đơn bị thu hồi)'],
+          ['**Channels** · **Message**', 'Kênh gửi (hiện là Email) · dùng mẫu (*Use template*) hay nhập thẳng'],
+          ['**Active**', 'Đang bật hay tắt'],
+          ['Lọc **Duplicate active rules**', 'Tìm các sự kiện có **từ 2 quy tắc cùng bật** — mỗi cặp như vậy gửi 2 email cho cùng một người'],
+          ['Nhãn **Required email**', 'Email bắt buộc của hệ thống (vd xác thực email, đặt lại mật khẩu)'],
+          ['**New rule** · ⋮', 'Tạo quy tắc mới · trên từng dòng: **Edit**, **Deactivate** (tắt), **Delete**'],
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/notif/noti-2-sua-rule.jpg',
+        where: 'Admin',
+        caption: 'Trang **Edit automated notification rule**: khối *Trigger* (tên, sự kiện, kênh, Active, Type), *CC / BCC*, *Message* (nguồn nội dung, banner), *Preview* và *Timestamps* bên phải.',
+        note: 'Ảnh production ngày 25/12/2026.',
+      },
+      {
+        kind: 'table',
+        heading: 'Sửa một quy tắc',
+        cols: ['Khối', 'Có gì'],
+        rows: [
+          ['**Trigger**', '*Rule name* · *Trigger event* · *Channels* · *Active* · *Type*. Chọn một sự kiện chỉ có **đúng 1 mẫu** thì mẫu đó được chọn sẵn'],
+          ['**CC / BCC**', 'Chọn một trong 3: dùng **mặc định ở General settings** · **tự đặt** cho quy tắc này · **không CC / BCC**'],
+          ['**Message**', '*Direct input* hoặc *Use template*; chọn **banner** đầu email'],
+          ['**Preview** · **Timestamps**', 'Xem trước email · lần tạo và lần sửa cuối'],
+          ['**Save** · **Cancel**', 'Lưu · huỷ. Quy tắc mới vẫn **tắt** cho tới khi bật *Active*'],
+        ],
       },
       { kind: 'p', text: `Đối chiếu với build: ${CHECKED}.` },
       { kind: 'h', text: '§1 · Danh mục sự kiện — cái gì gửi gì, cho ai' },
@@ -128,14 +162,15 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
       'Gửi **một lần** cho một nhóm người nhận, không tạo quy tắc. Dùng cho thông báo không lặp lại: bảo trì hệ thống, đổi điều khoản, thông báo sự kiện.',
       '**Trang này chính là form** — không có danh sách: kết quả của một lần gửi xem ở **Delivery history** (lọc *Source = Manual*). Nút hành động của trang **làm mới form**, không mở gì cả.',
       '**Chỉ Email.** Svn-be từ chối mọi kênh khác (400) — in-app cần đổi schema bảng thông báo của ứng viên và một PR svn-web đi cùng (D-NOTI-10).',
-      '**Ba kiểu đối tượng** (*Target*): *All candidates* · *All company users* · *Specific members* (tối đa **500** người, ứng viên hoặc người dùng công ty — **không bao giờ là nhân viên Saramin**).',
+      '**Bốn kiểu đối tượng** (*Target*): *All candidates* · *All company users* · *Specific members* (tối đa **500** người, ứng viên hoặc người dùng công ty — **không bao giờ là nhân viên Saramin**) · *Imported list* (danh sách nhập vào).',
+      '**CC / BCC**: mỗi người nhận vẫn nhận **một email riêng**; địa chỉ CC / BCC nhận **một bản cho mỗi người nhận** — gửi 100 người là CC nhận 100 email.',
       'Hai kiểu *All…* được **giải ra lúc gửi chạy**, không đóng băng lúc bấm — ai tồn tại lúc đó thì nhận.',
       '**Gửi tay mặc định là email marketing**: chỉ người **đã đồng ý nhận email marketing** mới nhận. Bật **Force send** để bỏ qua đồng ý đó — dành cho thông báo khẩn hoặc bắt buộc, và **được ghi vào Audit log dưới tên người gửi**.',
       '**Không hẹn giờ.** Bấm Send là server nhận ngay (*“Notification accepted — it is being sent in the background”*), rồi bộ quét mỗi 15 giây mở rộng danh sách theo từng trang và xếp hàng từng email. Không có ảnh, không có link chuyển hướng (hai thứ đó chỉ có nghĩa với push).',
     ],
     how: [
       'Phần **Audience**: chọn *Target*. Với *Specific members*, gõ tên hoặc email để tìm và chọn (tối đa 500).',
-      'Phần **Message**: *Use template* (mẫu đang Active, kênh Email) hoặc *Direct input* — chỉ **tiếng Việt** là bắt buộc. Biến dùng được chỉ là **biến của người nhận** (tên, email, ngày tham gia, lần truy cập cuối) — gửi tay không có sự kiện nên không có biến đơn hàng, tin đăng…',
+      'Phần **Message**: *Use template* (mẫu đang Active, kênh Email) hoặc *Direct input*, chọn **banner**; tiêu đề và nội dung có ô cho **tiếng Việt, tiếng Anh, tiếng Hàn** — chỉ **tiếng Việt** là bắt buộc. Bấm một biến (vd `{{memberName}}`) để chèn. Biến dùng được chỉ là **biến của người nhận** (tên, email, ngày tham gia, lần truy cập cuối) — gửi tay không có sự kiện nên không có biến đơn hàng, tin đăng…',
       '**Refresh preview** → đọc dòng cảnh báo *“Nothing fills these variables…”* nếu có biến gõ sai.',
       'Bật **Force send** chỉ khi thật sự cần → **Send** → hộp xác nhận nói rõ gửi tới ai (*“It goes to {count} selected member(s) and cannot be recalled.”*) → xác nhận.',
       'Vài phút sau, mở Delivery history lọc *Source = Manual* để đếm *Sent* / *Skipped* / *Failed*.',
@@ -150,20 +185,21 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
     blocks: [
       {
         kind: 'shot',
-        src: '/shots/notif/send.jpg',
+        src: '/shots/notif/noti-3-send-manually.jpg',
         where: 'Admin',
-        caption: 'Màn hình này trên console tên là **Send manually**. Kênh chỉ có **Email**; ba kiểu đối tượng ở **Target**; công tắc **Force send** bỏ qua đồng ý nhận tin; **Message source** chọn gõ thẳng hay dùng mẫu.',
-        note: 'Ảnh môi trường staging ngày 25/11/2026.',
+        caption: 'Màn hình này trên console tên là **Send manually**. Kênh chỉ có **Email**; bốn kiểu đối tượng ở **Target**; khối **CC / BCC**; công tắc **Force send** bỏ qua đồng ý nhận tin; **Message source** chọn gõ thẳng hay dùng mẫu.',
+        note: 'Ảnh production ngày 25/12/2026.',
       },
       { kind: 'p', text: `Đối chiếu với build: ${CHECKED}.` },
       {
         kind: 'table',
-        heading: 'Ba kiểu đối tượng',
+        heading: 'Bốn kiểu đối tượng',
         cols: ['Target', 'Ai nhận', 'Đồng ý marketing', 'Người bị loại hiện ở đâu'],
         rows: [
           ['*All candidates*', 'Mọi ứng viên có email, **tại lúc lô chạy**', 'Lọc theo đồng ý (trừ khi *Force send*)', 'Không hiện — lọc trong truy vấn'],
           ['*All company users*', 'Mọi người dùng phía công ty có email, tại lúc lô chạy', 'Như trên', 'Không hiện'],
           ['*Specific members*', 'Đúng những người đã chọn (≤ 500), ứng viên **hoặc** người dùng công ty', 'Như trên', 'Mỗi người bị loại = **một dòng *Skipped*** kèm lý do'],
+          ['*Imported list*', 'Danh sách người nhận nhập vào', 'Như trên', '—'],
         ],
       },
       {
@@ -205,7 +241,7 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
     ],
     how: [
       'Lọc theo **ô tìm** (địa chỉ người nhận hoặc tiêu đề), **Status**, **Source** (*Rule* / *Manual* / *System*) và **khoảng ngày** — khoảng ngày tính trọn ngày theo giờ Việt Nam.',
-      'Cột: *Queued at · Status · Source · Channel · Recipient · Subject · Reason · Tries*. Phân trang ở server (bảng chỉ dài thêm, không có trần).',
+      'Cột: *Queued at · Status · Source · **Type** (đối tượng nhận) · Channel · Recipient · Subject · Reason · Tries*. Phân trang ở server (bảng chỉ dài thêm, không có trần).',
       'Bấm một dòng → hộp **Delivery detail**: nội dung HTML đúng như đã gửi, thời điểm gửi.',
       '**Resend** (cần `notification_history:update`) → xác nhận *“It is queued again for {recipient}. The attempt count is kept.”* → dòng về *Queued*, bộ gửi thử lại trong ~15 giây.',
     ],
@@ -218,10 +254,10 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
     blocks: [
       {
         kind: 'shot',
-        src: '/shots/notif/history.jpg',
+        src: '/shots/notif/noti-4-delivery-history.jpg',
         where: 'Admin',
-        caption: 'Màn hình này trên console tên là **Delivery history**. Mỗi dòng là một email cho một người; cột **Status** và **Source** (*Rule* = tự động, *Manual* = gửi tay) trong khung đỏ. Nút **Filter** để lọc.',
-        note: 'Ảnh môi trường staging ngày 25/11/2026. Địa chỉ người nhận đã được thay bằng địa chỉ mẫu.',
+        caption: 'Màn hình này trên console tên là **Delivery history**. Mỗi dòng là một email cho một người: *Queued at · Status · Source* (*Rule* = tự động, *Manual* = gửi tay) *· Type · Channel · Recipient · Subject · Reason · Tries*. Nút **Filter** để lọc.',
+        note: 'Ảnh production ngày 25/12/2026. Đã làm mờ địa chỉ người nhận và tên ứng viên trong tiêu đề email.',
       },
       { kind: 'p', text: `Đối chiếu với build: ${CHECKED}.` },
       {
@@ -277,10 +313,10 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
     blocks: [
       {
         kind: 'shot',
-        src: '/shots/notif/templates.jpg',
+        src: '/shots/notif/noti-5-message-templates.jpg',
         where: 'Admin',
-        caption: 'Màn hình này trên console tên là **Message templates**. **Name** là tên hiện ở các ô chọn, đổi thoải mái; **Code** là khoá cố định hệ thống dùng.',
-        note: 'Ảnh môi trường staging ngày 25/11/2026.',
+        caption: 'Màn hình này trên console tên là **Message templates**. **Name** là tên hiện ở các ô chọn, đổi thoải mái; **Code** là khoá cố định hệ thống dùng; **Type** *System* là email hệ thống.',
+        note: 'Ảnh production ngày 25/12/2026.',
       },
       { kind: 'p', text: `Đối chiếu với build: ${CHECKED}.` },
       {
@@ -290,6 +326,7 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           ['*Name*', 'Tên hiện trong các ô chọn mẫu'],
           ['*Code*', 'Khoá cố định code svn-be cầm (ví dụ `ntpl_recruitment_application_received`)'],
+          ['*Type*', 'Mẫu dùng cho quy tắc tự động, hoặc **System** — email hệ thống'],
           ['*Channel*', 'Hôm nay chỉ tạo được Email'],
           ['*Subject (EN)*', 'Tiêu đề tiếng Anh'],
           ['*State*', '*Active* hoặc *Retired* — chỉ đọc; đổi bằng kebab *Deactivate / Reactivate*'],
@@ -357,10 +394,10 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
     blocks: [
       {
         kind: 'shot',
-        src: '/shots/notif/zalo.jpg',
+        src: '/shots/notif/noti-6-zalo-zns.jpg',
         where: 'Admin',
-        caption: '**Zalo ZNS templates**: mỗi dòng là một hành động. Trong khung đỏ là **mã mẫu Zalo**, **ánh xạ tham số** và công tắc **bật / tắt**. Khối *Zalo connection* phía trên là kết nối tài khoản Zalo OA.',
-        note: 'Ảnh môi trường staging ngày 25/11/2026. Mã tài khoản Zalo OA đã được ẩn.',
+        caption: '**Zalo ZNS templates**: khối **Zalo connection** (trạng thái kết nối OA, token còn hạn đến, lần làm mới gần nhất, nút **Re-authorise**), rồi mỗi dòng một hành động: **Template ID**, **Parameter mapping** (vd `otp → code`), **Enabled**, **Last updated**, **Save** trên dòng.',
+        note: 'Ảnh production ngày 25/12/2026. Mã tài khoản Zalo OA đã được ẩn.',
       },
       { kind: 'p', text: `Đối chiếu với build: ${CHECKED}.` },
       {
@@ -586,12 +623,13 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
       'Mỗi tab là một danh mục, và **mỗi danh mục có quyền riêng** (`job_category`, `skill`, `region`…, mỗi quyền gồm `read` / `create` / `update` / `delete`). Thiếu quyền đọc danh mục nào thì **chỉ tab đó bị ẩn**, các tab khác vẫn hiện.',
       'Mọi giá trị có **Code** — **tự điền từ tên EN** theo quy tắc riêng của hệ thống, chỉ gồm chữ thường, số và dấu gạch ngang — ký hiệu như `+`, `#` được **viết thành chữ** (vd *C++* → `c-plus-plus`), nên code không bao giờ chứa ký hiệu; duy nhất, sửa được, trùng thì 409 — và **tên VI, tên EN** (cả hai **bắt buộc**, ở mọi danh mục). Tên **KO** chỉ có ở Skills, Business forms, Education levels, Years of experience, Nationalities. Riêng **Business forms**: Code **bị khóa** sau khi tạo. Với tab dạng cây (Job taxonomy, Industries), Code duy nhất **trong cùng cấp cha**.',
       'Hầu hết danh mục **kéo thả** để xếp thứ tự hiển thị trong ô chọn. Ngoại lệ: **Job levels** — thứ tự đó dùng để **chấm điểm khớp** ứng viên với tin, do svn-be giữ.',
-      '**Đổi tên luôn an toàn** với danh mục mà bản ghi lưu **mã**. **Xóa** thì mọi danh mục đều có nút, và hệ thống **không kiểm tra giá trị đang được dùng** — trừ Business forms và Job tags (409). Kết quả xóa phụ thuộc bản ghi lưu **mã** hay lưu **chữ** (§1, bảng *Đổi tên và xóa*).',
+      '**Đổi tên luôn an toàn** với danh mục mà bản ghi lưu **mã**. **Xóa** thì mọi danh mục đều có nút, và hệ thống **không kiểm tra giá trị đang được dùng** — trừ Business forms và Job badges (409). Kết quả xóa phụ thuộc bản ghi lưu **mã** hay lưu **chữ** (§1, bảng *Đổi tên và xóa*).',
       'Không có trạng thái Active / Retired chung. Chỉ **Business forms** có công tắc **Active**.',
     ],
     how: [
       'Chọn tab của danh mục cần sửa → tìm theo Code hoặc tên → *New …* hoặc sửa một dòng. Tab cây (Job taxonomy, Industries) thêm cấp con ngay trên dòng cha.',
       'Kỹ năng bị CV viết khác chính tả: mở dòng trên tab **Skills** → thêm **alias** (chỉ Skills có alias). Gộp 2 kỹ năng trùng nghĩa cũng dùng alias, **không xóa cái này rồi sửa tay cái kia**.',
+      'Đổi thứ tự trong nhóm: kéo biểu tượng ≡, hoặc bấm **mũi tên ↑ / ↓** ở cột **Order**.',
       'Tab **Missing skills**: xem chữ có phải kỹ năng không → kiểm tra *What to add* (New skill / Alias of …) → với New skill chọn **Type** và đủ tên EN / VI → **Approve** từng dòng hoặc hàng loạt. Kỹ năng có ngay ở tab Skills; việc gắn vào CV **chạy nền** (§10).',
       'Sửa hàng loạt: **Import / Export** → tải file → sửa → tải lên → đọc bản **xem trước** (số dòng thêm / sửa / xóa / giữ nguyên) → *Apply*. File Excel tải về có sẵn một sheet **Hướng dẫn** ghi cách điền và cách Import / Export — đọc sheet đó trước khi sửa file.',
     ],
@@ -626,12 +664,12 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'table',
         heading: 'Đổi tên và xóa — theo cách bản ghi lưu giá trị',
-        note: 'Hệ thống **không kiểm tra giá trị đang được dùng** khi xóa, trừ 2 danh mục (Business forms, Job tags).',
+        note: 'Hệ thống **không kiểm tra giá trị đang được dùng** khi xóa, trừ 2 danh mục (Business forms, Job badges).',
         cols: ['Cách bản ghi lưu giá trị', 'Danh mục', 'Khi xóa', 'Khi đổi tên'],
         rows: [
           ['Lưu **mã**', 'Job taxonomy, Job levels, Job types, Contract types, Education levels, Years of experience, Nationalities, Countries, Company highlights', 'Bản ghi đang dùng **hiện trống**, không khôi phục được', 'Bản ghi hiện tên mới'],
           ['Lưu **chữ** (danh mục chỉ là gợi ý)', 'Industries, Benefits, Skills, Company tags', 'Chữ đã lưu trên bản ghi **giữ nguyên**, chỉ mất gợi ý trong ô chọn', 'Bản ghi cũ giữ chữ cũ'],
-          ['**Chặn xóa** khi đang dùng (409)', 'Business forms, Job tags', 'Bị từ chối nếu còn công ty / tin đang dùng', 'Bản ghi hiện tên mới'],
+          ['**Chặn xóa** khi đang dùng (409)', 'Business forms, Job badges', 'Bị từ chối nếu còn công ty / tin đang dùng', 'Bản ghi hiện tên mới'],
           ['Cây khu vực', 'Locations', 'Các vùng con bị **tách khỏi cha**', 'Bản ghi hiện tên mới'],
         ],
       },
@@ -666,39 +704,63 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
       { kind: 'h', text: '§2 · Danh sách tab' },
       {
         kind: 'shot',
-        src: '/shots/system/master-data-taxonomy.jpg',
+        src: '/shots/system/md/md-1-job-taxonomy.jpg',
         where: 'Admin',
-        caption: 'Master data mở ở tab **Job taxonomy**. Trên cùng là dải tab — mỗi tab một danh mục (tab cuối nằm sau nút **…**). Bên phải: **Import / Export** để sửa hàng loạt và **New** để thêm một giá trị. Bảng là cây 3 cấp, bấm mũi tên để mở cấp con (mục 3).',
-        note: 'Ảnh môi trường staging ngày 25/11/2026.',
+        caption: 'Master data mở ở tab **Job taxonomy**. Trên cùng là dải 18 tab (tab cuối nằm sau nút **…**). Bên phải: **Import / Export** và **New**. Cột **Order** có mũi tên ↑ / ↓ để đổi thứ tự trong nhóm.',
+        note: 'Ảnh production ngày 25/12/2026.',
       },
       {
         kind: 'table',
-        heading: '17 tab và nơi chúng được đọc',
-        note: 'Thứ tự tab theo chủ đề: phân loại công việc → điều kiện một tin → mô tả ứng viên → mô tả công ty → vị trí.',
+        heading: '18 tab và nơi chúng được đọc',
+        note: 'Đúng thứ tự trên console. Thao tác chung mọi tab: tìm theo mã hoặc tên · **Import / Export** · **New** · ⋮ trên từng dòng để sửa / xoá · kéo ≡ hoặc mũi tên ở cột **Order** để đổi thứ tự trong nhóm.',
         cols: ['#', 'Tab', 'Gồm', 'Đọc ở đâu', 'Xóa giá trị đang dùng'],
         rows: [
-          ['1', '**Job taxonomy** (§3)', 'Cây 3 cấp: Category → Group → Role / Specialization', 'Form tin đăng, tìm việc, hồ sơ ứng viên', 'Tin đang dùng mất giá trị'],
+          ['1', '**Job taxonomy** (§3)', 'Cây 3 cấp: Category → Group → Role / Specialization', 'Form tin đăng, tìm việc, hồ sơ ứng viên, nhãn **IT / Non-IT**', 'Tin đang dùng mất giá trị'],
           ['2', '**Industries** (§4)', 'Cây 3 cấp: Industry → Group → Item', 'Tin đăng, công ty', 'Chỉ mất gợi ý'],
           ['3', '**Job levels** (§5)', 'Cấp bậc', 'Form tin, chấm điểm khớp', 'Tin mất giá trị. **Không kéo thả**'],
           ['4', '**Job types** (§6)', 'Hình thức làm việc', 'Form tin', 'Tin mất giá trị'],
           ['5', '**Contract types** (§7)', 'Loại hợp đồng', 'Form tin', 'Tin mất giá trị'],
           ['6', '**Benefits** (§8)', 'Phúc lợi của một tin', 'Form tin', 'Chữ đã lưu giữ nguyên, chỉ mất gợi ý'],
           ['7', '**Skills** (§9)', 'Kỹ năng, có tên KO và alias', 'Form tin, CV, đọc CV, sàng CV', 'Chỉ mất gợi ý'],
-          ['8', '**Missing skills** (§10)', 'Kỹ năng có trong CV thật nhưng danh mục chưa có. Dòng bị bỏ qua chuyển sang tab **Ignored skills**', 'Duyệt để thêm vào Skills', '—'],
-          ['9', '**Company tags** (§11)', 'Thẻ công ty', 'Form *New company* của CRM', 'Chỉ mất gợi ý'],
+          ['8', '**Missing skills** (§10)', 'Kỹ năng có trong CV thật nhưng danh mục chưa có', 'Duyệt để thêm vào Skills', '—'],
+          ['9', '**Ignored skills** (§10)', 'Các dòng Missing skills đã bấm **Ignore**', '—', '—'],
           ['10', '**Company highlights** (§12)', '76 chip trong 12 nhóm, có ưu tiên', 'Dải so sánh trên trang công ty', 'Xóa được'],
           ['11', '**Countries** (§13)', 'Quốc gia', 'Ô quốc tịch / Country trên form công ty của CRM', 'Xóa được'],
           ['12', '**Business forms** (§14)', 'Loại hình doanh nghiệp, có công tắc *Active*', 'Ô *Business form* trên trang công ty', '**Bị từ chối (409)** khi còn công ty dùng'],
-          ['13', '**Job tags** (§15)', 'Thẻ góc dưới trái của thẻ tin trả phí: 9 nhóm, 68 thẻ', 'Ô *Card tag* trên form tin', '**Bị từ chối (409)** khi tin đã đăng còn dùng'],
+          ['13', '**Job badges** (§15)', 'Thẻ góc dưới trái của thẻ tin trả phí: 9 nhóm, 68 thẻ', 'Ô *Card tag* trên form tin', '**Bị từ chối (409)** khi tin đã đăng còn dùng'],
           ['14', '**Education levels** (§16)', 'Trình độ học vấn', 'Đăng ký / hồ sơ ứng viên, bộ lọc tìm CV, form tin', 'Xóa được'],
-          ['15', '**Years of experience** (§17)', 'Số năm kinh nghiệm', 'Đăng ký / hồ sơ ứng viên, bộ lọc tìm CV, form tin', 'Xóa được'],
-          ['16', '**Nationalities** (§18)', 'Quốc tịch', 'Đăng ký / hồ sơ ứng viên, bộ lọc tìm CV', 'Xóa được'],
-          ['17', '**Locations** (§19)', 'Cây khu vực (~3.300 dòng), lọc theo cấp', 'Mọi ô chọn địa điểm', 'Vùng con bị tách khỏi cha'],
+          ['15', '**Language levels**', 'Trình độ ngoại ngữ', '—', '—'],
+          ['16', '**Years of experience** (§17)', 'Số năm kinh nghiệm', 'Đăng ký / hồ sơ ứng viên, bộ lọc tìm CV, form tin', 'Xóa được'],
+          ['17', '**Nationalities** (§18)', 'Quốc tịch', 'Đăng ký / hồ sơ ứng viên, bộ lọc tìm CV', 'Xóa được'],
+          ['18', '**Locations** (§19)', 'Cây khu vực (~3.300 dòng), lọc theo cấp', 'Mọi ô chọn địa điểm', 'Vùng con bị tách khỏi cha'],
         ],
       },
 
       /* ── §3 Job taxonomy ────────────────────────────────────────────────── */
       { kind: 'h', text: '§3 · Job taxonomy' },
+      {
+        kind: 'shot',
+        src: '/shots/system/md/md-2-taxonomy-mo-rong.jpg',
+        where: 'Admin',
+        caption: 'Bấm **›** để mở nhóm con: *Phát triển IT & Dữ liệu* mở ra *Nghề · Vị trí*, *Chuyên môn hóa*, *Tech stack*… Cột **Open jobs** ghi số job đang mở, kèm “*N/M with jobs*” ở dòng nhóm; số **0 màu đỏ** là danh mục không có job nào đang mở.',
+        note: 'Ảnh production ngày 25/12/2026.',
+      },
+      {
+        kind: 'table',
+        heading: 'Các cột',
+        cols: ['Cột', 'Đọc thế nào'],
+        rows: [
+          ['**Name (VI)** · **Name (EN)**', 'Tên hai ngôn ngữ'],
+          ['**Code**', 'Mã dùng trong hệ thống (§1)'],
+          ['**Open jobs**', 'Số job đang mở thuộc danh mục. Ở dòng nhóm: “*26/42 with jobs*” = 26 trên 42 mục con đang có job. **0 màu đỏ** = không có job nào đang mở — ứng viên lọc theo mục này sẽ thấy trang trống'],
+          ['**Suggested skills**', 'Kỹ năng gợi ý cho danh mục'],
+          ['**Order**', 'Mũi tên ↑ / ↓ đổi thứ tự trong cùng cấp cha'],
+        ],
+      },
+      {
+        kind: 'warn',
+        text: '**Nhãn IT / Non-IT đi theo cây này.** Category **IT Development & Data** (*Phát triển IT & Dữ liệu*) là căn cứ gắn nhãn **Job IT** và **CV IT** trên các dashboard (**Sales planning §5**, **Service**) và các màn Recruitment (**Applications**, **All Jobseeker CVs**, **Talent pool**). Chuyển một mục vào hoặc ra khỏi nhánh này là đổi nhãn IT của mọi job / CV dùng nó.',
+      },
       {
         kind: 'table',
         heading: 'Cấu trúc 3 cấp',
@@ -1115,6 +1177,10 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
       },
 
       { kind: 'h', text: '§11 · Company tags' },
+      {
+        kind: 'open',
+        text: 'Tab **Company tags** **không còn** trên dải tab của console production (25/12/2026). Còn cần chốt: tab đã bỏ hẳn, hay chuyển sang chỗ khác — và form *New company* của CRM còn ô thẻ công ty không.',
+      },
       mdTab([
         ['Gồm', 'Thẻ công ty'],
         ['Đọc ở đâu', 'Form *New company* của CRM'],
@@ -1176,7 +1242,7 @@ export const NOTIF_SYSTEM_PAGE_DOCS: Record<string, PageDoc> = {
         ],
       },
 
-      { kind: 'h', text: '§15 · Job tags' },
+      { kind: 'h', text: '§15 · Job badges' },
       mdTab([
         ['Gồm', 'Thẻ ở góc dưới trái của **thẻ tin trả phí**: **9 nhóm, 68 thẻ**'],
         ['Đọc ở đâu', 'Ô *Card tag* trên form tin'],

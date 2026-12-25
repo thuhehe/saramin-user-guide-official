@@ -25,6 +25,18 @@ import type { PageDoc, ModuleDoc } from '../docs'
  *   faq           — admin docs/features/faq.md, i18n siteFaq.json, faq-row-actions.tsx; svn-be V457.
  *   pages/boards/blog — admin configs/modules.config.ts, navigation.config.tsx, routes.config.tsx,
  *                   admin-pages.config.ts, docs/be-blocked.md (D-CONT-1).
+ *   25/12/2026 — reconciled with the production user guide "12-content.md" (screens taken on
+ *                   production 25/12/2026, edit screens opened only, nothing saved; shots in
+ *                   public/shots/content/ct-*.jpg). Production wins over the code-read text where they
+ *                   differ: collection names VI + EN required (not KO); zone banner 1920×600 with a
+ *                   1260 px safe area; Site navigation has 5 tabs (Help center added); footer Info carries
+ *                   the hotline + hours; Notices have a third type "Winner announcement" and an Event kind
+ *                   (Regular / Prize); Policies lives at /content/pages (Pages + Legal documents tabs);
+ *                   new page Product inquiries. Left OFF the pages (still being verified): the meaning
+ *                   of the orange / green version chip on Legal documents. Older provenance boxes
+ *                   ("Nguồn và độ mới", "Sửa so với bản cũ") removed from the pages; their facts are
+ *                   recorded in this header (notices/help-center checked 21/10/2026 against svn-web
+ *                   178a3709 · svn-be 7cb93f053 · admin ce90a489).
  *   jobs-pages / korea-global-pages — svn-web app/[lang]/(main)/jobs/{roles,locations,industries,korea,global}/page.tsx,
  *                   features/jobs/board/*, features/jobs/domestic/lib/load-jobs.ts, const/page.ts;
  *                   svn-be JobBoardSection, PgFtsSearchAdapter (BOARD_BAND_PREDICATE, GROUPED_SECTION_TAIL,
@@ -35,16 +47,16 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
   /* ── Collections ─────────────────────────────────────────────────────────── */
   collections: {
     logic: [
-      'Một **collection** là **danh sách tin (hoặc công ty) đã lưu lại**, có địa chỉ công khai riêng `/bo-suu-tap/<address>` (EN `/collections/<address>`, KO `/컬렉션/<address>`).',
-      'Đây là thứ mà một mục menu như “Korea” hay “Big company”, và **cả hai danh sách của một trang Premium**, thực chất trỏ vào. **Trang Premium không bao giờ tự chứa tin.**',
-      '**Cùng một collection có thể nuôi nhiều trang Premium và nhiều mục menu cùng lúc** — nên sửa một collection là đổi **mọi** trang đang dùng nó, **ngay lập tức**.',
+      'Một **collection** là **danh sách job (hoặc công ty) đã lưu lại**, có địa chỉ công khai riêng `/bo-suu-tap/<address>` (EN `/collections/<address>`, KO `/컬렉션/<address>`).',
+      'Đây là thứ mà một mục menu như “Korea” hay “Big company”, và **cả hai danh sách của một trang Premium**, thực chất trỏ vào. **Trang Premium không bao giờ tự chứa job.**',
+      '**Cùng một collection có thể nuôi nhiều trang Premium và nhiều mục menu cùng lúc** — nên sửa một collection là đổi **mọi** trang đang dùng nó, sau **1–2 phút** kể từ khi lưu.',
       'Hai lựa chọn — **Lists** (Jobs / Companies) và **Membership** (Saved search / Hand-picked) — **cố định sau khi tạo**, vì chúng quyết định form hiện những ô nào.',
       'Ai dùng: người làm nội dung / marketing dựng trang chiến dịch. Quyền `job_collection` (read · create · update · delete), **mặc định chỉ HQ admin có** (seed V422); cấp thêm cho vai trò khác ở *Organisation → Roles*. **Publish và Archive đều là quyền Update** — không có quyền riêng.',
     ],
     how: [
-      '**New collection** → **Address** → **Lists** → **Membership** → tên VI / EN / KO (**cả ba đều bắt buộc**).',
+      '**New collection** → **Address** → **Lists** → **Membership** → **Name** VI và EN (bắt buộc) → *Description* (tuỳ chọn, tối đa 500 ký tự).',
       '**Saved search**: đặt bộ lọc theo hai nhóm — *Employer* (company tag, quốc gia, quy mô, ngành, chọn đích danh công ty) và *Posting* (ngành nghề, cấp bậc, hình thức, loại hợp đồng, phúc lợi, tỉnh/TP, từ khoá). Chọn **Order** và **Item limit**.',
-      '**Hand-picked**: **Pinned items** → tìm tin theo tiêu đề hoặc công ty → **Add**. Sắp lại bằng ↑ ↓ — **thứ tự ở đây là thứ tự trên trang**.',
+      '**Hand-picked**: **Pinned items** → tìm job theo tiêu đề hoặc công ty → **Add**. Sắp lại bằng ↑ ↓ — **thứ tự ở đây là thứ tự trên trang**.',
       'Đọc **Preview** ở panel phải — số khớp **sống** và vài kết quả đầu, cập nhật theo mỗi lần đổi bộ lọc.',
       '**Save**, rồi **Publish** ở panel Actions (Publish tự lưu trước).',
     ],
@@ -54,15 +66,15 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       '**Kiểm Preview trước khi publish**: một collection không khớp gì **vẫn lưu và publish được**, và trang sẽ rỗng. Ở mức 0 nó cảnh báo “Nothing matches…”.',
       '**Archive bị từ chối khi một zone đã publish còn liệt kê collection này** — thông báo yêu cầu unpublish zone đó hoặc trỏ nó sang collection khác trước.',
       '**Archive KHÔNG bị chặn bởi menu.** Một mục *Site navigation* trỏ vào collection vừa archive sẽ **lặng lẽ biến khỏi menu công khai** (svn-be chỉ phục vụ mục trỏ vào collection Active); trong admin dòng đó bị gắn cờ.',
-      'Tin ghim **không tự làm mới**: khi một tin featured đóng lại, phải thay bằng tay.',
+      'Job ghim **không tự làm mới**: khi một job featured đóng lại, phải thay bằng tay.',
     ],
     blocks: [
       {
         kind: 'shot',
-        src: '/shots/pp-collections-list.jpg',
+        src: '/shots/content/ct-1-collections.jpg',
         where: 'Admin',
         caption:
-          '**Content → Collections.** Ô tìm theo address hoặc tên, lọc *All types* (Jobs/Companies) và *All statuses*. Cột *Membership* nói ngay collection rỗng hay không.',
+          '**Content → Collections** (production, 25/12/2026): ba collection — *MB Bank featured jobs* (**Pinned: 14**), *Korean companies* (**Filters: 2 · Newest first**), *MB Bank jobs* (**Filters: 1 · No saved order**). Cột *Membership* nói ngay collection chọn job bằng cách nào, và có rỗng không.',
       },
       {
         kind: 'table',
@@ -71,8 +83,8 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           ['Jobs', 'Saved search', 'Có', '**Job list** (khối bắt buộc)'],
           ['Jobs', 'Hand-picked', 'Có', '**Featured jobs** (khối tuỳ chọn)'],
-          ['Companies', 'Hand-picked', 'Có', '**Không dùng được trong zone** — zone chỉ chào collection tin. Dùng cho menu.'],
-          ['Companies', 'Saved search', '**Không có**', '— (bộ lọc mô tả tin, không mô tả công ty; svn-be trả 400). Chọn *Companies* là form tự khoá về *Hand-picked*.'],
+          ['Companies', 'Hand-picked', 'Có', '**Không dùng được trong zone** — zone chỉ chào collection job. Dùng cho menu.'],
+          ['Companies', 'Saved search', '**Không có**', '— (bộ lọc mô tả job, không mô tả công ty; svn-be trả 400). Chọn *Companies* là form tự khoá về *Hand-picked*.'],
         ],
       },
       {
@@ -85,16 +97,16 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Membership**', 'Saved search → *Filters: 1 · Newest first* (mấy bộ lọc, và thứ tự đã lưu). Hand-picked → *Pinned: 10*. “No filters / Nothing pinned — resolves to nothing” nghĩa là collection **rỗng**'],
           ['**Status**', 'Draft · Active · Archived'],
           ['**Last updated**', 'Lần sửa gần nhất'],
-          ['**⋮**', 'Hover mới mở. *Edit* luôn có · **Draft** thêm *Publish* (mờ tới khi có ít nhất một bộ lọc hoặc một tin ghim) và *Delete* · **Active** thêm *Archive*'],
+          ['**⋮**', 'Hover mới mở. *Edit* luôn có · **Draft** thêm *Publish* (mờ tới khi có ít nhất một bộ lọc hoặc một job ghim) và *Delete* · **Active** thêm *Archive*'],
         ],
         note: 'Ô tìm khớp **address hoặc bất kỳ tên nào trong ba ngôn ngữ**. Danh sách luôn xếp **mới cập nhật trước** — không cột nào sắp được, không có export. Bỏ trống bộ lọc trạng thái là **gồm cả Archived** (đây là chỗ tìm lại collection đã nghỉ). Muốn biết trang Premium nào dùng collection nào: mở **Content → Zones**, cột *Lists* in ra `Job list: /mb-jobs · Featured: /mb-featured`.',
       },
       {
         kind: 'shot',
-        src: '/shots/pp-collection-head.jpg',
+        src: '/shots/content/ct-2-collection-edit.jpg',
         where: 'Admin',
         caption:
-          'Đầu form — **Address**, **Lists**, **Membership** (khoá sau khi tạo), rồi tên VI / EN / KO. Bên phải: **Preview** (số khớp) và **Actions** (trạng thái + Publish).',
+          'Màn hình sửa một collection **Hand-picked**: **Address**, **Lists**, **Membership** (khoá sau khi tạo), **Name** VI / EN, *Description*, rồi **Pinned items** (tìm job theo tên hoặc công ty, mũi tên để sắp, thùng rác để bỏ). Bên phải: **Preview** (số job), **Actions** (dòng xanh *Live on the public site* kèm link công khai) và *Timestamps*.',
       },
       {
         kind: 'table',
@@ -102,7 +114,8 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Ô', 'Quy tắc', 'Thông báo khi sai'],
         rows: [
           ['**Address**', '2–63 ký tự: chữ thường, số, gạch ngang, không bắt đầu bằng gạch ngang. **Sửa được khi còn Draft**, khoá từ lúc publish', '“2–63 characters: lowercase letters, digits and hyphens…” · trùng: “That address is already in use.”'],
-          ['**Name** VI / EN / KO', '**Cả ba bắt buộc** — khách thấy tên theo ngôn ngữ của họ (và là tiêu đề trang)', '“Every site language needs a name…”'],
+          ['**Name** VI / EN', '**VI và EN bắt buộc** — khách thấy tên theo ngôn ngữ của họ (và là tiêu đề trang)', '“Every site language needs a name…”'],
+          ['**Description**', 'Tuỳ chọn, tối đa **500** ký tự', '—'],
           ['**Order** (Saved search)', 'Để trống = thứ tự mặc định. **Hand-picked không có Order** — thứ tự ghim chính là thứ tự', '—'],
           ['**Item limit**', '1–500; trống = không giới hạn. Preview báo “Visitors see the first {n}”', '—'],
           ['**Pinned items**', 'Tối đa **200** món', '“This is the maximum of 200 items.”'],
@@ -115,16 +128,16 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Saved search — bộ lọc hoạt động như tìm kiếm công khai',
         items: [
           'Chọn **nhiều giá trị trong cùng một bộ lọc** thì **mở rộng** (bất kỳ giá trị nào); **thêm một bộ lọc nữa** thì **thu hẹp** (phải khớp tất cả).',
-          'Mọi thứ khớp bộ lọc đều nằm trong collection, **kiểm lại mỗi lượt truy cập**: tin mới tự vào, tin đóng hoặc bị ẩn tự rớt ra.',
+          'Mọi thứ khớp bộ lọc đều nằm trong collection, **kiểm lại mỗi lượt truy cập**: job mới tự vào, job đóng hoặc bị ẩn tự rớt ra.',
           '**Order** — *No saved order · Newest first · Relevance · Highest salary · Lowest salary · Most viewed · Recently posted · Closing soonest.* Đây là **thứ tự mặc định** mà Job list của một trang Premium hiện; khách xem vẫn tự sắp lại được cho riêng họ.',
           '**Item limit** — số món nhiều nhất một khách thăm từng thấy. Để trống = không giới hạn.',
-          'Trục *Company country* lọc theo **quốc gia của công ty** (CRM). Tin **đăng ẩn danh** không bao giờ khớp một trục công ty nào (tag, quốc gia, quy mô, ngành).',
+          'Trục *Company country* lọc theo **quốc gia của công ty** (CRM). Job **đăng ẩn danh** không bao giờ khớp một trục công ty nào (tag, quốc gia, quy mô, ngành).',
         ],
       },
       {
         kind: 'warn',
         text:
-          '**Cờ “Not visible” trên một tin ghim.** Một tin chỉ hiện khi nó **đang mở, đang được phơi (exposed) và còn trong cửa sổ đăng**, và công ty của nó **Active + có MST**. Với collection công ty: công ty phải **Active và có MST**. Dòng bị gắn cờ **bị bỏ qua trên site mà không báo gì cho khách thăm**, nên trang ngắn đi một thẻ — dòng vàng phía trên danh sách đếm giúp (“1 of 10 pinned items are not shown on the site”).',
+          '**Cờ “Not visible” trên một job ghim.** Một job chỉ hiện khi nó **đang mở, đang được phơi (exposed) và còn trong cửa sổ đăng**, và công ty của nó **Active + có MST**. Với collection công ty: công ty phải **Active và có MST**. Dòng bị gắn cờ **bị bỏ qua trên site mà không báo gì cho khách thăm**, nên trang ngắn đi một thẻ — dòng vàng phía trên danh sách đếm giúp (“1 of 10 pinned items are not shown on the site”).',
       },
       {
         kind: 'table',
@@ -132,17 +145,17 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Trạng thái', 'Nghĩa / trên site', 'Tới bằng cách nào', 'Làm được gì tiếp'],
         rows: [
           ['**Draft**', 'Không hiện (địa chỉ trả “không tìm thấy”, y hệt địa chỉ không tồn tại)', '**New collection** → Save. Create luôn ra Draft', 'Sửa mọi thứ **kể cả address** · Publish · Delete (giải phóng address)'],
-          ['**Active**', 'Sống tại `/bo-suu-tap/<address>`, zone và menu dùng được', '**Publish** (tự lưu trước) — cần ≥1 bộ lọc hoặc ≥1 tin ghim', 'Sửa bộ lọc / tin ghim / tên · Archive'],
+          ['**Active**', 'Sống tại `/bo-suu-tap/<address>`, zone và menu dùng được', '**Publish** (tự lưu trước) — cần ≥1 bộ lọc hoặc ≥1 job ghim', 'Sửa bộ lọc / job ghim / tên · Archive'],
           ['**Archived**', 'Offline; địa chỉ vẫn giữ chỗ; mục menu trỏ vào bị rớt khỏi menu', '**Archive** — bị chặn nếu một zone Published còn dùng', '**Không gì đưa nó trở lại** — admin không có nút Restore; dựng collection mới. Không xoá được'],
         ],
-        note: '**Saved search cần ít nhất một bộ lọc**, **Hand-picked cần ít nhất một tin ghim** — nếu không thì không lưu được. **Save không bao giờ publish**; Publish nằm ở thẻ Actions bên phải (nó tự lưu trước). **Preview** (góc trên phải) mở trang công khai của chính collection — chỉ với collection Active.',
+        note: '**Saved search cần ít nhất một bộ lọc**, **Hand-picked cần ít nhất một job ghim** — nếu không thì không lưu được. **Save không bao giờ publish**; Publish nằm ở thẻ Actions bên phải (nó tự lưu trước). **Preview** (góc trên phải) mở trang công khai của chính collection — chỉ với collection Active.',
       },
       {
         kind: 'list',
         heading: 'Trước khi động vào một collection mà trang Premium đang dùng',
         items: [
           'Mở **Content → Zones → cột Lists** để xem **những zone nào** đang dùng nó.',
-          'Mọi chỉnh sửa (bộ lọc, tin ghim, thứ tự, giới hạn) **sống ngay lập tức trên mọi trang dùng nó** — svn-web đọc collection **không cache**.',
+          'Mọi chỉnh sửa (bộ lọc, job ghim, thứ tự, giới hạn) **lên mọi trang dùng nó** sau 1–2 phút kể từ khi lưu.',
           'Muốn cho một collection nghỉ hưu khi một zone đã publish đang dùng: **tạo và publish collection thay thế → chuyển zone sang nó (Zone editor → The two lists → Save) → rồi mới archive cái cũ.** Hệ thống chặn việc archive sớm hơn.',
           'Một zone **chỉ (tái) xuất bản được khi cả hai collection của nó đang Active**.',
           'Kiểm cả **Content → Site navigation**: không có gì chặn archive một collection mà menu đang trỏ vào — mục đó chỉ lặng lẽ biến mất.',
@@ -151,32 +164,33 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'example',
         heading: 'Dựng collection “Korean companies” cho một mục menu',
-        scenario: 'Marketing muốn một trang liệt kê mọi tin của công ty Hàn Quốc, gắn vào menu.',
+        scenario: 'Marketing muốn một trang liệt kê mọi job của công ty Hàn Quốc, gắn vào menu.',
         cols: ['Bước', 'Làm gì', 'Kết quả'],
         rows: [
           ['1', 'New collection · address `korean-companies` · Lists *Jobs* · Membership *Saved search* · tên VI/EN/KO', 'Draft, địa chỉ chưa sống'],
           ['2', 'Employer → *Company country* = Hàn Quốc · Order *Newest first*', 'Preview: “N matching this filter set”'],
           ['3', 'Publish (xác nhận)', 'Active; `/bo-suu-tap/korean-companies` sống; address khoá'],
-          ['4', 'Site navigation → thêm mục → Points at *Collection* → chọn nó', 'Mục menu hiện trên site trong khoảng một phút'],
-          ['5', 'Một công ty Hàn đổi Country sang trống trong CRM', 'Tin của họ **tự rớt** khỏi collection ở lượt truy cập sau — không ai sửa collection'],
+          ['4', 'Site navigation → thêm mục → Points at *Collection* → chọn nó', 'Mục menu hiện trên site sau 1–2 phút'],
+          ['5', 'Một công ty Hàn đổi Country sang trống trong CRM', 'Job của họ **tự rớt** khỏi collection ở lượt truy cập sau — không ai sửa collection'],
         ],
         note: 'Trang `/viec-lam/han-quoc` của mega menu **không** dùng collection này — nó dựng như trang chủ, lấy job của công ty có Country = Hàn Quốc từ các ô *Korea -* (xem *Korea/Global pages*). Hai danh sách có thể khác nhau.',
       },
       {
         kind: 'open',
         text:
-          '**Collection công ty trên site.** Trang `/bo-suu-tap/<address>` của một collection *Companies* vẽ ra sao chưa được kiểm trên svn-web d8a43a11 (chưa xác minh).',
+          '**Collection công ty trên site.** Trang `/bo-suu-tap/<address>` của một collection *Companies* vẽ ra sao chưa được kiểm.',
       },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
 
   /* ── Zones ───────────────────────────────────────────────────────────────── */
   zones: {
     logic: [
-      'Một **zone** (KR: 채용관, khách gọi là **Premium page**) là **trang tuyển dụng có thương hiệu** cho một nhà tuyển dụng hoặc một chủ đề: banner, vài khối nội dung, một thanh tìm kiếm và **hai danh sách tin**. Nó có địa chỉ riêng trên site jobseeker, và admin dựng nó **hoàn toàn bằng nội dung** — không sửa code cho mỗi chiến dịch.',
+      'Một **zone** (KR: 채용관, khách gọi là **Premium page**) là **trang tuyển dụng có thương hiệu** cho một nhà tuyển dụng hoặc một chủ đề: banner, vài khối nội dung, một thanh tìm kiếm và **hai danh sách job**. Nó có địa chỉ riêng trên site jobseeker, và admin dựng nó **hoàn toàn bằng nội dung** — không sửa code cho mỗi chiến dịch.',
       '**Không có layout tuỳ biến.** Template cố định: một topbar + **7 khối**, luôn theo đúng thứ tự này (cộng dải **Partners** dưới banner, thêm từ SRM-790). Khối tuỳ chọn để trống thì **không được vẽ ra** — không có ô rỗng, không có tiêu đề rỗng.',
-      'Zone **không chứa tin**. Hai danh sách của nó **trỏ vào Collection** — vì vậy muốn sửa “trang Premium hiện sai công ty”, sửa **collection**, không sửa zone.',
-      'Khách thăm không bao giờ thấy được tin nằm ngoài collection: thanh tìm kiếm trên trang **chỉ thu hẹp** danh sách đó.',
+      'Zone **không chứa job**. Hai danh sách của nó **trỏ vào Collection** — vì vậy muốn sửa “trang Premium hiện sai công ty”, sửa **collection**, không sửa zone.',
+      'Khách thăm không bao giờ thấy được job nằm ngoài collection: thanh tìm kiếm trên trang **chỉ thu hẹp** danh sách đó.',
       'Trang hiện theo **ngôn ngữ của người xem**: tiêu đề, khối và chữ link đều có ô VI / EN / KO; **tiếng Việt là bắt buộc**.',
       'Quyền `zone` (read · create · update · delete), **mặc định chỉ HQ admin** (seed V448). **Publish, Unpublish, Archive, Restore đều là quyền Update.** Không có quyền riêng cho xuất bản.',
     ],
@@ -193,17 +207,17 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       '**Address không đổi được sau khi tạo** — kể cả khi còn Draft (khác collection). Đổi địa chỉ nghĩa là làm một zone mới.',
       '**Archived không bao giờ quay thẳng lại sống**: phải *Restore to draft*, kiểm, rồi mới Publish.',
       '**Preview chỉ chạy trên zone đã Published** — chưa có preview cho bản nháp.',
-      'Một tin được ghim nhưng đã đóng hoặc bị ẩn sẽ hiện **Not visible** trong collection và **bị bỏ qua** trên site (ví dụ MB Bank: ghim 10, hiện 9). Nếu **mọi** tin ghim đều bị ẩn thì khối Featured **tự ẩn mình**.',
+      'Một job được ghim nhưng đã đóng hoặc bị ẩn sẽ hiện **Not visible** trong collection và **bị bỏ qua** trên site (ví dụ MB Bank: ghim 10, hiện 9). Nếu **mọi** job ghim đều bị ẩn thì khối Featured **tự ẩn mình**.',
       'Ảnh trông trắng trong trình soạn **không hẳn là mất**: ảnh được chuyển đổi ngầm vài giây sau khi upload. Kiểm trên trang công khai.',
       '**Unpublish một zone mà menu đang trỏ vào** thì mục menu đó **lặng lẽ biến khỏi menu công khai**; trong *Site navigation* dòng đó bị gắn cờ “This zone is Draft…”.',
     ],
     blocks: [
       {
         kind: 'shot',
-        src: '/shots/pp-zones-list.jpg',
+        src: '/shots/content/ct-3-zones.jpg',
         where: 'Admin',
         caption:
-          '**Content → Zones** — tìm theo address hoặc tiêu đề, lọc trạng thái. Cột *Lists* in hai collection mỗi zone dùng, cột *Banner* nói đã có slide chưa (*Uploaded* / *Missing*).',
+          '**Content → Zones** (production, 25/12/2026) — hai zone *Published*: **MB Bank tuyển dụng** (`/mb-bank`; Job list `/mb-bank-jobs`, Featured `/mb-bank-featured`) và **Korean Companies (NIPA)** (`/nipa`; chỉ Job list `/korean-companies`, không có featured list nên phần đó bị ẩn). Cột *Banner* nói đã có slide chưa (*Uploaded* / *Missing*).',
       },
       {
         kind: 'table',
@@ -214,10 +228,10 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           ['1', '**Banner**', '**Bắt buộc để xuất bản**', 'Slider tràn màn hình, **5 giây mỗi slide**, mỗi slide một ảnh desktop và một ảnh mobile (tối đa 10 slide)', 'Banner → Slides'],
           ['—', '**Partners**', 'Tuỳ chọn', 'Một hàng logo ngay dưới banner — **chỉ ảnh, không chú thích, không bấm được**; tối đa **30** logo, kéo để sắp thứ tự', 'Partners → Partner logos'],
           ['2', '**Top block**', 'Tuỳ chọn', 'Đoạn giới thiệu hoặc một ảnh, nằm giữa banner và thanh tìm kiếm', 'Top block'],
-          ['3', '**Search bar**', '**Ít nhất 1 bộ lọc**', 'Tỉnh/TP · Ngành nghề · Cấp bậc · Từ khoá — chỉ **thu hẹp** danh sách tin bên dưới', 'Search bar'],
-          ['4', '**Featured jobs**', 'Tuỳ chọn', 'Một hàng thẻ tin', 'The two lists → Featured jobs'],
-          ['5', '**Job list**', '**Bắt buộc**', 'Danh sách tin đầy đủ, có phân trang và ô sắp xếp', 'The two lists → Job list'],
-          ['6', '**Bottom block**', 'Tuỳ chọn', 'Chữ hoặc một ảnh dưới danh sách tin', 'Bottom block'],
+          ['3', '**Search bar**', '**Ít nhất 1 bộ lọc**', 'Tỉnh/TP · Ngành nghề · Cấp bậc · Từ khoá — chỉ **thu hẹp** danh sách job bên dưới', 'Search bar'],
+          ['4', '**Featured jobs**', 'Tuỳ chọn', 'Một hàng thẻ job', 'The two lists → Featured jobs'],
+          ['5', '**Job list**', '**Bắt buộc**', 'Danh sách job đầy đủ, có phân trang và ô sắp xếp', 'The two lists → Job list'],
+          ['6', '**Bottom block**', 'Tuỳ chọn', 'Chữ hoặc một ảnh dưới danh sách job', 'Bottom block'],
           ['7', '**Company link**', 'Tuỳ chọn', 'Một link sang website của nhà tuyển dụng, kèm ảnh tuỳ chọn. **Tắt đi thì trang dùng website của Owner company** (nếu có)', 'Company link'],
         ],
       },
@@ -228,19 +242,19 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       },
       {
         kind: 'shot',
-        src: '/shots/pp-zone-editor.jpg',
+        src: '/shots/content/ct-4-zone-edit.jpg',
         where: 'Admin',
         caption:
-          'Editor của zone — form bên trái theo đúng thứ tự trang; panel phải có **Page order** (mỗi phần và giá trị hiện tại), **Actions** (trạng thái, *Live at …*, Publish) và **Timestamps**.',
+          'Màn hình sửa zone — form bên trái theo đúng thứ tự trang (*Address & title* → *Topbar* → *Banner* → *Partners* → các khối); panel phải có **Page order** (Topbar · Banner · Top block · Search bar · Featured jobs · Job list · Bottom block · Company link, kèm giá trị hiện tại), **Actions** (*Unpublish*, *Archive*) và **Timestamps**.',
       },
       {
         kind: 'table',
         heading: 'Hai danh sách — mỗi cái cần một loại collection riêng',
-        note: 'Dựng collection **trước**, rồi mới dựng zone. Picker của zone **chỉ chào collection loại tin đúng kiểu**, xuất bản **từ chối** collection không Active, và **hai danh sách phải là hai collection khác nhau**.',
+        note: 'Dựng collection **trước**, rồi mới dựng zone. Picker của zone **chỉ chào collection loại job đúng kiểu**, xuất bản **từ chối** collection không Active, và **hai danh sách phải là hai collection khác nhau**.',
         cols: ['Khối', 'Loại collection', 'Vì sao'],
         rows: [
-          ['**Job list** (bắt buộc)', '**Saved search** — một bộ lọc, chạy lại mỗi lượt truy cập', 'Tin mới **tự vào**; tin đóng/ẩn tự rớt ra. Danh sách chính không nên phải chăm bằng tay.'],
-          ['**Featured jobs** (tuỳ chọn)', '**Hand-picked** — đúng những tin bạn ghim, theo thứ tự bạn xếp', 'Chỗ này là **biên tập**. Tin ghim **không tự làm mới**: khi một tin featured đóng lại, phải thay bằng tay.'],
+          ['**Job list** (bắt buộc)', '**Saved search** — một bộ lọc, chạy lại mỗi lượt truy cập', 'Job mới **tự vào**; job đóng/ẩn tự rớt ra. Danh sách chính không nên phải chăm bằng tay.'],
+          ['**Featured jobs** (tuỳ chọn)', '**Hand-picked** — đúng những job bạn ghim, theo thứ tự bạn xếp', 'Chỗ này là **biên tập**. Job ghim **không tự làm mới**: khi một job featured đóng lại, phải thay bằng tay.'],
         ],
       },
       {
@@ -278,7 +292,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Kích thước ảnh và xử lý HTML',
         cols: ['Chỗ', 'Quy tắc'],
         rows: [
-          ['**Banner**', 'Băng cố định: **1260 × 400** trên desktop (63:20) và **720 × 600** trên mobile (6:5). Ảnh khác tỉ lệ bị **cắt cho vừa** — giữ chữ và logo tránh xa mép. Không có ảnh mobile thì ảnh desktop được dùng luôn trên điện thoại.'],
+          ['**Banner**', 'Ảnh desktop **1920 × 600 px**, giữ chữ và logo **trong 1260 px ở giữa** (hai bên có thể bị cắt trên màn hẹp). Ảnh mobile **720 × 600 px**, không bắt buộc — không có thì ảnh desktop được dùng luôn trên điện thoại. Mỗi slide có **Alt text**. **Banner link** (`https://`) dùng chung cho mọi slide.'],
           ['**Partners**', 'Mỗi logo được cắt theo khung của dải; tối đa 30; alt tối đa 300 ký tự.'],
           ['**Top / Bottom block**', 'Bật *Show this block*; **tắt đi là lưu xong sẽ xoá sạch nội dung khối đó**. Chọn *Text* hay *Image*. Với text, chọn *Rich text* để soạn tại chỗ hoặc *HTML* để dán đoạn có sẵn.'],
           ['**HTML dán vào**', 'Được **làm sạch khi lưu**: bỏ script, style, iframe, form và inline style; giới hạn **20.000 ký tự sau khi làm sạch**. Ô *Preview (server rules)* bên dưới cho thấy phần nào sẽ sống sót.'],
@@ -309,33 +323,33 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           ['Publish lỗi “Restore this zone to draft before publishing it.”', 'Zone đang Archived. *Restore to draft* trước.'],
           ['Trang công khai báo “không tìm thấy”', 'Zone đang Draft/Archived, hoặc gõ sai địa chỉ. Nhớ đường dẫn tiếng Việt là `/khu-tuyen-dung/<address>`.'],
           ['Nút Preview bị mờ', 'Zone **chưa** Published — chưa có preview cho bản nháp. Trên bản dựng chưa cấu hình địa chỉ site công khai, nút cũng mờ và nói rõ điều đó.'],
-          ['Trang hiện tin của **sai công ty**', 'Zone hiện **đúng những gì collection chứa**. Sửa bộ lọc (Saved search) hoặc danh sách ghim (Hand-picked) — **không sửa zone**.'],
-          ['Hàng **Featured jobs** biến mất', 'Collection hand-picked rỗng, hoặc **mọi** tin ghim đã đóng/ẩn — khối tự ẩn mình.'],
+          ['Trang hiện job của **sai công ty**', 'Zone hiện **đúng những gì collection chứa**. Sửa bộ lọc (Saved search) hoặc danh sách ghim (Hand-picked) — **không sửa zone**.'],
+          ['Hàng **Featured jobs** biến mất', 'Collection hand-picked rỗng, hoặc **mọi** job ghim đã đóng/ẩn — khối tự ẩn mình.'],
           ['Ảnh trông trắng trong trình soạn', 'Không hẳn là mất: ảnh đang được chuyển đổi ngầm vài giây. Kiểm trên trang công khai.'],
           ['Các picker của thanh tìm kiếm không hiện số đếm', '**Đúng như thiết kế hiện tại**: số đếm trên trang tìm kiếm chính là toàn site, nên trang zone không hiện.'],
           ['Không archive được collection cũ', 'Một zone Published còn dùng nó. Chuyển zone sang collection mới, Save, rồi mới archive.'],
         ],
       },
       {
-        kind: 'open',
-        text:
-          '**Dữ liệu dev:** hai collection của MB Bank trên dev hiện gồm cả tin của VPBank, Cathay Life và TSB, và Owner company của zone MB Bank đang là VPBank; đó là dữ liệu test. Trang đọc phía khách (từ đầu tới cuối) nằm ở *Mega menu pages → Premium pages*.',
+        kind: 'p',
+        text: 'Trang đọc phía khách (từ đầu tới cuối) nằm ở **Mega menu pages → Premium pages**.',
       },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
 
   /* ── Site navigation ─────────────────────────────────────────────────────── */
   'site-navigation': {
     logic: [
-      'Menu đầu trang của **site jobseeker**, sửa được không cần deploy. Một trang, **bốn tab** — mỗi tab là một **vùng menu độc lập** (svn-be gọi là *surface*); sắp xếp ở tab này không đụng tab khác.',
+      'Menu của **site jobseeker**, menu nhà tuyển dụng và các tab của **Help center**, sửa được không cần deploy. Một trang, **năm tab** — mỗi tab là một **vùng menu độc lập** (svn-be gọi là *surface*); sắp xếp ở tab này không đụng tab khác.',
       'Cây menu **tối đa hai cấp**: mục cấp 1 (trục) và mục con. Chỉ mục cấp 1 mới có *Add sub-item*.',
       'Mỗi mục **trỏ tới đúng một đích** (*Points at*): một collection, một zone, một trang của site, một link ngoài, hoặc “coming soon”. Mục **Built-in** là phần khung IA do site sở hữu.',
       'Không có nút Save chung: **mỗi lần lưu trong drawer, mỗi lần bật/tắt cờ, mỗi lần ▲▼ là ghi ngay** vào svn-be. Site jobseeker thấy sau **khoảng một phút** (svn-web cache menu 60 giây).',
       'Quyền `site_menu` (read · create · update · delete), **mặc định chỉ HQ admin** (seed V423); cấp thêm ở *Roles*.',
     ],
     how: [
-      'Chọn tab vùng menu (*Mega menu · Tool cards · Support & MY · Employer menu*).',
-      '**New item** thêm mục cấp 1; *Add sub-item* trên một mục cấp 1 để thêm mục con. Mục mới **luôn nằm cuối** nhóm anh em của nó — dùng cột **Order** (▲▼) để dời.',
+      'Chọn tab vùng menu (*Mega menu · Tool cards · Support & MY · Employer menu · Help center*).',
+      '**New item** thêm mục cấp 1 (tab *Help center* không có nút này); *Add sub-item* trên một mục cấp 1 để thêm mục con. Mục mới **luôn nằm cuối** nhóm anh em của nó — dùng cột **Order** (▲▼) để dời.',
       'Trong drawer: chọn **Points at** → điền đích → **Label** (VI bắt buộc, EN/KO để trống thì rơi về VI) → các ô trình bày của tab đó (badge, icon, mô tả, đường kẻ) → cờ hiển thị → lưu.',
       'Ẩn tạm một mục: tắt **Visible** (hoặc tắt cả PC lẫn Mobile). **Xoá chỉ dành cho mục do người tạo**; mục seed thì ẩn thay vì xoá.',
     ],
@@ -343,45 +357,72 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       '**Mục trỏ vào collection không Active, hoặc zone không Published, bị loại khỏi menu công khai mà không báo gì cho khách** — trong bảng dòng đó bị gắn cờ (“This collection is Archived, so the row is not served to visitors”). Archive collection / unpublish zone **không bị chặn** bởi menu.',
       '**Mục trỏ vào một collection Active nhưng rỗng vẫn hiện** và dẫn khách tới trang trắng.',
       '**Route key là ô chữ tự do có gợi ý.** Gõ sai một key thì mục đó trên site thành mục “coming soon” bị mờ — không lỗi, không cảnh báo khi lưu.',
-      '**Tên của mục Built-in trong admin có thể chỉ hiện key thô** (`korea`, `global`, `jobs.byIndustry`, `jobs.topCompanies`): bảng tên mà admin dùng để dịch key (`builtin-menu-labels.ts`, sửa lần cuối 04/09) chưa biết các key svn-be thêm sau đó (V638–V643). Trên site các mục này vẫn có tên đúng.',
       'Nếu svn-be lỗi hoặc trả dữ liệu site không đọc được, site **lặng lẽ hiện cây menu mẫu cài sẵn** trong code (không phải menu admin đã sửa).',
     ],
     blocks: [
       {
         kind: 'h',
-        text: '§1 Bốn vùng menu',
-      },
-      {
-        kind: 'shot',
-        src: '/shots/content/site-navigation.jpg',
-        where: 'Admin',
-        caption: '**Site navigation**, tab **Mega menu**. Bốn tab là bốn vùng menu; cột **Points at** là đích của từng mục; ba cờ **Visible · PC · Mobile** bấm là lưu ngay.',
-        note: 'Ảnh môi trường staging ngày 25/11/2026.',
+        text: '§1 Năm vùng menu',
       },
       {
         kind: 'table',
-        heading: 'Bốn tab = bốn vùng menu trên site jobseeker',
+        heading: 'Năm tab = năm vùng menu',
         cols: ['Tab', 'Surface (svn-be)', 'Là phần nào trên site', 'Ô trình bày riêng'],
         rows: [
           ['**Mega menu**', '`JOBSEEKER_HEADER`', 'Các trục chính trên thanh đầu trang và cột thả xuống của chúng', '**Badge** (vd. “NEW”); **PC / Mobile** bật riêng từng dòng'],
           ['**Tool cards**', '`JOBSEEKER_HEADER_TOOLS`', 'Hàng thẻ công cụ bên cạnh mega menu', '**Icon** (mục cấp 1), **Description**'],
           ['**Support & MY**', '`JOBSEEKER_HEADER_BOTTOM`', 'Phần chân của ngăn menu trên mobile', '**Icon** (mục cấp 2)'],
           ['**Employer menu**', '`JOBSEEKER_HEADER_ENTERPRISE`', 'Menu thả xuống cho nhà tuyển dụng', '**Separator above this row** (đường kẻ phía trên)'],
+          ['**Help center**', '—', 'Các tab của trang Help center', 'Chỉ **bật / tắt** và **đổi thứ tự** — không thêm mục mới'],
         ],
         note: 'Form chỉ chào ô nào **thực sự được site đọc** ở tab đó. Một mô tả gõ vào mục Employer menu sẽ được lưu mà không bao giờ hiện — nên form không cho gõ.',
       },
       {
+        kind: 'shot',
+        src: '/shots/content/ct-5-nav-mega.jpg',
+        where: 'Admin',
+        caption: 'Tab **Mega menu** (production, 25/12/2026). Dòng trên đầu: *“4 of 16 rows are hidden from the site”*. Cột **Points at** là đích của từng mục; ba cờ **Visible · PC · Mobile** bấm là lưu ngay.',
+      },
+      {
         kind: 'table',
-        heading: 'Mega menu hiện tại (seed svn-be, sau V643)',
-        cols: ['Trục (cấp 1)', 'Mục con', 'Trang trên site'],
+        heading: 'Mega menu — ảnh chụp 25/12/2026',
+        cols: ['Nhóm', 'Mục con', 'Trạng thái'],
         rows: [
-          ['**Việc làm** (`jobs`)', 'Theo khu vực · Theo ngành nghề · Theo ngành · Công ty hàng đầu', '`/viec-lam/dia-diem` · `/viec-lam/nganh-nghe` · `/viec-lam/nganh` · `/viec-lam/cong-ty-hang-dau`'],
-          ['**Hàn Quốc** (`korea`)', '— (link thẳng)', '`/viec-lam/han-quoc`'],
-          ['**Toàn cầu** (`global`)', '— (link thẳng)', '`/viec-lam/nuoc-ngoai`'],
-          ['**Công ty** (`companies`)', '— (link thẳng)', 'Danh bạ công ty'],
-          ['**Lương & Công cụ** (`salaryTools`)', 'Thông tin lương · Tính lương Gross ↔ Net · Tạo CV · Quản lý hồ sơ', 'Các trang công cụ'],
+          ['**Jobs**', 'By location · By job role · By industry · HOT 100', 'Hiện'],
+          ['**Korea**', '—', 'Hiện'],
+          ['**Global**', '—', 'Hiện'],
+          ['**Companies**', '—', '**Ẩn**'],
+          ['**Tools**', 'Create a CV · Gross ↔ Net calculator', 'Hiện'],
+          ['', 'Salary insights · Manage resumes', '**Ẩn**'],
+          ['**Personality test**', '*Site page* `/tools/personality-test`', 'Hiện'],
+          ['**MB Bank**', '*Zone* `/zones/mb-bank`', 'Hiện'],
+          ['**NIPA**', '*Zone* `/zones/nipa`', '**Ẩn**'],
         ],
-        note: 'Tất cả là **Built-in**: site giữ tên và đường dẫn, admin chỉ sắp thứ tự, ẩn/hiện và gắn badge. Các trang đích được mô tả ở nhóm *Mega menu pages*.',
+        note: 'Các mục *Built-in* (Jobs, Korea, Global, Companies, Tools): site giữ tên và đường dẫn, admin chỉ sắp thứ tự, ẩn/hiện và gắn badge. Các trang đích được mô tả ở nhóm *Mega menu pages*.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-6-nav-tools.jpg',
+        where: 'Admin',
+        caption: 'Tab **Tool cards**: mỗi thẻ có tiêu đề và một dòng mô tả — *Gross ↔ Net* (Convert gross and net pay), *CV builder* (Build a CV recruiters can read), *Saved jobs* (The jobs you bookmarked), *My applications* (Track where you applied). Cả 4 đang hiện.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-7-nav-support-my.jpg',
+        where: 'Admin',
+        caption: 'Tab **Support & MY**: **Support** (`/help`) với *Help center · Terms of service · Privacy policy · Notices* (`/help/notices`) · *Events* (`/help/events`); **My** (`/my-profile`) với *My applications · Saved jobs · Settings · Events*. *Notices* và *Events* là hai trang của **Notices & events**.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-8-nav-employer.jpg',
+        where: 'Admin',
+        caption: 'Tab **Employer menu** — menu trên site tuyển dụng: *Business home · Jobs · Talent pool · Candidates · Recruitment products · Employer sign in · Employer sign up*.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-9-nav-help.jpg',
+        where: 'Admin',
+        caption: 'Tab **Help center** — bật / tắt và đổi thứ tự các tab của trang Help center: *How can we help?* · *Notices/Events* (Notice; Events/Benefits: Ongoing events, Closed events, Announcement of winners, Event inquiries) · *Terms & policies*. Tab này không có **New item**.',
       },
       {
         kind: 'h',
@@ -454,11 +495,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           ['5', 'Hết chiến dịch: Archive zone `mb-bank`', 'Mục **tự biến khỏi menu**; trong admin dòng bị gắn cờ — nên xoá hoặc tắt Visible cho gọn'],
         ],
       },
-      {
-        kind: 'warn',
-        text:
-          '**Sửa so với bản cũ của trang này:** đích của một mục **không chỉ là collection** — có sáu loại (Built-in, Collection, Zone, Site page, External link, Coming soon), và **không có bước “Lưu” chung**: mỗi thao tác ghi ngay.',
-      },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
 
@@ -468,14 +505,14 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       'Chân trang của site. **Một bố cục chân trang dùng cho cả hai site**, còn **nội dung riêng theo surface** — tab **Jobseeker** (các trang của site ứng viên) và tab **Company** (site tuyển dụng `hiring.` và trang catalogue sản phẩm billing).',
       'Mỗi tab xếp form theo đúng thứ tự chân trang vẽ: **Links** (hàng link trên cùng) → **Info** (các dòng chữ xám: trung tâm khách hàng, địa chỉ, đăng ký kinh doanh…) → **Email & social** (nút email, icon Facebook / LinkedIn / YouTube) → **Copyright** (dòng cuối).',
       '**Hai nút Save mỗi tab**: *Save links* cho phần Links (thay cả danh sách), và một Save cho Info + Email & social + Copyright.',
-      'Số điện thoại / giờ làm việc của tổng đài **không còn ở đây** — chúng ở *System → Company information → Customer center*.',
+      'Phần **Info** hiện gồm: tổng đài chăm sóc khách hàng và giờ làm việc, địa chỉ văn phòng, số đăng ký kinh doanh, và dòng “không dành cho người dùng tại EEA”.',
       'Quyền `site_footer` (một quyền cho cả hai tab), **mặc định chỉ HQ admin** (seed V424). Không có `site_footer:update` thì mọi thứ chỉ đọc và **không có nút Save**. Create/Delete được seed nhưng không dùng.',
     ],
     how: [
       'Chọn tab **Jobseeker** hoặc **Company**.',
-      '**Links**: thêm dòng, gõ **Label** và **URL** theo ngôn ngữ (công tắc VI / EN / KO dùng chung cho bảng), bật/tắt **Visible**, kéo tay nắm hoặc ▲▼ để sắp thứ tự → **Save links**. *Reset* bỏ bản nháp.',
-      '**Info / Email & social / Copyright**: sửa → **Save**.',
-      'Đợi khoảng một phút rồi kiểm trên site (svn-web cache chân trang 60 giây theo từng surface × ngôn ngữ).',
+      '**Links**: **Add link**, gõ **Label** và **URL** theo ngôn ngữ (công tắc VI / EN / KO dùng chung cho bảng) — hoặc dùng ô **Choose a page** để chọn nhanh một trang trong *Policies* — bật/tắt **Visible**, kéo tay nắm hoặc ▲▼ để sắp thứ tự → **Save links**. *Reset* bỏ bản nháp.',
+      '**Info / Email & social / Copyright**: sửa → **Save settings**.',
+      'Đợi 1–2 phút rồi kiểm trên site.',
     ],
     watch: [
       '**Save links thay CẢ danh sách.** Một link đã lưu mà bạn xoá khỏi bảng sẽ **bị xoá thật** khi Save — form hỏi lại, nói rõ bao nhiêu link sẽ mất. Xoá dòng trong bảng chưa đụng gì tới khi Save.',
@@ -485,13 +522,25 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
     ],
     blocks: [
       {
+        kind: 'shot',
+        src: '/shots/content/ct-10-footer-links.jpg',
+        where: 'Admin',
+        caption: '**Site footer → Links** (production, 25/12/2026): 6 link từ trái sang phải — *Giới thiệu công ty · Điều khoản dịch vụ · Chính sách bảo mật · Quy chế hoạt động sàn · Giải quyết khiếu nại · Trung tâm hỗ trợ*. Mỗi link có nhãn và URL VI / EN / KO, ô **Choose a page**, *Visible*, thứ tự, nút xoá.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-11-footer-info.jpg',
+        where: 'Admin',
+        caption: '**Info**, **Email & social** và **Copyright** — lưu chung bằng **Save settings**. Email đang là `/help/email-inquiry`, tức nút mở biểu mẫu **Email inquiries**.',
+      },
+      {
         kind: 'table',
         heading: 'Các phần và quy tắc',
         cols: ['Phần', 'Ô', 'Quy tắc'],
         rows: [
-          ['**Links**', 'Label, URL (mỗi ngôn ngữ), Visible, thứ tự', 'Tối đa **50** link. **VI bắt buộc** cho cả label lẫn URL; EN/KO trống thì site dùng VI (ko → en → vi). URL là `https://…` hoặc đường dẫn bắt đầu bằng **một** `/`; từ chối `http:`, `mailto:`, `javascript:`, `//host`, chữ trần; tối đa 1024 ký tự. Trên site: `/` mở cùng tab, `https://` mở tab mới'],
+          ['**Links**', 'Label, URL (mỗi ngôn ngữ), Visible, thứ tự', 'Tối đa **50** link. **VI bắt buộc** cho cả label lẫn URL; EN/KO trống thì site dùng VI (ko → en → vi). URL là `https://…` hoặc đường dẫn bắt đầu bằng **một** `/`; từ chối `http:`, `mailto:`, `javascript:`, `//host`, chữ trần; tối đa 1024 ký tự. Trên site: `/` mở cùng tab, `https://` mở tab mới. **Choose a page** điền sẵn URL của một trang trong *Policies*'],
           ['**Info**', 'Rich text mỗi ngôn ngữ', 'Đậm, nghiêng, gạch chân, link, xuống dòng. **Không có danh sách** (dán vào sẽ bị làm phẳng), không heading, không ảnh, không bảng. VI bắt buộc; tối đa 4000 ký tự/ngôn ngữ. svn-be làm sạch HTML khi lưu'],
-          ['**Email**', 'Email label, Email link', 'Label VI bắt buộc, tối đa 120. Link là `mailto:…`, `https://…` hoặc `/…`'],
+          ['**Email**', 'Email button text (VI / EN / KO), Email', 'Chữ trên nút: VI bắt buộc, tối đa 120. Email là địa chỉ `mailto:…`, link `https://…` hoặc đường dẫn `/…` — `/help/email-inquiry` mở biểu mẫu **Email inquiries**'],
           ['**Social**', 'Facebook, LinkedIn, YouTube', 'Chỉ `https://`. **Để trống = ẩn icon đó**'],
           ['**Copyright**', 'Một dòng mỗi ngôn ngữ', 'VI bắt buộc, tối đa 255'],
         ],
@@ -506,11 +555,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Company**', 'Site tuyển dụng (`hiring.<domain>`) và catalogue sản phẩm billing'],
         ],
       },
-      {
-        kind: 'warn',
-        text:
-          '**Sửa so với bản cũ của trang này:** chân trang **không còn** hai tab “settings” / “groups” (khối link). Từ bản thiết kế lại 06/10 (`FOOTER-CONTRACT.md`), hai tab là **hai surface Jobseeker / Company**; mỗi tab có bốn phần Links · Info · Email & social · Copyright và hai nút Save. Không còn “nhóm link” và không còn đích kiểu menu — link là URL dán vào.',
-      },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
 
@@ -519,15 +564,15 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
      former `help-notices` entry; /trang/help-notices redirects here. */
   'site-notices': {
     logic: [
-      '**Một nội dung, hai nơi.** Đăng ở Admin — *Content → Notices & events*; hiện ở tab **Notices & events** của trung tâm hỗ trợ trên site ứng viên. **Notice** → một dòng trên **bảng thông báo** (`/help/notices`), **Event** → một thẻ trên **lưới sự kiện** (`/help/events`). Một bản ghi là một trong hai, không bao giờ cả hai.',
+      '**Một nội dung, hai nơi.** Đăng ở Admin — *Content → Notices & events*; hiện ở tab **Notices & events** của trung tâm hỗ trợ trên site ứng viên. **Notice** → một dòng trên **bảng thông báo** (`/help/notices`), **Event** → một thẻ ở tab **Đang diễn ra** của *Sự kiện / Ưu đãi* (`/ho-tro/su-kien/dang-dien-ra`), **Winner announcement** → bài công bố người trúng giải, gắn với một sự kiện *Prize event*, ở tab **Công bố trúng thưởng**. Một bản ghi chỉ thuộc một loại.',
       '**Đối tượng.** *Shown to* ở Admin = tab *Tất cả · Cá nhân · Doanh nghiệp* của bảng. *Everyone* hiện ở **cả hai** tab Cá nhân và Doanh nghiệp, không phải tab thứ ba.',
       'Viết bằng **ít nhất một** ngôn ngữ; mỗi ngôn ngữ cần **cả tiêu đề lẫn nội dung**. Ngôn ngữ nào không viết thì **khách đọc site bằng ngôn ngữ đó không thấy bản ghi** (không rơi về VI).',
       '**Bài ghim** đứng đầu **trang 1**, và cột danh mục của nó ghi **Thông báo** in đậm thay cho danh mục thật.',
-      '**Sự kiện hết hạn tự biến mất khỏi lưới** — không có nhãn *Đang diễn ra / Đã kết thúc*. Đường link chi tiết của nó vẫn mở được.',
+      '**Sự kiện hết hạn tự chuyển sang tab Đã kết thúc** vào ngày sau ngày kết thúc. Đường link chi tiết của nó vẫn mở được.',
       'Quyền `site_notice` (read · create · update · delete), **mặc định chỉ HQ admin** (seed V533). **Publish, Unpublish, Archive, Pin đều là quyền Update** — và **tạo thẳng ở trạng thái Published cũng cần Update** (không chỉ Create).',
     ],
     how: [
-      '**Admin:** *Content → Notices & events* → **New record** → chọn **Notice** (kèm danh mục) hoặc **Event** (kèm ảnh thẻ và ngày chạy) → **Shown to** → tiêu đề + nội dung ở VI (rồi EN, KO).',
+      '**Admin:** *Content → Notices & events* → **New record** → chọn **Notice** (kèm danh mục), **Event** (kèm *Event kind*, ảnh thẻ và ngày chạy) hoặc **Winner announcement** → **Shown to** → tiêu đề + nội dung ở VI (rồi EN, KO).',
       'Bấm **Save** — bài **chưa** lên site.',
       'Ở thẻ **Publication** bên phải, bấm **Publish** → xác nhận.',
       '**Đợi khoảng 1 phút**, mở `dev-saramin.saramin.vn/help/notices` (Notice) hoặc `/help/events` (Event), đúng tab đối tượng.',
@@ -554,7 +599,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         rows: [
           ['**Đăng**', 'Admin — *Content → Notices & events* (`dev-admin.saramin.vn/content/notices`)', 'Operator HQ (quyền *Notices & events*)'],
           ['**Hiện — Notice**', 'Site ứng viên — tab **Notices & events** → **bảng thông báo**: `dev-saramin.saramin.vn/help/notices` (VI `/ho-tro/thong-bao`); chi tiết `/ho-tro/thong-bao/<id>`', 'Khách, không cần đăng nhập'],
-          ['**Hiện — Event**', 'Cùng tab → **lưới sự kiện**: `/help/events` (VI `/ho-tro/su-kien`)', 'Khách, không cần đăng nhập'],
+          ['**Hiện — Event**', 'Cùng tab → **Sự kiện / Ưu đãi**: `/ho-tro/su-kien/dang-dien-ra` (EN `/help/events/ongoing`)', 'Khách, không cần đăng nhập'],
         ],
       },
       { kind: 'h', text: 'Phần 1 · Trên Admin — từng bước' },
@@ -569,7 +614,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Trên Admin', 'Trên site — Notices & events'],
         rows: [
           ['**Type = Notice**', 'Một dòng trên **bảng thông báo** (`/ho-tro/thong-bao`)'],
-          ['**Type = Event**', 'Một thẻ có ảnh trên **lưới sự kiện** (`/ho-tro/su-kien`)'],
+          ['**Type = Event**', 'Một thẻ có ảnh ở tab **Đang diễn ra**, hết đợt thì ở **Đã kết thúc** (§8)'],
           ['**Shown to** — *Jobseekers* / *Employers* / *Everyone*', 'Tab đối tượng của bảng. *Everyone* hiện ở **cả hai** tab, không phải tab thứ ba'],
           ['**Filed under** (*Guide · Launch · Other · Update · How to · Promotion*)', 'Cột danh mục đầu bảng và bộ lọc danh mục (*Hướng dẫn · Ra mắt · Khác · Cập nhật · Cách sử dụng · Khuyến mãi*)'],
           ['**Pin to the top**', 'Đứng đầu **trang 1** của bảng'],
@@ -579,9 +624,16 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       },
       {
         kind: 'shot',
-        src: '/shots/help-admin/ntc-01-list.jpg',
+        src: '/shots/content/ct-15-notices.jpg',
         where: 'Admin',
-        caption: 'Danh sách — xếp **đúng như bảng trên site**: bài ghim trước, rồi mới nhất. **Filter** lọc theo *Type · Status · Audience · Category*; ô *Search by title* tìm theo tiêu đề (nhấn Enter). Bấm một dòng để mở.',
+        caption: 'Danh sách (production, 25/12/2026) — xếp **đúng như bảng trên site**: bài ghim trước, rồi mới nhất. Ví dụ: sự kiện *Ứng tuyển việc làm Non-IT – Trúng ngay quà xịn* — *Regular event*, hiện cho *Jobseekers*, được ghim, đăng từ 22/12/2026, 81 lượt xem. Bấm một dòng để mở.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-16-notices-filter.jpg',
+        where: 'Admin',
+        size: 'sm',
+        caption: '**Filter**: *Type · Status · Audience · Category · Event kind* (All / Regular event / Prize event). Ô *Search by title* tìm theo tiêu đề (nhấn Enter).',
       },
       { kind: 'h', text: '§1 · Đăng một thông báo (Notice)' },
       {
@@ -624,6 +676,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'list',
         items: [
           '**Bước 1.** **New record** → **Type = Event**. Ô *Filed under* biến mất (sự kiện không có danh mục); khối **Event card** hiện ra.',
+          '**Bước 1b.** **Event kind** — *Regular event* (không có người trúng giải) hoặc *Prize event* (có **một** bài công bố người trúng giải, đăng sau bằng một bản ghi loại *Winner announcement*).',
           '**Bước 2.** **Shown to** và **Pin to the top** — như Notice.',
           '**Bước 3.** **Card artwork** (bắt buộc) — kéo ảnh vào ô hoặc bấm để chọn file. Ảnh **rộng từ 616×318** trở lên, tối đa **20 MB**. Hộp **Crop image** mở ra, khung cắt **khoá đúng tỉ lệ thẻ** — kéo chọn phần muốn hiện → **Save**. Ảnh chỉ thật sự tải lên khi lưu bài.',
           '**Bước 4.** **Runs from / Runs until** — chọn theo bảng dưới. Dòng chữ dưới hai ô đổi theo, nói rõ sự kiện sẽ chạy kiểu gì.',
@@ -638,16 +691,22 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         caption: 'Loại *Event*: khối **Event card** — ô ảnh thẻ (*Upload at 616×318 or wider*) và hai ô ngày **Runs from / Runs until**.',
       },
       {
+        kind: 'shot',
+        src: '/shots/content/ct-18-notice-edit.jpg',
+        where: 'Admin',
+        caption: 'Sửa một sự kiện đang chạy (production): **Type** (khoá sau khi tạo), **Event kind**, **Shown to** — *Everyone* hiện ở **cả** tab ứng viên lẫn tab nhà tuyển dụng —, **Pin to the top**, **Event card**, *Title & body*; khung phải **Publication** (Unpublish / Archive / Delete) và *Timestamps*.',
+      },
+      {
         kind: 'table',
         heading: 'Chọn ngày cho sự kiện',
-        cols: ['Runs from', 'Runs until', 'Trên lưới sự kiện'],
+        cols: ['Runs from', 'Runs until', 'Trên site'],
         rows: [
           ['trống', 'trống', '**Always on** — ở trên lưới tới khi bạn Unpublish'],
           ['có', 'trống', 'Chạy từ ngày bắt đầu, **không có ngày kết thúc**'],
-          ['có', 'có', '**Đợt cố định** — tự rời lưới **ngày sau** ngày kết thúc. Cùng một ngày = sự kiện một ngày'],
+          ['có', 'có', '**Đợt cố định** — chuyển sang **Đã kết thúc** **ngày sau** ngày kết thúc. Cùng một ngày = sự kiện một ngày'],
           ['trống', 'có', '**Không lưu được** — *This event ends but never starts*'],
         ],
-        note: 'Hết đợt, sự kiện tự rời lưới nhưng **trang chi tiết vẫn mở được** và bài vẫn *Published* ở Admin — Archive nếu muốn dọn hẳn.',
+        note: 'Hết đợt, sự kiện tự chuyển sang **Đã kết thúc**, **trang chi tiết vẫn mở được** và bài vẫn *Published* ở Admin — Archive nếu muốn dọn hẳn.',
       },
       { kind: 'h', text: '§3 · Hẹn giờ đăng' },
       {
@@ -699,6 +758,13 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         ],
       },
       {
+        kind: 'shot',
+        src: '/shots/content/ct-17-notices-menu.jpg',
+        where: 'Admin',
+        size: 'sm',
+        caption: '⋮ trên một bài đang chạy và đang ghim: *Edit · Unpublish · Archive · Remove from the top · Delete*.',
+      },
+      {
         kind: 'p',
         text:
           '**Gõ nhầm loại (Notice ↔ Event)?** Không đổi được — tạo bản ghi mới đúng loại, rồi xoá hoặc Archive bản cũ.',
@@ -729,27 +795,45 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         src: '/shots/help/help-11-notice-detail.jpg',
         where: 'Jobseeker site',
         caption: 'Tiêu đề, *Ngày đăng · Lượt xem*, nội dung, nút **Danh sách**, và hai thẻ bài trước / bài sau.',
-        note: 'Không có ngày *Cập nhật* (khác trang câu hỏi FAQ). Bài trước / sau là bài **cùng loại**, xếp theo ngày đăng. Sự kiện dùng chung trang này; **Danh sách** từ một sự kiện thì về lưới sự kiện.',
+        note: 'Không có ngày *Cập nhật* (khác trang câu hỏi FAQ). Bài trước / sau là bài **cùng loại**, xếp theo ngày đăng. Sự kiện dùng chung trang này; **Danh sách** từ một sự kiện thì về tab sự kiện.',
       },
-      { kind: 'h', text: '§8 · Lưới sự kiện', path: '/ho-tro/su-kien' },
+      { kind: 'h', text: '§8 · Sự kiện / Ưu đãi — bốn tab', path: '/ho-tro/su-kien/dang-dien-ra' },
       {
         kind: 'shot',
-        src: '/shots/help/help-10-events.jpg',
+        src: '/shots/help/help-12-events-tabs.jpg',
         where: 'Jobseeker site',
-        caption: 'Mỗi sự kiện một thẻ, 3 thẻ/hàng trên máy tính: ảnh, tiêu đề, thời gian chạy, *Đối tượng*. Không có bộ lọc, tìm kiếm hay phân trang.',
-        note: '**Ảnh thẻ đang trống trên dev (21/10)** — các bản ghi mẫu chưa có ảnh tải lên. Ở admin, ảnh thẻ là bắt buộc với Event (tối thiểu 616×318).',
+        caption: '*Thông báo / Sự kiện* → **Sự kiện / Ưu đãi**: bốn tab **Đang diễn ra · Đã kết thúc · Công bố trúng thưởng · Hỏi đáp sự kiện**. Ba tab đầu có *Tổng N kết quả*, ô đối tượng (*Tất cả · Cá nhân · Doanh nghiệp*), ô từ khoá và **Tìm**.',
+        note: 'Ảnh production 25/12/2026.',
+      },
+      {
+        kind: 'table',
+        heading: 'Bốn tab và bản ghi nào hiện ở đâu',
+        note: 'Bấm một thẻ là mở **trang chi tiết dùng chung** ở §7 (*Ngày đăng · Lượt xem*). Số **Views** ở Admin là lượt xem của trang chi tiết này.',
+        cols: ['Tab', 'Đường dẫn', 'Hiện gì'],
+        rows: [
+          ['**Đang diễn ra**', '`/ho-tro/su-kien/dang-dien-ra`', 'Bản ghi **Event** đang trong thời gian chạy. Mỗi sự kiện một thẻ: ảnh, tiêu đề, thời gian chạy, *Đối tượng*'],
+          ['**Đã kết thúc**', '`/ho-tro/su-kien/da-ket-thuc`', 'Event đã qua ngày kết thúc — rời tab *Đang diễn ra* vào ngày sau ngày kết thúc. Trống: *Chưa có sự kiện nào.*'],
+          ['**Công bố trúng thưởng**', '`/ho-tro/su-kien/cong-bo-trung-thuong`', 'Bản ghi **Winner announcement** (bài công bố người trúng giải của một *Prize event*). Trống: *Chưa có thông báo nào.*'],
+          ['**Hỏi đáp sự kiện**', '`/ho-tro/su-kien/hoi-dap`', 'Trang hỏi đáp chung, không phải danh sách bản ghi: xem kết quả trúng thưởng ở đâu, trúng rồi làm gì, khi nào nhận quà. Chỉ người trúng nhận **email thông báo trúng thưởng** (gửi tới email trong thông tin thành viên). Bật / tắt tab ở **Site navigation › Help center**'],
+        ],
       },
       {
         kind: 'table',
         heading: 'Dòng thời gian trên thẻ sự kiện',
         cols: ['Dữ liệu ở admin', 'Thẻ ghi'],
         rows: [
-          ['Có ngày bắt đầu và kết thúc', '`2026-10-01 ~ 2026-11-30`'],
+          ['Có ngày bắt đầu và kết thúc', '`2026-12-22 ~ 2026-12-31`'],
           ['Có ngày bắt đầu, không có ngày kết thúc', '*Từ 2026-09-15*'],
           ['Không có ngày nào', '*Thường xuyên*'],
-          ['Ngày kết thúc đã qua', 'Thẻ **biến mất** khỏi lưới (link chi tiết vẫn mở được)'],
         ],
-        note: 'Dòng *Đối tượng*: *Tất cả thành viên · Thành viên cá nhân · Thành viên doanh nghiệp*.',
+        note: 'Dòng *Đối tượng*: *Tất cả thành viên · Thành viên cá nhân · Thành viên doanh nghiệp* — theo **Shown to** ở Admin.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/help/help-13-event-inquiries.jpg',
+        where: 'Jobseeker site',
+        caption: 'Tab **Hỏi đáp sự kiện**: các câu hỏi chung về nhận kết quả và nhận quà.',
+        size: 'md',
       },
       { kind: 'h', text: '§9 · Kiểm trên site — và khi không thấy' },
       {
@@ -766,7 +850,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           ['2', '**Publication date** có ở tương lai không?', 'Cột *Published* của danh sách'],
           ['3', 'Bài có viết **bằng ngôn ngữ đang đọc** không?', 'Dòng *VI · EN · KO* dưới tiêu đề'],
           ['4', 'Đang xem đúng **tab đối tượng** chưa?', '*Shown to* — *Jobseekers* chỉ ở tab ứng viên, *Employers* chỉ ở tab doanh nghiệp'],
-          ['5', '(Event) Đợt chạy đã **hết** chưa?', '*Runs until* — rời lưới ngày sau ngày kết thúc'],
+          ['5', '(Event) Đợt chạy đã **hết** chưa?', '*Runs until* — hết đợt thì nằm ở tab **Đã kết thúc**, không ở *Đang diễn ra*'],
           ['6', 'Đang lọc **danh mục / từ khoá** trên site không?', 'Từ khoá chỉ tìm trong **tiêu đề**, bằng ngôn ngữ đang đọc'],
           ['7', 'Đã quá **1 phút** chưa?', 'Tải lại trang'],
         ],
@@ -777,16 +861,17 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Danh sách — cột và bộ lọc',
         cols: ['Cột', 'Nghĩa'],
         rows: [
-          ['**Type**', 'Notice / Event'],
-          ['**Filed under**', 'Danh mục (chỉ Notice)'],
+          ['**Type**', 'Notice / Event / Winner announcement'],
+          ['**Filed under / Kind**', 'Danh mục (với Notice) hoặc loại sự kiện *Regular / Prize event* (với Event)'],
           ['**Shown to**', 'Everyone / Jobseekers / Employers'],
           ['**Title**', 'Tiêu đề, kèm các ngôn ngữ đã viết — đó là **tầm với** của bản ghi'],
+          ['**Winner announcement**', 'Bài công bố người trúng giải gắn với sự kiện (chỉ *Prize event*)'],
           ['**Pinned**', '*Pinned* hoặc —'],
           ['**Status**', 'Draft · Published · Archived'],
           ['**Published**', 'Ngày đăng (trống tới lần publish đầu)'],
           ['**Views**', 'Lượt xem — mỗi lần mở trang chi tiết cộng 1'],
         ],
-        note: 'Bộ lọc (đều chạy phía server): **Type · Status · Audience · Category · tìm theo tiêu đề** (khớp bất kỳ ngôn ngữ nào). Ở admin, Audience là lọc **bằng đúng giá trị** (chọn Employers chỉ ra bản ghi gửi Employers, không gồm Everyone). Sắp: **ghim trước, rồi mới tạo trước**. Phân trang 20/trang. Không có export.',
+        note: 'Bộ lọc (đều chạy phía server): **Type · Status · Audience · Category · Event kind · tìm theo tiêu đề** (khớp bất kỳ ngôn ngữ nào). Ở admin, Audience là lọc **bằng đúng giá trị** (chọn Employers chỉ ra bản ghi gửi Employers, không gồm Everyone). Sắp: **ghim trước, rồi mới tạo trước**. Phân trang 20/trang. Không có export.',
       },
       {
         kind: 'table',
@@ -794,6 +879,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         cols: ['Ô', 'Notice', 'Event'],
         rows: [
           ['**Filed under** (danh mục)', '**Bắt buộc** — Hướng dẫn · Ra mắt · Khác · Cập nhật · Cách sử dụng · Khuyến mãi', '**Không được có**'],
+          ['**Event kind**', 'Không có', '*Regular event* hoặc *Prize event*'],
           ['**Card artwork**', 'Không được có', '**Bắt buộc** — tỉ lệ thẻ 308×159, upload **616×318 trở lên**'],
           ['**Runs from / until**', 'Không được có', 'Tuỳ chọn — xem bảng ba dạng ngày bên dưới'],
           ['**Shown to**', 'Bắt buộc', 'Bắt buộc'],
@@ -805,11 +891,11 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'table',
         heading: 'Ba dạng ngày của một Event',
-        cols: ['Từ', 'Đến', 'Nghĩa trên lưới sự kiện'],
+        cols: ['Từ', 'Đến', 'Nghĩa trên site'],
         rows: [
           ['trống', 'trống', '**Thường trực** (“Always on”) — ở trên lưới tới khi unpublish'],
           ['có', 'trống', '**Mở đầu, không kết thúc** — thẻ in ngày bắt đầu, ở trên lưới'],
-          ['có', 'có', '**Cố định** — rời lưới **ngày sau ngày kết thúc** (theo giờ Việt Nam). Cùng ngày = sự kiện một ngày'],
+          ['có', 'có', '**Cố định** — chuyển sang *Đã kết thúc* **ngày sau ngày kết thúc** (theo giờ Việt Nam). Cùng ngày = sự kiện một ngày'],
           ['trống', 'có', '**Bị từ chối**: “This event ends but never starts”'],
         ],
         note: 'Lưới chỉ hiện sự kiện **đang chạy** (chưa hết hạn), mới nhất trước, tối đa **60** thẻ, không phân trang. Sự kiện chưa bắt đầu vẫn được liệt kê. Trang chi tiết vẫn mở được sau khi sự kiện kết thúc. **Event không lên bảng thông báo.**',
@@ -860,23 +946,14 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         ],
       },
       {
-        kind: 'open',
-        text:
-          '**Tài liệu admin chưa cập nhật:** `docs/features/notices.md` (admin 45954108) vẫn ghi “svn-be in flight” — thực tế `AdminSiteNoticeController` đã có trên svn-be ee1db5ea9 (V533). Màn hình đã mở và chụp trên dev-admin.saramin.vn ngày 21/10/2026 (admin 322830e3) — mở form, **không lưu** bản ghi nào; các bước Phần 1 khớp với màn hình.',
-      },
-      {
         kind: 'list',
-        heading: 'Chưa làm — theo quyết định, không phải lỗi',
+        heading: 'Chưa có — theo quyết định, không phải lỗi',
         items: [
           'Tệp đính kèm trong thông báo.',
           'Nhãn *Mới* cho bài vừa đăng.',
-          'Tab *Đang diễn ra / Đã kết thúc / Người thắng*, nút tham gia sự kiện.',
         ],
       },
-      {
-        kind: 'warn',
-        text: '**Nguồn và độ mới.** Viết theo build, kiểm ngày **21/10/2026** với svn-web `178a3709` · svn-be `7cb93f053` · admin `ce90a489` (nhánh `origin/dev`). Ảnh chụp cùng ngày trên `dev-saramin.saramin.vn`, chưa đăng nhập, tiếng Việt.',
-      },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
 
@@ -937,9 +1014,9 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       },
       {
         kind: 'shot',
-        src: '/shots/help-admin/faq-01-company.jpg',
+        src: '/shots/content/ct-19-faq-company.jpg',
         where: 'Admin',
-        caption: '*Content → FAQ* → tab **Company information**: 6 câu, 4 *Published* và 2 *Draft* (22/10). Không có danh mục hay cột trái — chỉ một bảng phẳng, kéo tay nắm ⠿ hoặc ▲▼ để sắp.',
+        caption: '*Content → FAQ* → tab **Company information** (production, 25/12/2026): 17 câu, 11 *Published* và 6 *Archived* — vì sao cần xác thực doanh nghiệp, cần gửi giấy tờ gì, xem kết quả ở đâu… Tab trạng thái *All · Published · Draft · Review · Archived*; cột *Languages* VI / EN / KO. Không có danh mục — chỉ một bảng phẳng, kéo tay nắm ≡ hoặc ▲▼ để sắp.',
       },
 
       { kind: 'h', text: '§1 · Thêm một câu hỏi' },
@@ -1064,25 +1141,99 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Archived**', 'Không hiện; giữ nội dung', '**Archive**', 'Publish · Delete'],
         ],
       },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
 
   /* ── Pages / Boards / Blog — flagged off ─────────────────────────────────── */
+  /* Policies (key 'pages', route /content/pages). Written 25/12/2026 from the production
+     user guide 12-content.md §5 and shots ct-12..ct-14. The orange / green version chip on
+     Legal documents is still being verified and is left off the page. */
   pages: {
+    story: 'Là người quản lý nội dung, tôi muốn biết **trang chính sách nào đang hiện trên site, phiên bản nào đang áp dụng**, và **sửa một văn bản pháp lý mà không làm sai bản ghi đồng ý của người dùng**.',
     logic: [
-      '**Chưa làm.** *Pages* (trang tĩnh dựng bằng khối + phiên bản) **không có backend** trên svn-be (nợ D-CONT-1). Mục menu bị tắt bằng cờ `contentPages = false` trong `modules.config.ts`, nên **sidebar không hiện**.',
-      'Gõ thẳng `/content/pages` vẫn mở được, nhưng chỉ ra trang *“Not available yet”*. Không có quyền nào để cấp.',
-      'Nhu cầu cũ của màn hình này đã có chỗ khác: **điều khoản, chính sách bảo mật, đồng ý xử lý dữ liệu** nằm ở *Content → Policies* (`/content/policies`, SRM-764); trang chiến dịch nằm ở *Content → Zones*.',
+      '*Content → Policies* có **hai tab**: **Pages** (các trang độc lập trên site — giới thiệu công ty, quy chế, giải quyết khiếu nại…) và **Legal documents** (văn bản pháp lý **có phiên bản**: điều khoản, chính sách bảo mật, đồng ý xử lý dữ liệu).',
+      'Một trang có nhãn **Legal document** ở tab Pages **không sửa nội dung ở đó** — nội dung của nó nằm ở tab Legal documents.',
+      '**Phiên bản đã publish không bao giờ được sửa.** Muốn đổi nội dung thì tạo **New version** — nhờ vậy bản ghi “người dùng đã đồng ý phiên bản nào” luôn đúng.',
+      'Trang trong *Policies* là thứ ô **Choose a page** của *Site footer* và ô *Terms page* của *Email inquiries* chọn tới.',
     ],
     how: [
-      'Không có thao tác. Muốn sửa nội dung pháp lý → *Content → Policies*. Muốn trang chiến dịch → *Content → Zones*.',
+      'Xem trang nào đang hiện: tab **Pages** → cột *Published* và *In Help*.',
+      'Sửa một văn bản pháp lý: tab **Legal documents** → bấm tên văn bản → **New version** → soạn theo từng ngôn ngữ → publish.',
+      'Thay đổi lên site sau 1–2 phút.',
     ],
     blocks: [
       {
-        kind: 'open',
-        text:
-          '**Pages chưa có trên nền mới.** Kiểm ở admin 45954108: `configs/modules.config.ts` (`contentPages: false` — “Page (CMS blocks + versioning) is not implemented on svn-be”), `routes.config.tsx` (không có trang đăng ký → *UnderConstructionPage*). svn-be ee1db5ea9 không có controller trang tĩnh. Thấy màn hình trống thì đó là **chưa làm**, không phải lỗi.',
+        kind: 'table',
+        heading: '§1 · Tóm lại',
+        cols: ['Tab', 'Chứa gì', 'Sửa thế nào', 'Đọc ở'],
+        rows: [
+          ['**Pages**', 'Trang độc lập trên site, có slug riêng', 'Sửa thẳng nội dung (trừ trang có nhãn *Legal document*)', '§2'],
+          ['**Legal documents**', 'Văn bản pháp lý của ứng viên và của nhà tuyển dụng, có phiên bản theo từng ngôn ngữ', 'Không sửa bản đã publish — tạo **New version**', '§3'],
+        ],
+        note: 'Đọc tới đây là đủ để biết mỗi thứ sửa ở đâu.',
       },
+      { kind: 'h', text: '§2 · Pages' },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-12-policies-pages.jpg',
+        where: 'Admin',
+        caption: 'Tab **Pages** (production, 25/12/2026).',
+      },
+      {
+        kind: 'table',
+        heading: 'Các cột',
+        cols: ['Cột', 'Nghĩa'],
+        rows: [
+          ['**Title**', 'Tên trang, kèm các ngôn ngữ đã có. Nhãn *Legal document* = nội dung sửa ở tab Legal documents'],
+          ['**Slug**', 'Phần cuối địa chỉ trang'],
+          ['**In Help**', '*Shown* / *Hidden* — trang có hiện trong Help center (tab *Terms & policies*) không'],
+          ['**Published**', 'Trang có đang hiện trên site không'],
+          ['**Order**', 'Thứ tự'],
+          ['**Updated**', 'Lần sửa gần nhất'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Các trang — ảnh chụp 25/12/2026',
+        cols: ['Trang', 'Slug', 'In Help'],
+        rows: [
+          ['Điều khoản dịch vụ (*Legal document*)', '`terms-of-service`', 'Shown'],
+          ['Chính sách bảo mật (*Legal document*)', '`privacy`', 'Shown'],
+          ['Quy chế hoạt động (VI · EN · KO)', '`operating-regulations`', 'Shown'],
+          ['Giải quyết khiếu nại', '`complaint-resolution`', 'Shown'],
+          ['Giới thiệu công ty', '`about-us`', 'Hidden'],
+        ],
+      },
+      { kind: 'h', text: '§3 · Legal documents' },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-13-policies-legal.jpg',
+        where: 'Admin',
+        caption: 'Tab **Legal documents**: hai nhóm **Jobseeker policy** và **Company policy**. Company policy hiện chưa có văn bản nào.',
+      },
+      {
+        kind: 'table',
+        heading: 'Văn bản của ứng viên — ảnh chụp 25/12/2026',
+        cols: ['Văn bản', 'Phiên bản đang áp dụng', 'Áp dụng từ', 'Số phiên bản'],
+        rows: [
+          ['**Terms of use**', 'VI 1.3 · EN 1.4', '26/11/2026 13:23', '11'],
+          ['**Privacy policy**', 'VI 1.2 · EN 1.2', '26/11/2026 13:34', '8'],
+          ['**Data processing consent (apply)**', 'VI / EN 0.0-PLACEHOLDER', '01/01/2026', '4'],
+        ],
+        note: '*Data processing consent (apply)* có nhãn **“Placeholder — no legal text loaded yet”**: chưa có nội dung pháp lý thật. Mỗi ngôn ngữ có số phiên bản riêng, nên VI và EN có thể khác số (như *Terms of use*).',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-14-policy-versions.jpg',
+        where: 'Admin',
+        caption: 'Bấm vào tên văn bản để xem **mọi phiên bản theo từng ngôn ngữ**: *Version · Heading · Published from · Status* (*Published* / *Superseded*).',
+      },
+      {
+        kind: 'warn',
+        text: '**Phiên bản đã publish không bao giờ được sửa** — kể cả để sửa lỗi chính tả. Bấm **New version**, soạn lại, rồi publish; phiên bản cũ chuyển sang *Superseded*. Lý do: hệ thống lưu người dùng đã đồng ý **phiên bản nào**, nên nội dung của một phiên bản phải giữ nguyên mãi.',
+      },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
   boards: {
@@ -1117,23 +1268,23 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
   /* ── Mega menu pages: Jobs boards ────────────────────────────────────────── */
   'jobs-pages': {
     logic: [
-      'Ba trang của mục **Việc làm** trên mega menu — **Theo khu vực**, **Theo ngành nghề**, **Theo ngành** — là **cùng một màn hình** trên site jobseeker. Chúng chỉ khác nhau ở **trục nhóm** mà svn-be dùng để xếp tin, ở ô bắt buộc của thanh tìm kiếm, và ở tiêu đề.',
+      'Ba trang của mục **Việc làm** trên mega menu — **Theo khu vực**, **Theo ngành nghề**, **Theo ngành** — là **cùng một màn hình** trên site jobseeker. Chúng chỉ khác nhau ở **trục nhóm** mà svn-be dùng để xếp job, ở ô bắt buộc của thanh tìm kiếm, và ở tiêu đề.',
       'Từ trên xuống: tiêu đề (chỉ desktop) → **thanh tìm kiếm đầy đủ** của trang `/search` (khu vực, ngành nghề/ngành, từ khoá, panel `+` kinh nghiệm/học vấn/lương…) → băng **Tin tuyển dụng nổi bật** (3 cột) → băng **Đừng bỏ lỡ những tin này!** (4 cột) → (chỉ sau khi bấm tìm) **danh sách kết quả** giống `/search` → banner quảng cáo cuối trang. Trên mobile, thanh tìm kiếm được thay bằng panel tìm kiếm mobile.',
-      '**Không có màn hình admin riêng** cho các trang này. Admin điều khiển chúng **gián tiếp** qua: sản phẩm tin đăng (bậc nào phủ băng nào), số thẻ của vùng placement, thang bậc tin, auto-refresh, dữ liệu tin và công ty, master data, và mục menu.',
-      'Hai băng **không tự chọn tin bằng tay**: một tin vào băng khi **product cao nhất đang chạy của tin đó có tick vùng placement tương ứng** (*Mega menu page - Job list trending* / *… announcement*). Vùng chưa ai tick → băng **rỗng và ẩn hẳn**.',
+      '**Không có màn hình admin riêng** cho các trang này. Admin điều khiển chúng **gián tiếp** qua: sản phẩm đăng job (bậc nào phủ băng nào), số thẻ của vùng placement, thang bậc job, auto-refresh, dữ liệu job và công ty, master data, và mục menu.',
+      'Hai băng **không tự chọn job bằng tay**: một job vào băng khi **product cao nhất đang chạy của job đó có tick vùng placement tương ứng** (*Mega menu page - Job list trending* / *… announcement*). Vùng chưa ai tick → băng **rỗng và ẩn hẳn**.',
     ],
     how: [
       'Muốn đổi **bậc nào lên băng nào**: *Product settings → Products → (product) → Placement slots* → thêm/bỏ vùng *Mega menu page - Job list trending* hoặc *… announcement*.',
       'Muốn đổi **số thẻ mỗi băng**: *Product settings → Placements* → hai vùng trên → **Items shown** (đổi cả ba trang cùng lúc; mặc định seed 40 và 15).',
       'Muốn đổi **thứ tự giữa các bậc**: *Product settings → Posting ladder* (kéo thả).',
       'Muốn ẩn / đổi chỗ / gắn badge cho mục menu dẫn tới các trang này: *Content → Site navigation → Mega menu* (các mục Built-in `jobs.byLocation`, `jobs.byRole`, `jobs.byIndustry`).',
-      'Kiểm một tin cụ thể không thấy trên băng: xem bảng “Khi nào một tin có mặt trên băng” bên dưới.',
+      'Kiểm một job cụ thể không thấy trên băng: xem bảng “Khi nào một job có mặt trên băng” bên dưới.',
     ],
     watch: [
       '**Tên băng thật trên site** là *Đừng bỏ lỡ những tin này!* và *Tin tuyển dụng nổi bật* (EN *Don’t miss these jobs!* / *Trending jobs*).',
-      '**Tin không có bậc trả phí nào đang chạy thì không lên băng nào**, kể cả bậc Free — trừ khi chính product Free có tick vùng announcement. Tin vẫn tìm thấy được qua thanh tìm kiếm.',
-      '**“Không công ty nào quá 10 %” là một THỨ TỰ, không phải trần cứng**: tin được xếp theo vòng (mỗi công ty một tin mới nhất, rồi vòng hai…). Khi băng có ít hơn 10 nhà tuyển dụng, một công ty vẫn có thể chiếm nhiều hơn 10 %.',
-      '**Nhóm “đông tin nhất lên trước” được đếm sống**, không phải danh sách tỉnh cố định — một tỉnh nhỏ có thể vượt lên.',
+      '**Job không có bậc trả phí nào đang chạy thì không lên băng nào**, kể cả bậc Free — trừ khi chính product Free có tick vùng announcement. Job vẫn tìm thấy được qua thanh tìm kiếm.',
+      '**“Không công ty nào quá 10 %” là một THỨ TỰ, không phải trần cứng**: job được xếp theo vòng (mỗi công ty một job mới nhất, rồi vòng hai…). Khi băng có ít hơn 10 nhà tuyển dụng, một công ty vẫn có thể chiếm nhiều hơn 10 %.',
+      '**Nhóm “đông job nhất lên trước” được đếm sống**, không phải danh sách tỉnh cố định — một tỉnh nhỏ có thể vượt lên.',
       'Banner quảng cáo cuối trang hiện là **ảnh mẫu cố định trong code** (`ads-container.tsx`), chưa nối với *Boosting*.',
       'Các trang này **không khai báo tiêu đề / mô tả SEO riêng** — dùng mặc định của site.',
     ],
@@ -1154,9 +1305,9 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Ba trang và chỗ chúng khác nhau',
         cols: ['Trang', 'Đường dẫn (VI · EN/KO)', 'Tiêu đề h1', 'Trục nhóm của hai băng', 'Ô bắt buộc khi bấm tìm'],
         rows: [
-          ['**Theo khu vực**', '`/viec-lam/dia-diem` · `/jobs/locations`', 'Theo khu vực / Jobs by locations', '**Tỉnh/TP** có nhiều tin hiển thị nhất lên trước', 'Khu vực (panel khu vực mở sẵn)'],
-          ['**Theo ngành nghề**', '`/viec-lam/nganh-nghe` · `/jobs/roles`', 'Theo ngành nghề / Jobs by job roles', '**Category** (cấp 1 của *Job taxonomy*) nhiều tin nhất lên trước', 'Ngành nghề (panel ngành nghề mở sẵn; ô ngành nghề đứng trước ô khu vực)'],
-          ['**Theo ngành**', '`/viec-lam/nganh` · `/jobs/industries`', 'Theo ngành / Jobs by industries', '**Ngành cấp cao nhất** của công ty nhiều tin nhất lên trước', 'Ngành (ô nghề được thay bằng cây ngành 3 cấp)'],
+          ['**Theo khu vực**', '`/viec-lam/dia-diem` · `/jobs/locations`', 'Theo khu vực / Jobs by locations', '**Tỉnh/TP** có nhiều job hiển thị nhất lên trước', 'Khu vực (panel khu vực mở sẵn)'],
+          ['**Theo ngành nghề**', '`/viec-lam/nganh-nghe` · `/jobs/roles`', 'Theo ngành nghề / Jobs by job roles', '**Category** (cấp 1 của *Job taxonomy*) nhiều job nhất lên trước', 'Ngành nghề (panel ngành nghề mở sẵn; ô ngành nghề đứng trước ô khu vực)'],
+          ['**Theo ngành**', '`/viec-lam/nganh` · `/jobs/industries`', 'Theo ngành / Jobs by industries', '**Ngành cấp cao nhất** của công ty nhiều job nhất lên trước', 'Ngành (ô nghề được thay bằng cây ngành 3 cấp)'],
         ],
         note: 'Bấm tìm khi thiếu ô bắt buộc thì hiện thông báo thay vì chạy. Một lần tìm mang tối đa **15** khu vực / ngành. Mục cha **Việc làm** trên menu dẫn tới *Theo khu vực*. Mục con thứ tư — **Công ty hàng đầu** (`/viec-lam/cong-ty-hang-dau`) — là trang khác, không thuộc màn hình này.',
       },
@@ -1165,8 +1316,8 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Hai băng',
         cols: ['Băng', 'Thứ tự trên trang', 'Ai vào được', 'Số thẻ', 'Vùng placement'],
         rows: [
-          ['**Tin tuyển dụng nổi bật**', 'Trước (3 cột)', 'Tin có product cao nhất **tick vùng trending**', '`Items shown` của vùng (seed **40**)', '`placement_mega_menu_page_job_list_trending` — *Mega menu page - Job list trending*'],
-          ['**Đừng bỏ lỡ những tin này!**', 'Sau (4 cột)', 'Tin có product cao nhất **tick vùng announcement**', '`Items shown` của vùng (seed **15**)', '`placement_mega_menu_page_job_list_announcement` — *Mega menu page - Job list announcement*'],
+          ['**Tin tuyển dụng nổi bật**', 'Trước (3 cột)', 'Job có product cao nhất **tick vùng trending**', '`Items shown` của vùng (seed **40**)', '`placement_mega_menu_page_job_list_trending` — *Mega menu page - Job list trending*'],
+          ['**Đừng bỏ lỡ những tin này!**', 'Sau (4 cột)', 'Job có product cao nhất **tick vùng announcement**', '`Items shown` của vùng (seed **15**)', '`placement_mega_menu_page_job_list_announcement` — *Mega menu page - Job list announcement*'],
         ],
         note: 'Băng **không phân trang**. Băng rỗng thì **không hiện gì** (không có tiêu đề trên lưới trống). Nếu không đọc được Items shown, site dùng 40 cho trending và 15 cho announcement. Luật chọn và xếp job của hai băng nằm ở `/trang/board-strips`.',
       },
@@ -1175,51 +1326,51 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         heading: 'Thứ tự bên trong một băng',
         cols: ['#', 'Khoá sắp xếp', 'Nghĩa'],
         rows: [
-          ['1', '**Nhóm đông tin nhất**', 'Theo trục của trang (tỉnh / Category của Job taxonomy / ngành gốc), **đếm trên tin đang hiển thị**'],
-          ['2', '**Bậc tin**', '`display_order` của product cao nhất đang chạy — thứ tự kéo ở *Posting ladder*'],
-          ['3', '**Trải đều nhà tuyển dụng**', 'Mỗi công ty một tin mới nhất, rồi vòng hai… (luật “≤ 10 %”)'],
-          ['4', '**Lần auto-refresh gần nhất**', '`refreshed_at` — **không phải** lần sửa tin gần nhất'],
+          ['1', '**Nhóm đông job nhất**', 'Theo trục của trang (tỉnh / Category của Job taxonomy / ngành gốc), **đếm trên job đang hiển thị**'],
+          ['2', '**Bậc job**', '`display_order` của product cao nhất đang chạy — thứ tự kéo ở *Posting ladder*'],
+          ['3', '**Trải đều nhà tuyển dụng**', 'Mỗi công ty một job mới nhất, rồi vòng hai… (luật “≤ 10 %”)'],
+          ['4', '**Lần auto-refresh gần nhất**', '`refreshed_at` — **không phải** lần sửa job gần nhất'],
         ],
       },
       {
         kind: 'h',
-        text: '§2 Khi nào một tin có mặt',
+        text: '§2 Khi nào một job có mặt',
       },
       {
         kind: 'table',
-        heading: 'Khi nào một tin có mặt trên băng',
+        heading: 'Khi nào một job có mặt trên băng',
         cols: ['Điều kiện', 'Đặt ở đâu', 'Thiếu thì'],
         rows: [
-          ['Tin **Open**, **đang phơi (exposure)**, còn trong cửa sổ đăng', '*Recruitment → Jobs*', 'Không ở đâu trên site'],
+          ['Job **Open**, **đang phơi (exposure)**, còn trong cửa sổ đăng', '*Recruitment → Jobs*', 'Không ở đâu trên site'],
           ['Công ty **Active** và **có MST**', '*CRM → Customers*', 'Không ở đâu trên site'],
-          ['Tin có **một product trả phí đang chạy**, và product cao nhất trong số đó **tick vùng** của băng', '*Product settings → Products → Placement slots*', 'Không lên băng; vẫn ra trong kết quả tìm kiếm'],
+          ['Job có **một product trả phí đang chạy**, và product cao nhất trong số đó **tick vùng** của băng', '*Product settings → Products → Placement slots*', 'Không lên băng; vẫn ra trong kết quả tìm kiếm'],
           ['Khớp bộ lọc trên URL (nếu khách đã lọc)', 'Thanh tìm kiếm', 'Bị lọc ra'],
           ['Đủ chỗ trong `Items shown`', '*Product settings → Placements*', 'Rơi khỏi băng (không có trang 2)'],
         ],
-        note: 'Trục nhóm cần dữ liệu: tỉnh của tin (master data *Locations*), ngành nghề của tin (*Job taxonomy*, cây 3 cấp Category → Group → Role — đếm theo Category), ngành của **công ty** (*Industries*, cây 3 cấp — đếm theo gốc). **Tin ẩn danh không được đếm vào nhóm ngành** (công ty bị giấu).',
+        note: 'Trục nhóm cần dữ liệu: tỉnh của job (master data *Locations*), ngành nghề của job (*Job taxonomy*, cây 3 cấp Category → Group → Role — đếm theo Category), ngành của **công ty** (*Industries*, cây 3 cấp — đếm theo gốc). **Job ẩn danh không được đếm vào nhóm ngành** (công ty bị giấu).',
       },
       {
         kind: 'table',
         heading: 'HQ điều khiển các trang này ở đâu',
         cols: ['Muốn đổi', 'Ở đâu trong Admin', 'Tác dụng trên site'],
         rows: [
-          ['Bậc nào lên băng nào', '*Product settings → Products → (product) → Placement slots*', 'Thêm / bỏ tin của cả bậc khỏi băng — ngay ở lượt tải sau'],
+          ['Bậc nào lên băng nào', '*Product settings → Products → (product) → Placement slots*', 'Thêm / bỏ job của cả bậc khỏi băng — ngay ở lượt tải sau'],
           ['Băng hiện bao nhiêu thẻ', '*Product settings → Placements → Items shown*', 'Đổi kích thước băng trên cả ba trang'],
           ['Bậc nào đứng trước', '*Product settings → Posting ladder*', 'Khoá sắp xếp 2'],
-          ['Tin được đẩy lên bao lâu một lần', 'Product → *Auto-refresh*', 'Khoá sắp xếp 4'],
+          ['Job được đẩy lên bao lâu một lần', 'Product → *Auto-refresh*', 'Khoá sắp xếp 4'],
           ['Danh sách tỉnh / ngành nghề / ngành', '*System → Master data* — tab *Locations* / *Job taxonomy* / *Industries*', 'Bộ chọn của thanh tìm kiếm và trục nhóm. svn-web cache master data tới 1 giờ; svn-be gọi xoá cache sau khi lưu cho các danh mục có trong danh sách cho phép (chưa xác minh từng danh mục)'],
           ['Mục menu dẫn tới trang', '*Content → Site navigation → Mega menu*', 'Ẩn / sắp / badge (tên và đường dẫn do site giữ)'],
         ],
       },
       {
         kind: 'example',
-        heading: 'Một tin Basic Plus của công ty Hàn Quốc ở TP.HCM',
-        scenario: 'Công ty A (Active, có MST, Country = Hàn Quốc) đăng tin “Backend Developer” ở TP.HCM, bậc *Basic Plus*. Product Basic Plus có tick vùng *Mega menu page - Job list trending*.',
-        cols: ['Trang', 'Tin ở đâu', 'Vì sao'],
+        heading: 'Một job Basic Plus của công ty Hàn Quốc ở TP.HCM',
+        scenario: 'Công ty A (Active, có MST, Country = Hàn Quốc) đăng job “Backend Developer” ở TP.HCM, bậc *Basic Plus*. Product Basic Plus có tick vùng *Mega menu page - Job list trending*.',
+        cols: ['Trang', 'Job ở đâu', 'Vì sao'],
         rows: [
-          ['`/viec-lam/dia-diem`', 'Băng **Tin tuyển dụng nổi bật**, trong nhóm TP.HCM', 'Bậc phủ vùng trending; nếu TP.HCM đang có nhiều tin nhất thì nhóm này đứng đầu'],
+          ['`/viec-lam/dia-diem`', 'Băng **Tin tuyển dụng nổi bật**, trong nhóm TP.HCM', 'Bậc phủ vùng trending; nếu TP.HCM đang có nhiều job nhất thì nhóm này đứng đầu'],
           ['`/viec-lam/nganh-nghe`', 'Băng **Tin tuyển dụng nổi bật**, trong nhóm IT/phần mềm', 'Cùng băng, khác trục nhóm'],
-          ['Sau khi bỏ tick vùng trending trên product Basic Plus', '**Rời mọi băng**, vẫn ra khi khách bấm tìm', 'Không còn bậc nào của tin phủ vùng'],
+          ['Sau khi bỏ tick vùng trending trên product Basic Plus', '**Rời mọi băng**, vẫn ra khi khách bấm tìm', 'Không còn bậc nào của job phủ vùng'],
         ],
       },
       {
@@ -1228,7 +1379,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         items: [
           'Đường dẫn tiếng Việt `/viec-lam/...`; tiếng Anh và tiếng Hàn **dùng chung** đường dẫn `/jobs/...` — ngôn ngữ đọc từ cookie, không từ đường dẫn.',
           'Bộ lọc nằm trên URL với **đúng các key của `/search`** (`province-code`, `role`, `industry`, `keyword`, `level`…), nên một URL đã lọc chia sẻ được và mở ra đúng kết quả.',
-          'Danh sách tin đọc **không cache** (`no-store`) — đổi tick / Items shown / trạng thái tin thấy ngay ở lượt tải sau.',
+          'Danh sách job đọc **không cache** (`no-store`) — đổi tick / Items shown / trạng thái job thấy ngay ở lượt tải sau.',
           'Không có `generateMetadata` riêng: tiêu đề tab và mô tả SEO là mặc định của site.',
         ],
       },
@@ -1246,7 +1397,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       'Hai mục cấp 1 **Hàn Quốc** và **Toàn cầu** trên mega menu dẫn tới hai trang **dựng giống trang chủ**: banner trên cùng, tám dải việc làm, banner giữa trang, khối *Công cụ*.',
       '**Hàn Quốc** (`/viec-lam/han-quoc`, EN/KO `/jobs/korea`) chỉ lấy job của công ty có Country = **Hàn Quốc**. **Toàn cầu** (`/viec-lam/nuoc-ngoai`, EN/KO `/jobs/global`) lấy job của **mọi công ty còn lại** — kể cả công ty **Việt Nam** và công ty **để trống** quốc gia.',
       '**Mỗi trang có bộ tám ô riêng**, tên mang tiền tố *Korea -* / *Global -* (ví dụ *Korea - Top job*), mọi thiết lập giống ô trang chủ. Job chỉ lên dải khi product của job **có bán đúng ô đó**. Bán một dải ở trang chủ **không** đưa job lên dải cùng tên ở hai trang này.',
-      'Quốc gia lấy từ ô **Country** của công ty — *CRM → Customers → (công ty) → Edit*. Đây là **thuộc tính của công ty, không phải của tin**.',
+      'Quốc gia lấy từ ô **Country** của công ty — *CRM → Customers → (công ty) → Edit*. Đây là **thuộc tính của công ty, không phải của job**.',
       'Banner trên hai trang là **cùng ô banner với trang chủ**, chia theo quốc gia **của người mua banner**: trang Hàn Quốc chỉ hiện banner của người mua Hàn Quốc.',
     ],
     how: [
@@ -1256,7 +1407,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
     ],
     watch: [
       '**Công ty Việt Nam nằm ở trang “Toàn cầu”.** Toàn cầu nghĩa là “không phải Hàn Quốc”, không phải “nước ngoài”. Đường dẫn VI `/viec-lam/nuoc-ngoai` dễ gây hiểu nhầm.',
-      '**Tin ẩn danh không bao giờ lên trang Hàn Quốc** — tin giấu tên công ty nên không có quốc gia để xếp; nó thuộc nhóm Toàn cầu.',
+      '**Job ẩn danh không bao giờ lên trang Hàn Quốc** — job giấu tên công ty nên không có quốc gia để xếp; nó thuộc nhóm Toàn cầu.',
       '**Trang không có dải nào là bình thường** khi chưa bán ô nào của trang đó: trang chỉ còn banner và khối *Công cụ*. Ô chưa có job thì dải ẩn hẳn.',
       'So với trang chủ, hai trang này **không có pop-up** và **không có khối riêng** cho nhà tuyển dụng đang đăng nhập.',
       'Trang Hàn Quốc **không dùng** collection “Korean companies” hay zone NIPA — các danh sách đó có thể khác nhau.',
@@ -1273,7 +1424,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'table',
         heading: 'Quốc gia của công ty → job lên dải của trang nào',
         note: 'Chỉ khi product của job có bán ô của trang đó.',
-        cols: ['CRM → Country', 'Tin công khai', 'Trang Hàn Quốc', 'Trang Toàn cầu'],
+        cols: ['CRM → Country', 'Job công khai', 'Trang Hàn Quốc', 'Trang Toàn cầu'],
         rows: [
           ['Hàn Quốc (KR)', 'Không ẩn danh', '**Có**', 'Không'],
           ['Hàn Quốc (KR)', 'Ẩn danh', 'Không', '**Có**'],
@@ -1298,13 +1449,13 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       {
         kind: 'example',
         heading: 'Công ty Hàn Quốc chưa khai quốc gia',
-        scenario: 'Sales tạo công ty B (Hàn Quốc) nhưng bỏ trống *Country*. Khách phàn nàn: “tin của chúng tôi không có trong mục Hàn Quốc”.',
+        scenario: 'Sales tạo công ty B (Hàn Quốc) nhưng bỏ trống *Country*. Khách phàn nàn: “job của chúng tôi không có trong mục Hàn Quốc”.',
         cols: ['Bước', 'Kiểm / làm gì', 'Kết quả'],
         rows: [
           ['1', 'Mở `/viec-lam/nuoc-ngoai`', 'Job của B có thể đang ở trang **Toàn cầu** (nếu product có bán ô *Global -*) — đúng quy tắc: trống = không phải Hàn Quốc'],
           ['2', '*CRM → Customers → B → Edit → Country* = Hàn Quốc → lưu', '—'],
           ['3', 'Tải lại `/viec-lam/han-quoc`', 'Job của B lên dải — nếu product của job có bán ô *Korea -* tương ứng; rời trang Toàn cầu'],
-          ['4', 'Nếu vẫn không thấy', 'Kiểm tin có ẩn danh không, và product của job có bán ô *Korea - …* không — xem **Dải job trang chủ · Korea · Global**'],
+          ['4', 'Nếu vẫn không thấy', 'Kiểm job có ẩn danh không, và product của job có bán ô *Korea - …* không — xem **Dải job trang chủ · Korea · Global**'],
         ],
       },
     ],
@@ -1316,7 +1467,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
     logic: [
       '**Một nội dung, hai nơi.** Nhập ở Admin — *Content → FAQ*, tab **Help centre**; hiện ở trang **How can we help?** của site ứng viên (`/help`, VI `/ho-tro`). Không câu nào viết cứng trong code: muốn đổi trang này thì đổi ở Admin.',
       '**Trung tâm hỗ trợ** của site jobseeker, tab **Chúng tôi có thể giúp gì?** — `/ho-tro` (EN `/help`). Công khai: **không cần đăng nhập**, trừ tab *Xoá tài khoản*. Ứng viên và nhà tuyển dụng dùng **chung một trang**; nhà tuyển dụng bấm **Doanh nghiệp**.',
-      '**Cá nhân / Doanh nghiệp là hai bộ danh mục riêng**, mỗi bên 7 danh mục. Trang chủ vẽ **mỗi danh mục một khối**, mỗi khối tối đa **5 câu** — chỉ những câu Operator bật *Show on the help centre home page*, theo đúng thứ tự trong bảng admin.',
+      '**Cá nhân / Doanh nghiệp là hai bộ danh mục riêng** (Jobseekers / Employers ở Admin). Trang chủ vẽ **mỗi danh mục một khối**, mỗi khối tối đa **5 câu** — chỉ những câu Operator bật *Show on the help centre home page*, theo đúng thứ tự trong bảng admin.',
       '**Bấm câu hỏi thì câu trả lời mở ngay tại chỗ** (accordion), mỗi lúc chỉ mở một câu. Mở kiểu này **không tính lượt xem**. Chỉ khi mở câu hỏi từ **kết quả tìm kiếm** thì mới sang trang riêng `/ho-tro/cau-hoi/<id>` và cộng 1 lượt xem.',
       '**Quy tắc ngôn ngữ ngược với mọi màn hình khác**: một câu hỏi viết bằng **ít nhất một** trong VI/EN/KO (chỉ tiếng Hàn cũng hợp lệ); mỗi ngôn ngữ phải có **cả câu hỏi lẫn câu trả lời**; ngôn ngữ thiếu thì **câu đó bị giấu với khách đọc ngôn ngữ ấy** — không rơi về VI. Cột *Languages* cho biết tầm với.',
       '**Danh mục và từ khoá gợi ý thì ngược lại**: VI bắt buộc, EN/KO thiếu thì rơi về VI (vì chúng là điều hướng — giấu đi là mất đường vào).',
@@ -1339,7 +1490,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       '**Giới hạn 20 ký tự chỉ kiểm khi bấm tìm.** Ô vẫn cho gõ dài hơn; bấm tìm thì hiện dòng *Nhập tối đa 20 ký tự.* và không tìm. Bấm tìm với ô trống thì ra **toàn bộ** câu hỏi.',
       '**Tìm kiếm quét cả Cá nhân lẫn Doanh nghiệp**, cả câu hỏi lẫn nội dung trả lời, chỉ trong ngôn ngữ đang đọc. Câu khớp ở tiêu đề xếp trước.',
       '**“Tìm ID” không còn.** Tab vẫn tên *Tìm ID / mật khẩu* nhưng chỉ đặt lại **mật khẩu**, và chỉ cho **ứng viên**, bằng **số điện thoại** (không phải email). Nhà tuyển dụng quên mật khẩu dùng trang đăng nhập của site tuyển dụng.',
-      '**Xoá tài khoản là xoá thật.** Ứng viên không tự khôi phục được; CS chỉ huỷ được trong **72 giờ**. Email đó bị chặn đăng ký và đăng nhập lại. Phase 1 (go-live 21/11/2026): đơn ứng tuyển **không bị rút** — NTD vẫn mở được CV nhưng **thông tin cá nhân bị ẩn**; ứng viên nhận email **JS 8**, công ty đã nhận đơn hoặc đã mở khoá CV nhận **CO 11** (xem **Jobseeker users §5**).',
+      '**Xoá tài khoản là xoá thật.** Ứng viên không tự khôi phục được; CS chỉ huỷ được trong **72 giờ**. Email đó bị chặn đăng ký và đăng nhập lại. Phase 1 (go-live 21/11/2026): đơn ứng tuyển **không bị rút** — NTD vẫn mở được CV nhưng **thông tin cá nhân bị ẩn**; ứng viên nhận email **JS 8**, công ty đã nhận đơn nhận **CO 11**, công ty đã mở khoá CV nhận **CO 15** (xem **Jobseeker users §5**).',
       '**svn-be không trả lời thì trang hiện nội dung mẫu** — câu hỏi trông như thật nhưng là dữ liệu giả trong code. Thấy câu lạ không có trong admin thì báo dev kiểm tra kết nối, đừng đi sửa nội dung.',
     ],
     blocks: [
@@ -1373,9 +1524,9 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       },
       {
         kind: 'shot',
-        src: '/shots/help-admin/faq-02-helpcentre.jpg',
+        src: '/shots/content/ct-20-faq-help.jpg',
         where: 'Admin',
-        caption: '*Content → FAQ* → tab **Help centre** → **Jobseekers**. Trái: **Categories** (bấm một dòng để mở) và **Recommended searches**. Phải: câu hỏi của danh mục đang chọn — cột *Home block* là công tắc trang chủ.',
+        caption: '*Content → FAQ* → tab **Help centre** (production, 25/12/2026). Trái: **Categories** (số câu trong ngoặc; kéo để đổi thứ tự chip) và **Recommended searches**. Phải: câu hỏi của danh mục đang chọn — *Question · Languages · Status · Home block · Updated · Order*; *Home block = On* là câu lên khối trang chủ Help center.',
       },
       { kind: 'h', text: '§1 · Thêm một câu hỏi' },
       {
@@ -1626,18 +1777,18 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       { kind: 'h', text: 'Phần 3 · Tra cứu' },
       {
         kind: 'table',
-        heading: 'Danh mục mặc định (seed)',
-        cols: ['Cá nhân', 'Doanh nghiệp'],
+        heading: 'Danh mục — ảnh chụp 25/12/2026',
+        cols: ['Jobseekers (Cá nhân)', 'Employers (Doanh nghiệp)'],
         rows: [
-          ['Thông tin tài khoản, ID và mật khẩu', 'Đăng và quản lý tin tuyển dụng'],
-          ['Đăng và quản lý hồ sơ', 'Dịch vụ trả phí và thanh toán'],
-          ['Ứng tuyển và quản lý hồ sơ ứng tuyển', 'Kho ứng viên'],
-          ['Tìm kiếm và quản lý tin tuyển dụng', 'Tài khoản và thông tin công ty, ID và mật khẩu'],
-          ['Đăng ký và huỷ tài khoản', 'Đăng ký và huỷ tài khoản'],
-          ['Gợi ý việc làm và tìm kiếm đã lưu', 'Quản lý ứng viên và phỏng vấn'],
-          ['Dịch vụ thành viên khác', 'Dịch vụ thành viên khác'],
+          ['Tạo và quản lý hồ sơ (3)', 'Đăng & quản lý tin tuyển dụng (4)'],
+          ['Thông tin tài khoản, ID & mật khẩu (3)', 'Dịch vụ trả phí & thanh toán (*Draft*, 0)'],
+          ['Ứng tuyển & quản lý hồ sơ ứng tuyển (2)', 'Kho ứng viên (1)'],
+          ['Tìm kiếm & quản lý tin tuyển dụng (*Draft*, 0)', 'Thông tin tài khoản & doanh nghiệp, ID & mật khẩu (2)'],
+          ['Đăng ký & huỷ tài khoản (2)', 'Đăng ký & huỷ tài khoản (1)'],
+          ['', 'Quản lý ứng viên & phỏng vấn (1)'],
+          ['', 'Dịch vụ thành viên khác (*Draft*, 0)'],
         ],
-        note: 'Đây là bộ danh mục hệ thống tạo sẵn. Operator đổi tên, thêm, ẩn và sắp lại ở admin — nên thứ tự trên dev có thể khác bảng này.',
+        note: 'Số trong ngoặc là số câu hỏi. Danh mục *Draft* không hiện trên site. **Recommended searches** (dùng chung cho cả hai đối tượng): *Tạo CV · Ứng tuyển · Tình trạng xem CV · Tài khoản*.',
       },
       {
         kind: 'table',
@@ -1678,10 +1829,7 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'open',
         text: '**Có thể là lỗi, chưa kiểm trên dev:** từ trang riêng của một câu hỏi **Doanh nghiệp**, bấm **Danh sách** sẽ quay về danh mục đó nhưng công tắc lại đứng ở **Cá nhân** và không viên danh mục nào sáng — vì đường link không mang theo đối tượng. Đọc thấy trong code (`faq-detail-page.tsx`), cần QA xác nhận.',
       },
-      {
-        kind: 'warn',
-        text: '**Nguồn và độ mới.** Viết theo build, kiểm ngày **21/10/2026** với svn-web `178a3709` · svn-be `7cb93f053` · admin `ce90a489` (nhánh `origin/dev`). Ảnh chụp cùng ngày trên `dev-saramin.saramin.vn`, **chưa đăng nhập**, giao diện tiếng Việt — nên tab *Xoá tài khoản* không có ảnh (trang đó bắt đăng nhập).',
-      },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
 
@@ -1720,10 +1868,9 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       { kind: 'h', text: '2. Khai email nhận và trang điều khoản' },
       {
         kind: 'shot',
-        src: '/shots/inquiries/admin-settings-email.jpg',
+        src: '/shots/content/ct-22-inquiries-settings.jpg',
         where: 'Admin',
-        caption: 'Tab *Settings*, phần *Receiving email and terms* trong khung đỏ.',
-        note: 'Ảnh chụp ngày 23/11/2026 trên môi trường staging. Địa chỉ email trong ảnh đã thay bằng địa chỉ ví dụ.',
+        caption: 'Tab *Settings* (production, 25/12/2026): *Receiving email*, *CC*, *Terms page* (đang là trang *Giải quyết khiếu nại*), rồi *Inquiry reasons*.',
       },
       {
         kind: 'table',
@@ -1775,6 +1922,22 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           'Sửa tên một lý do thì **các liên hệ cũ cũng hiện tên mới**, vì tên được đọc thẳng từ danh sách này. Muốn đổi hẳn ý nghĩa thì nên tắt lý do cũ và thêm lý do mới.',
           'Thêm hay sửa lý do cho ứng viên không ảnh hưởng gì tới danh sách của nhà tuyển dụng.',
           'Danh sách của một phân loại mà trống thì phân loại đó **không gửi được liên hệ** — khách thấy dòng mời dùng kênh hỗ trợ khác.',
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Lý do liên hệ — ảnh chụp 25/12/2026',
+        cols: ['Jobseeker', 'Company'],
+        rows: [
+          ['Account & login support', 'Company registration & verification'],
+          ['Profile & resume (*có email nhận riêng*)', 'Posting job listings'],
+          ['Applications & application status', 'Services & pricing'],
+          ['Report a suspicious job posting', 'Payment & invoices'],
+          ['Report employer misconduct', 'Account management'],
+          ['Privacy & personal data', 'Partnership & advertising'],
+          ['Technical issue', 'Technical issue'],
+          ['Events', 'Report a violation / complaint'],
+          ['Feedback & suggestions', 'Events'],
         ],
       },
 
@@ -1848,10 +2011,25 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
       },
       {
         kind: 'shot',
-        src: '/shots/inquiries/admin-list-sender-type.jpg',
+        src: '/shots/content/ct-21-inquiries.jpg',
         where: 'Admin',
-        caption: 'Tab *List*. Cột *Sender type* trong khung đỏ cho biết liên hệ được gửi từ tài khoản nào.',
-        note: 'Ảnh chụp ngày 23/11/2026 trên môi trường staging; các địa chỉ email đã thay bằng địa chỉ ví dụ.',
+        caption: 'Tab *List* (production, 25/12/2026).',
+      },
+      {
+        kind: 'table',
+        heading: 'Các cột của tab List',
+        cols: ['Cột', 'Nghĩa'],
+        rows: [
+          ['**Sent**', 'Lúc khách gửi'],
+          ['**Type**', '*Jobseeker* / *Company* — phân loại khách tự chọn trên biểu mẫu'],
+          ['**Reason**', 'Lý do khách chọn'],
+          ['**Title**', 'Tiêu đề'],
+          ['**Sender email**', 'Email nhận phản hồi'],
+          ['**Sender type**', 'Tài khoản thật sự đã gửi — bảng dưới'],
+          ['**File**', 'Có tệp đính kèm hay không'],
+          ['**Status**', '*New* / *In progress* — nhân viên tự đổi'],
+          ['**Reply**', '*Waiting for reply* / *Answered* — tự suy ra từ việc đã có câu trả lời hay chưa'],
+        ],
       },
       {
         kind: 'table',
@@ -1936,6 +2114,78 @@ export const CONTENT_PAGE_DOCS: Record<string, PageDoc> = {
           'Bảng *Thông báo & sự kiện* theo đúng quy tắc này.',
         ],
       },
+      {
+        kind: 'p',
+        text: 'Yêu cầu **mua hàng** từ các trang sản phẩm của site tuyển dụng không vào đây — xem **Product inquiries**. Nếu Product inquiries chưa khai email nhận riêng thì nó gửi về *Receiving email* của trang này.',
+      },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
+    ],
+  },
+
+  /* Product inquiries — new page 25/12/2026, from the production user guide 12-content.md §9
+     and shots ct-23 / ct-24. */
+  'product-inquiries': {
+    story: 'Là nhân viên sales / CS, tôi muốn thấy **nhà tuyển dụng nào vừa gửi yêu cầu mua gói nào, từ trang nào**, và biết **yêu cầu đó được gửi về email nào**.',
+    logic: [
+      'Trên các trang sản phẩm của **site tuyển dụng** (Talent Pool, Jobs posting, Recruit packages, …), nhà tuyển dụng bấm gửi **Purchase Inquiry** cho một gói. Mỗi lần gửi thành **một dòng** ở *Content → Product inquiries*.',
+      'Màn hình có hai tab: **List** (các yêu cầu đã nhận) và **Settings** (câu đồng ý của popup và email nhận).',
+      'Đây là yêu cầu **mua hàng**. Câu hỏi chung qua biểu mẫu email nằm ở **Email inquiries**.',
+    ],
+    how: [
+      'Xem yêu cầu mới: tab **List** — lọc theo *Page*, *Status*, khoảng ngày, hoặc tìm theo công ty / người liên hệ.',
+      'Đổi nơi nhận email: tab **Settings** → *Receiving emails* → lưu.',
+    ],
+    blocks: [
+      {
+        kind: 'table',
+        heading: '§1 · Tóm lại',
+        cols: ['Bước', 'Chuyện gì xảy ra', 'Ra cái gì', 'Đọc ở'],
+        rows: [
+          ['Nhà tuyển dụng gửi', 'Bấm gửi Purchase Inquiry trên một trang sản phẩm của site tuyển dụng', 'Một dòng mới ở tab List', '§2'],
+          ['Hệ thống báo', 'Gửi email về các địa chỉ ở *Receiving emails*; trống thì về *Receiving email* của Email inquiries', 'Email tới đội phụ trách', '§3'],
+          ['Nhân viên xử lý', 'Liên hệ khách, cập nhật *Status*', 'Trạng thái mới trên dòng', '§2'],
+        ],
+        note: 'Đọc tới đây là đủ để biết một yêu cầu mua hàng đi đâu.',
+      },
+      { kind: 'h', text: '§2 · Tab List' },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-23-product-inquiries.jpg',
+        where: 'Admin',
+        caption: '**Product inquiries → List** (production, 25/12/2026): ví dụ hai yêu cầu ngày 14/12/2026 từ trang *Jobs posting*, gói *Platinum* 9,000,000 ₫.',
+      },
+      {
+        kind: 'table',
+        heading: 'Các cột',
+        cols: ['Cột', 'Nghĩa'],
+        rows: [
+          ['**Sent**', 'Lúc gửi'],
+          ['**Page**', 'Trang sản phẩm khách gửi yêu cầu (Talent Pool, Jobs posting, Recruit packages, …)'],
+          ['**Product**', 'Tên + mã sản phẩm'],
+          ['**Price**', 'Giá sản phẩm'],
+          ['**Company**', 'Công ty gửi'],
+          ['**Contact · Email · Phone**', 'Người liên hệ và cách liên lạc'],
+          ['**Sender type**', 'Loại người gửi'],
+          ['**Status**', 'Trạng thái xử lý'],
+        ],
+        note: '**Lọc:** *Page*, *Status*, khoảng ngày; ô tìm theo công ty hoặc người liên hệ.',
+      },
+      { kind: 'h', text: '§3 · Tab Settings' },
+      {
+        kind: 'shot',
+        src: '/shots/content/ct-24-product-inquiries-settings.jpg',
+        where: 'Admin',
+        caption: '**Settings** của popup *Purchase Inquiry*.',
+      },
+      {
+        kind: 'table',
+        cols: ['Ô', 'Quy tắc', 'Để trống thì'],
+        rows: [
+          ['**Consent text**', 'VI / EN / KO, tối đa **2000** ký tự — câu đồng ý trong popup', 'Dùng câu mặc định của site'],
+          ['**Receiving emails**', 'Tối đa **10** địa chỉ', 'Gửi về *Receiving email* của **Email inquiries → Settings**'],
+        ],
+      },
+      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
     ],
   },
 }
@@ -1944,9 +2194,9 @@ export const CONTENT_MODULE_DOCS: Record<string, ModuleDoc> = {
   Content: {
     title: 'Logic chung — Content',
     lead:
-      'Nội dung biên tập trên site công khai: bộ sưu tập tin, trang chiến dịch, menu, chân trang, văn bản pháp lý, thông báo và FAQ. **Banner và popup không còn ở đây** — chúng đã chuyển sang Service delivery → Boosting, vì chúng là thứ khách **mua**, không phải thứ mình **viết**.',
+      'Nội dung biên tập trên site công khai: bộ sưu tập job, trang chiến dịch, menu, chân trang, văn bản pháp lý, thông báo, FAQ, và các yêu cầu khách gửi về (email, mua hàng). Phần lớn nội dung có VI / EN / KO; thay đổi lên site sau **1–2 phút**. **Banner và popup không còn ở đây** — chúng đã chuyển sang Service delivery → Boosting, vì chúng là thứ khách **mua**, không phải thứ mình **viết**.',
     headline: [
-      '**Collection lưu ĐIỀU KIỆN, không lưu danh sách.** Tin mới khớp thì tự vào, tin hết hạn thì tự rơi ra — nên một mục menu có thể rỗng đi mà không ai đụng vào.',
+      '**Collection lưu ĐIỀU KIỆN, không lưu danh sách.** Job mới khớp thì tự vào, job hết hạn thì tự rơi ra — nên một mục menu có thể rỗng đi mà không ai đụng vào.',
       '**Sửa một collection là sửa mọi nơi đang dùng nó.** Menu, zone, trang chiến dịch — tất cả đổi theo.',
       '**Save không bao giờ publish** ở Collections, Zones, Notices — xuất bản là một nút riêng. Ở Site navigation, Footer, FAQ thì **mỗi lần lưu là sống luôn** (sau tối đa ~1 phút cache).',
     ],
@@ -1958,22 +2208,24 @@ export const CONTENT_MODULE_DOCS: Record<string, ModuleDoc> = {
         rows: [
           ['**Collections**', '/content/collections', '`/bo-suu-tap/<address>`; danh sách của zone; đích của mục menu', '`job_collection`'],
           ['**Zones**', '/content/zones', 'Trang Premium `/khu-tuyen-dung/<address>`', '`zone`'],
-          ['**Site navigation**', '/content/navigation', 'Menu đầu trang jobseeker (4 vùng)', '`site_menu`'],
+          ['**Site navigation**', '/content/navigation', 'Menu đầu trang jobseeker, menu nhà tuyển dụng và các tab của Help center (5 tab)', '`site_menu`'],
           ['**Site footer**', '/content/footer', 'Chân trang site jobseeker và site tuyển dụng', '`site_footer`'],
-          ['**Policies**', '/content/policies', 'Điều khoản, chính sách bảo mật, đồng ý xử lý dữ liệu — có phiên bản (SRM-764)', '`terms_document`'],
+          ['**Policies**', '/content/pages', 'Trang độc lập (Pages) và văn bản pháp lý có phiên bản: điều khoản, chính sách bảo mật, đồng ý xử lý dữ liệu', '`terms_document`'],
           ['**Notices & events**', '/content/notices', '`/ho-tro/thong-bao`, `/ho-tro/su-kien`', '`site_notice`'],
           ['**FAQ**', '/content/faq', '`/ho-tro` (Help centre) và FAQ trang *company-join* của site tuyển dụng', '`site_faq`'],
-          ['*Pages · Boards · Blog*', '/content/pages · boards · blog', '**Chưa làm** — ẩn khỏi sidebar bằng cờ', '—'],
+          ['**Email inquiries**', '/content/inquiries', 'Biểu mẫu *Liên hệ qua email* và hộp thư trả lời', '`inquiry`'],
+          ['**Product inquiries**', '/content/product-inquiries', 'Popup *Purchase Inquiry* trên các trang sản phẩm của site tuyển dụng', '—'],
+          ['*Boards · Blog*', '/content/boards · blog', '**Chưa làm** — ẩn khỏi sidebar bằng cờ', '—'],
         ],
         note: 'Mọi quyền trên được seed **chỉ cho HQ admin**. Vai trò khác phải được cấp ở *Organisation → Roles*. Xuất bản / gỡ / lưu trữ đều ăn theo quyền **Update** — không có cột quyền riêng.',
       },
       {
         kind: 'table',
         heading: 'Ba lớp, và lớp nào chứa nội dung thật',
-        note: 'Chỉ lớp đầu chứa điều kiện chọn tin. Hai lớp sau chỉ **bố cục** và **trỏ tới**.',
+        note: 'Chỉ lớp đầu chứa điều kiện chọn job. Hai lớp sau chỉ **bố cục** và **trỏ tới**.',
         cols: ['Lớp', 'Là gì', 'Chứa gì'],
         rows: [
-          ['**Collection**', 'Bộ tin / bộ công ty đã đặt tên, gọi theo address', '**Điều kiện lọc** hoặc **danh sách ghim** — đây là nơi nội dung thật sự được quyết định'],
+          ['**Collection**', 'Bộ job / bộ công ty đã đặt tên, gọi theo address', '**Điều kiện lọc** hoặc **danh sách ghim** — đây là nơi nội dung thật sự được quyết định'],
           ['**Zone**', 'Trang chiến dịch có đường dẫn công khai riêng', 'Bố cục các khối, **hai danh sách trỏ vào hai collection**'],
           ['**Site navigation**', 'Menu đầu trang', 'Các mục, mỗi mục trỏ vào một collection, một zone, một trang site hoặc một link'],
         ],
@@ -1981,7 +2233,7 @@ export const CONTENT_MODULE_DOCS: Record<string, ModuleDoc> = {
       {
         kind: 'warn',
         text:
-          'Vì collection lưu **điều kiện** chứ không lưu danh sách, nó **rỗng đi được mà không ai đụng vào**: điều kiện quá hẹp, hoặc các tin khớp hết hạn cùng lúc. Một mục menu trỏ vào collection **Active nhưng rỗng vẫn hiện trên site** và dẫn người dùng tới trang trắng. Preview lúc tạo chỉ nói được hôm nay, không nói được tháng sau.',
+          'Vì collection lưu **điều kiện** chứ không lưu danh sách, nó **rỗng đi được mà không ai đụng vào**: điều kiện quá hẹp, hoặc các job khớp hết hạn cùng lúc. Một mục menu trỏ vào collection **Active nhưng rỗng vẫn hiện trên site** và dẫn người dùng tới trang trắng. Preview lúc tạo chỉ nói được hôm nay, không nói được tháng sau.',
       },
       {
         kind: 'table',
@@ -2000,19 +2252,17 @@ export const CONTENT_MODULE_DOCS: Record<string, ModuleDoc> = {
         cols: ['Quy tắc', 'Áp dụng cho', 'Thiếu một ngôn ngữ thì'],
         rows: [
           ['**VI bắt buộc, EN/KO rơi về VI**', 'Nhãn menu, chân trang, tiêu đề zone, danh mục FAQ, từ khoá gợi ý', 'Khách thấy chữ tiếng Việt'],
-          ['**Cả ba tên bắt buộc**', 'Tên collection', 'Không lưu được'],
+          ['**VI và EN bắt buộc**', 'Tên collection', 'Không lưu được'],
           ['**≥ 1 ngôn ngữ, mỗi ngôn ngữ đủ cặp; thiếu thì GIẤU**', 'Câu hỏi FAQ, thông báo / sự kiện', 'Khách đọc ngôn ngữ đó **không thấy** bản ghi'],
         ],
       },
       {
         kind: 'table',
         heading: 'Bao lâu thì site thấy thay đổi',
-        cols: ['Nội dung', 'Độ trễ', 'Vì sao'],
+        cols: ['Nội dung', 'Độ trễ'],
         rows: [
-          ['Collection (trang và danh sách trong zone)', '**Ngay**', 'svn-web đọc không cache (dữ liệu theo từng người dùng)'],
-          ['Zone (phần khung: banner, khối, link)', '≤ ~1 phút', 'svn-be `max-age=60` + ETag'],
-          ['Menu, chân trang', '≤ ~1 phút', 'svn-web cache 60 giây; không có nút xoá cache'],
-          ['Danh sách thông báo, lưới sự kiện, FAQ', '≤ ~1 phút', 'svn-web cache 60 giây; trang chi tiết thì không cache'],
+          ['Collection, zone, menu, chân trang, thông báo / sự kiện, FAQ', '**1–2 phút** kể từ khi lưu — không có nút xoá cache'],
+          ['Trang chi tiết một thông báo / câu hỏi', 'Ngay (không cache, để đếm lượt xem)'],
         ],
       },
       {
@@ -2040,8 +2290,8 @@ export const CONTENT_MODULE_DOCS: Record<string, ModuleDoc> = {
         kind: 'list',
         heading: 'Phần chưa chạy trên nền mới',
         items: [
-          '**Pages · Boards · Blog** chưa có backend thật (D-CONT-1) — chúng bị tắt bằng cờ tính năng nên không có trong sidebar; gõ thẳng URL chỉ ra “Not available yet”. Thấy chúng trống thì đó là **chưa làm xong**, không phải hỏng.',
-          'Văn bản pháp lý đã có chỗ ở **Policies**; bảng thông báo đã có chỗ ở **Notices & events** — hai nhu cầu cũ của Pages / Boards.',
+          '**Boards · Blog** chưa có — chúng bị tắt bằng cờ tính năng nên không có trong sidebar; gõ thẳng URL chỉ ra “Not available yet”. Thấy chúng trống thì đó là **chưa làm**, không phải hỏng.',
+          'Bảng thông báo đã có chỗ ở **Notices & events** — nhu cầu cũ của Boards.',
         ],
       },
     ],
@@ -2050,11 +2300,11 @@ export const CONTENT_MODULE_DOCS: Record<string, ModuleDoc> = {
   'Mega menu pages': {
     title: 'Logic chung — Mega menu pages',
     lead:
-      'Các trang của **site jobseeker** mà khách vào từ mega menu. Không trang nào có màn hình admin riêng: admin **chỉ cấp dữ liệu** — menu, collection, zone, sản phẩm tin đăng, vùng placement, quốc gia của công ty — và site tự lắp trang từ đó.',
+      'Các trang của **site jobseeker** mà khách vào từ mega menu. Không trang nào có màn hình admin riêng: admin **chỉ cấp dữ liệu** — menu, collection, zone, sản phẩm đăng job, vùng placement, quốc gia của công ty — và site tự lắp trang từ đó.',
     headline: [
-      '**Trang Premium lấy tin từ Collection; các bảng tin Jobs / Korea / Global lấy tin từ TÌM KIẾM + bậc tin.** Hai cơ chế khác hẳn nhau — sửa collection không đổi gì trên `/viec-lam/...`, và tick vùng placement không đổi gì trên trang Premium.',
-      '**Một tin lên băng của bảng tin khi product cao nhất của nó tick vùng *Mega menu page*.** Vùng chưa ai tick thì băng rỗng và ẩn hẳn.',
-      '**Korea = công ty có Country Hàn Quốc; Global = mọi thứ còn lại**, kể cả công ty Việt Nam, công ty để trống quốc gia và mọi tin ẩn danh.',
+      '**Trang Premium lấy job từ Collection; các bảng tin Jobs / Korea / Global lấy job từ TÌM KIẾM + bậc job.** Hai cơ chế khác hẳn nhau — sửa collection không đổi gì trên `/viec-lam/...`, và tick vùng placement không đổi gì trên trang Premium.',
+      '**Một job lên băng của bảng tin khi product cao nhất của nó tick vùng *Mega menu page*.** Vùng chưa ai tick thì băng rỗng và ẩn hẳn.',
+      '**Korea = công ty có Country Hàn Quốc; Global = mọi thứ còn lại**, kể cả công ty Việt Nam, công ty để trống quốc gia và mọi job ẩn danh.',
     ],
     blocks: [
       {
@@ -2063,8 +2313,8 @@ export const CONTENT_MODULE_DOCS: Record<string, ModuleDoc> = {
         cols: ['Trang trên site', 'Đường dẫn VI', 'Nuôi bởi'],
         rows: [
           ['**Mega menu** (đầu trang)', '— (mọi trang)', '*Content → Site navigation* — ẩn/sắp/badge mục Built-in; thêm mục trỏ collection / zone / link'],
-          ['**Premium pages** (zone)', '`/khu-tuyen-dung/<address>`', '*Content → Zones* (khung trang) + *Content → Collections* (hai danh sách tin)'],
-          ['**Theo khu vực / ngành nghề / ngành**', '`/viec-lam/dia-diem` · `/viec-lam/nganh-nghe` · `/viec-lam/nganh`', '*Products → Placement slots* (bậc nào lên băng) · *Placements → Items shown* (số thẻ) · *Posting ladder* (thứ tự bậc) · *Recruitment → Jobs* và *CRM* (tin, công ty) · *Master data* (*Locations*, *Job taxonomy*, *Industries*)'],
+          ['**Premium pages** (zone)', '`/khu-tuyen-dung/<address>`', '*Content → Zones* (khung trang) + *Content → Collections* (hai danh sách job)'],
+          ['**Theo khu vực / ngành nghề / ngành**', '`/viec-lam/dia-diem` · `/viec-lam/nganh-nghe` · `/viec-lam/nganh`', '*Products → Placement slots* (bậc nào lên băng) · *Placements → Items shown* (số thẻ) · *Posting ladder* (thứ tự bậc) · *Recruitment → Jobs* và *CRM* (job, công ty) · *Master data* (*Locations*, *Job taxonomy*, *Industries*)'],
           ['**Hàn Quốc / Toàn cầu**', '`/viec-lam/han-quoc` · `/viec-lam/nuoc-ngoai`', '*Products → Placement slots* (ô *Korea -* / *Global -*) · *CRM → Customers → Country*'],
           ['**Collection đứng riêng**', '`/bo-suu-tap/<address>`', '*Content → Collections*'],
         ],
@@ -2072,23 +2322,23 @@ export const CONTENT_MODULE_DOCS: Record<string, ModuleDoc> = {
       },
       {
         kind: 'table',
-        heading: 'Hai cách một trang chọn tin',
+        heading: 'Hai cách một trang chọn job',
         cols: ['', 'Premium page (zone)', 'Bảng tin Jobs / Korea / Global'],
         rows: [
-          ['Tin đến từ đâu', 'Hai **collection** (Saved search + Hand-picked)', '**Tìm kiếm công khai** + bộ lọc của trang'],
-          ['Ai quyết định tin nào lên', 'Người dựng collection', '**Bậc tin đã bán**: product tick vùng *Mega menu page - Job list trending / announcement*'],
-          ['Thứ tự', 'Order của collection / thứ tự ghim', 'Nhóm đông tin nhất → bậc → trải đều công ty → auto-refresh'],
+          ['Job đến từ đâu', 'Hai **collection** (Saved search + Hand-picked)', '**Tìm kiếm công khai** + bộ lọc của trang'],
+          ['Ai quyết định job nào lên', 'Người dựng collection', '**Bậc job đã bán**: product tick vùng *Mega menu page - Job list trending / announcement*'],
+          ['Thứ tự', 'Order của collection / thứ tự ghim', 'Nhóm đông job nhất → bậc → trải đều công ty → auto-refresh'],
           ['Khách lọc được', 'Chỉ thu hẹp trong collection', 'Toàn bộ bộ lọc của `/search`'],
           ['Độ trễ', 'Ngay (collection), ~1 phút (khung zone)', 'Ngay (không cache)'],
         ],
       },
       {
         kind: 'list',
-        heading: 'Điều kiện chung để một tin hiện ở BẤT KỲ trang nào',
+        heading: 'Điều kiện chung để một job hiện ở BẤT KỲ trang nào',
         items: [
-          'Tin **Open**, **exposure bật**, còn trong cửa sổ đăng (*Recruitment → Jobs*).',
-          'Công ty **Active** và **có MST** (*CRM*). Công ty chưa có MST thì không tin nào của họ lên site.',
-          'Tin ẩn danh không khớp bất kỳ bộ lọc **công ty** nào (tag, quốc gia, quy mô, ngành) — nhưng vẫn qua được bộ lọc **loại trừ** (Global).',
+          'Job **Open**, **exposure bật**, còn trong cửa sổ đăng (*Recruitment → Jobs*).',
+          'Công ty **Active** và **có MST** (*CRM*). Công ty chưa có MST thì không job nào của họ lên site.',
+          'Job ẩn danh không khớp bất kỳ bộ lọc **công ty** nào (tag, quốc gia, quy mô, ngành) — nhưng vẫn qua được bộ lọc **loại trừ** (Global).',
         ],
       },
       {
