@@ -9,6 +9,11 @@ import type { PageDoc, ModuleDoc } from '../docs'
  *
  * Checked against origin/dev on 2026-10-08:
  *   saramin-vn-admin 45954108 · svn-be ee1db5ea9 (svn-web d8a43a11 not needed for this slice).
+ * 29/12/2026: quotations — quy tắc Value (Accepted › sao Consider › option đầu tiên, trước VAT,
+ * sau chiết khấu) và ngôi sao Consider, theo user-guide-admin (3).zip file 13 (SRM-2332, lên
+ * production 29/12/2026; ảnh staging, tên giả sẵn: public/shots/crm/qt-*). Bỏ quy tắc cũ
+ * "option cao nhất". Pipeline: giá trị thẻ theo cùng quy tắc.
+ *
  * Main sources: admin src/modules/crm/{companies,pipeline,quotations,purchase-orders,invoices}/,
  * src/i18n/messages/en/*.json, src/configs/admin-pages.config.ts; svn-be
  * docs/crm-company/{quote-po-invoice,pipeline}.md, domain/sales/{Quote,QuoteStatus,DiscountMode}.java,
@@ -436,7 +441,7 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
           '**Ngày hoạt động gần nhất** chỉ đổi khi thẻ được tạo hoặc kéo. Ghi cuộc gọi / chat trên hồ sơ công ty **không** làm mới ngày này.',
           'Lý do thua (6): *Lost to competitor · Price / over budget · No budget this cycle · No response / went silent · Not a fit · Internal approval rejected*.',
           '**Không có job nền nào tự đóng thẻ thành Lost.** Đóng thua luôn là một người, kèm lý do — nếu không tỷ lệ thắng/thua thành số rác.',
-          'Bộ lọc *Owner* và *team* chạy ở server (để khớp đúng phễu của *Sales dashboard*); *Industry / kỳ / chờ duyệt / sắp hết hạn* lọc trên trình duyệt. *Team* chỉ đến qua link (ví dụ từ dashboard) — team ngoài phạm vi của bạn thì bị bỏ khỏi URL kèm cảnh báo.',
+          'Bộ lọc *Owner* và *team* chạy ở server; *Industry / kỳ / chờ duyệt / sắp hết hạn* lọc trên trình duyệt. *Team* chỉ đến qua link (ví dụ từ dashboard) — team ngoài phạm vi của bạn thì bị bỏ khỏi URL kèm cảnh báo.',
           '*Lapsing within 7 days* bỏ qua báo giá đã ra PO hoặc đã hết hạn — chúng không còn hạn để đuổi theo.',
         ],
       },
@@ -483,6 +488,7 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
     logic: [
       'Một báo giá có **1–3 option**, khách chọn đúng **một**. Các option là phương án thay thế nhau, không cộng dồn.',
       'Mỗi dòng trong option trỏ vào một **Product** hoặc **Package** đã khai ở Products — không gõ tay tên sản phẩm.',
+      '**Giá trị báo giá (*Value*) là giá trị của đúng một option**: option **Accepted** (đã Issue PO) › option **có sao Consider** › **option đầu tiên**. Tính **trước VAT, sau chiết khấu**. Cùng con số này hiện ở trang chi tiết, danh sách, thẻ Pipeline và Sales dashboard (§3).',
       '**Báo giá chính là thẻ trên Pipeline**: lưu báo giá là tạo thẻ ở *Proposal*. Thông tin pipeline (chặng, thắng/thua) nằm trên chính báo giá.',
       'Mỗi báo giá chạy dưới **đúng một chương trình chiết khấu** (*discount mode*) rep chọn, và mode quyết định ô chiết khấu nào rep được gõ, ô nào chương trình tự tính, ô nào khoá ở 0.',
       'Báo giá **không cấp gì**. Nó chỉ trở thành cam kết khi *Issue PO*, và chỉ cấp quota khi hoá đơn *Issued* — xem *Logic chung — CRM*.',
@@ -492,6 +498,7 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
       'Chọn **Discount programme** (mode) trước, rồi thêm option, mỗi option thêm dòng sản phẩm / quà tặng — tổng tiền tự tính.',
       '**Save draft**. Nếu chiết khấu cần duyệt, hệ thống **tự gửi yêu cầu** cho đúng người duyệt — rep không phải bấm gì thêm.',
       'Gửi khách (PDF qua *View PDF*), rồi bấm **Mark as sent**.',
+      'Khách đang nghiêng về một option → bấm **Consider** (ngôi sao) ở option đó, để Value trên Pipeline và dashboard phản ánh đúng deal (§3).',
       'Khách chốt → bấm **Issue PO** và chọn **đúng option khách nhận**. PO được dựng ngay từ option đó.',
     ],
     watch: [
@@ -540,7 +547,7 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
           'Dòng **Gift** giá 0 ₫, **không cho đặt giá** — nhưng **vẫn cấp đủ số lượng** khi hoá đơn phát hành, và thừa hưởng hạn kích hoạt dài nhất của các dòng có phí cùng đơn.',
           'Một dòng có thể là **Package**: báo một giá, ruột không in lên chứng từ; ruột được bung ra lúc *Issue PO*. Package không bung được (đã archive…) thì *Issue PO* bị từ chối.',
           'Đánh dấu một option **Recommended**. Có tiêu đề option tuỳ chọn.',
-          '**Không có tổng cộng toàn báo giá** và không được cộng các option lại. *Quotation value* = option cao nhất (hoặc option đã chọn).',
+          '**Không có tổng cộng toàn báo giá** và không được cộng các option lại. Giá trị báo giá lấy **một** option — quy tắc ở §3.',
           'Thông tin khách (tên pháp lý, MST, liên hệ, email) **in từ hồ sơ công ty** — sai thì sửa ở đó, không sửa trên báo giá.',
           '**Thuế VAT** lấy từ hồ sơ người bán (mặc định 8%) và **chụp lại** vào báo giá lúc tạo — đổi thuế suất sau đó không đổi báo giá đã có.',
           '*Internal note* — ghi chú nội bộ, **không in** ra PDF.',
@@ -599,10 +606,76 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
           ['Duyệt?', 'Không (không có CK tổng đơn)', '8% < 10% → **Sales lead** của rep. Nếu rep gõ 12% → **Sales manager**'],
         ],
         note:
-          '*Quotation value* trên danh sách và thẻ pipeline là **17.280.000 ₫** (option cao nhất) — **không phải 27.523.800 ₫**. Khách chọn B thì PO và hoá đơn mang đúng 17.280.000 ₫, và khi hoá đơn phát hành khách nhận **11 slot Tin Basic** (10 mua + 1 tặng).',
+          '**Value** trên danh sách và thẻ Pipeline là **9.485.000 ₫** — After discount của **option A**, option đầu tiên, khi chưa đánh sao (§3). Rep đánh sao B thì Value thành **16.000.000 ₫**. Không bao giờ là tổng hai option, và không phải số sau VAT. Khách chọn B thì PO và hoá đơn mang **17.280.000 ₫** (đã gồm VAT), và khi hoá đơn phát hành khách nhận **11 slot Tin Basic** (10 mua + 1 tặng).',
       },
 
-      { kind: 'h', text: '§3 · Duyệt chiết khấu' },
+      { kind: 'h', text: '§3 · Giá trị báo giá (Value) và ngôi sao Consider', path: '/crm/quotations/:id' },
+      {
+        kind: 'table',
+        heading: 'Value lấy option nào — theo thứ tự',
+        note: 'Tính **trước VAT, sau chiết khấu** (dòng *After discount* của option). Báo giá chỉ có 1 option thì luôn lấy option đó. Số của các báo giá cũ đã được tính lại theo quy tắc này. Định nghĩa đầy đủ: **Metrics dictionary** §14.',
+        cols: ['#', 'Khi nào', 'Value lấy'],
+        rows: [
+          ['1', 'Báo giá **đã Issue PO**', 'Option **Accepted** — option đã chọn khi ra PO'],
+          ['2', 'Chưa PO, **có một option được đánh sao**', 'Option **có sao Consider**'],
+          ['3', 'Chưa PO, **chưa đánh sao**', '**Option đầu tiên** — ô Value ghi *first option*'],
+        ],
+      },
+      {
+        kind: 'list',
+        heading: 'Cùng một con số ở mọi nơi',
+        items: [
+          'Trang chi tiết: ô **Value (excl. VAT)** và dòng tóm tắt dưới số báo giá (*2 options · value …*).',
+          'Danh sách Quotations: cột **Value (excl. VAT)**, sắp xếp **Highest / Lowest value**, bộ lọc số tiền, dòng tổng. Vì vậy lọc và sắp xếp luôn khớp với cột Value — báo giá có option *không được chọn* nằm trong khoảng lọc thì **không** hiện ra.',
+          'Thẻ trên **Pipeline** và **Sales dashboard › Quotation value** (*Dashboard Sales §6*).',
+          '**Ranking › Proposal amount** cộng Value của các báo giá tạo trong kỳ.',
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/crm/qt-1-consider-hint.jpg',
+        where: 'Admin',
+        caption: 'Trước khi đánh sao: mỗi option có nút **Consider** (sao rỗng) và **ⓘ**. Rê chuột vào ⓘ để đọc giải thích. Ô **Value (excl. VAT)** = 13,000,000 ₫, ghi *first option*.',
+        note: 'Ảnh staging 29/12/2026, báo giá thử nghiệm; tên công ty và nhân viên là tên giả.',
+      },
+      {
+        kind: 'list',
+        heading: 'Đánh sao Consider',
+        items: [
+          'Bấm **Consider** ở option khách đang cân nhắc: sao chuyển vàng, khung option viền cam. Ô Value và dòng tóm tắt đổi **ngay** sang giá trị option đó, kèm ghi chú *★ consider · Option n*.',
+          '**Mỗi báo giá chỉ 1 sao.** Bấm sao ở option khác thì sao chuyển sang đó. Bấm lại sao đang chọn để **bỏ sao** — Value quay về option đầu tiên.',
+          '**Không có nút Consider** khi báo giá chỉ có 1 option, hoặc đã Issue PO (Value đã cố định theo option Accepted).',
+          'Khi **Edit** báo giá: xoá option đang có sao thì sao mất, Value quay về option đầu tiên; đổi thứ tự option thì sao **vẫn theo đúng option đã đánh**.',
+          'Sao **khác** nhãn *Recommended*: Recommended là gợi ý của Saramin in cho khách; sao là điều khách đang cân nhắc, chỉ dùng để tính Value.',
+        ],
+      },
+      {
+        kind: 'shot',
+        src: '/shots/crm/qt-2-danh-sao-option-2.jpg',
+        where: 'Admin',
+        caption: 'Đánh sao **Option 2**: Value và dòng tóm tắt đổi sang **14,800,000 ₫**, ghi *★ consider · Option 2*. Option 1 vẫn giữ nhãn *Recommended*.',
+      },
+      {
+        kind: 'shot',
+        src: '/shots/crm/qt-3-danh-sach-value.jpg',
+        where: 'Admin',
+        size: 'md',
+        caption: 'Danh sách: cùng báo giá (13,000,000 ₫ và 14,800,000 ₫), cột **Value (excl. VAT)** = **14,800,000 ₫** vì Option 2 đang có sao.',
+      },
+      {
+        kind: 'table',
+        heading: 'Kiểm tra nhanh',
+        cols: ['Tình huống', 'Kết quả đúng'],
+        rows: [
+          ['Báo giá 2 option, chưa PO, chưa đánh sao', 'Value = option đầu tiên, ghi *first option*'],
+          ['Đánh sao Option 2', 'Value ở trang chi tiết, cột Value, thẻ Pipeline đều = giá trị Option 2'],
+          ['Bỏ sao', 'Tất cả quay về option đầu tiên'],
+          ['Issue PO với Option 1 trong khi Option 2 đang có sao', 'Value = Option 1 (Accepted), không còn nút Consider'],
+          ['Lọc số tiền trong khoảng chỉ chứa giá trị option **không được chọn**', 'Báo giá **không** xuất hiện'],
+        ],
+      },
+
+      { kind: 'h', text: '§4 · Duyệt chiết khấu' },
       {
         kind: 'table',
         heading: 'Ai phải duyệt — chỉ một con số đi duyệt: % tổng đơn dưới *Quantity discount*',
@@ -630,7 +703,7 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
         ],
       },
 
-      { kind: 'h', text: '§4 · Issue PO — biến một option thành đơn hàng' },
+      { kind: 'h', text: '§5 · Issue PO — biến một option thành đơn hàng' },
       {
         kind: 'table',
         heading: 'Hộp thoại Issue PO hỏi gì',
@@ -655,14 +728,14 @@ export const CRM_SALES_PAGE_DOCS: Record<string, PageDoc> = {
         ],
       },
 
-      { kind: 'h', text: '§5 · Danh sách', path: '/crm/quotations' },
+      { kind: 'h', text: '§6 · Danh sách', path: '/crm/quotations' },
       {
         kind: 'list',
         items: [
-          'Cột: *Quotation · Customer · Company ID · Sales owner · Products · Options · Value · Status · Pipeline · Created · Expires*. Cờ duyệt (*8% · waiting on Sales lead*) hiện cạnh trạng thái.',
+          'Cột: *Quotation · Customer · Company ID · Sales owner · Products · Options · Value (excl. VAT) · Status · Pipeline · Created · Expires*. Value theo quy tắc §3. Cờ duyệt (*8% · waiting on Sales lead*) hiện cạnh trạng thái.',
           'Tìm theo **tên khách** (không dấu cũng được) hoặc **số báo giá** (`9923`, `QUO-009923` đều ra). **Tên sản phẩm không tìm được.**',
           'Lọc: trạng thái · *Raised between* (theo ngày tạo, không theo hạn) · *Waiting on me* · *Mine / My team’s / All*. Sắp: *Newest · Oldest · Almost expires · Highest value · Lowest value*.',
-          '**Overview** bật bốn thẻ: *Awaiting customer* (đã gửi, chưa ra đơn) · *Expiring · 7 days* · *Value awaiting* · *Won · 30 days*.',
+          '**Overview** bật bốn thẻ: *Awaiting customer* (đã gửi, chưa ra đơn) · *Expiring · 7 days* · *Value awaiting (excl. VAT)* · *Won · 30 days*.',
           '**Export** cần `quote:export`. Rep **đọc** được cả sổ bán hàng trong phạm vi nhưng chỉ **sửa** báo giá thuộc tài khoản mình — nút hành động tự ẩn trên báo giá không phải của mình.',
           'Không có nút xoá trên giao diện (API chỉ cho xoá Draft).',
         ],
@@ -1488,7 +1561,7 @@ export const CRM_SALES_MODULE_DOCS: Record<string, ModuleDoc> = {
         heading: 'Luật của pipeline',
         items: [
           '**Mỗi báo giá là một thẻ** — một công ty có thể có nhiều thẻ đang mở cùng lúc (báo giá v1, v2, hai gói song song).',
-          '**Giá trị thẻ = một option** của báo giá đang sống (option được chấp nhận, nếu chưa thì option cao nhất) — **không bao giờ cộng các option**. Tổng cột chỉ đếm deal đang mở.',
+          '**Giá trị thẻ = Value của báo giá = một option**: option **Accepted** (đã Issue PO) › option **có sao Consider** › **option đầu tiên**, trước VAT (xem *Quotations §3*) — **không bao giờ cộng các option**. Tổng cột chỉ đếm deal đang mở.',
           '**Hết hạn không phải Lost.** Báo giá hết hạn cuối tháng (hoặc mọi PO của nó hết hạn) thì thẻ rời bảng, vẫn giữ chặng và không tính là thua.',
           '**Không có job nào tự đóng deal.** Đóng thua là việc của một người, kèm lý do.',
         ],

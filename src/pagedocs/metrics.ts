@@ -27,6 +27,15 @@ import type { PageDoc } from '../docs'
    - Số liệu ngày 25/12 (Accounts 1,066,563…, Seats 4,610…, 16 PO…): ví dụ trong md, không đưa
      làm định nghĩa.
 
+   Cập nhật lần 6 (user-guide-admin (4).zip, 29/12/2026): §15 Dashboard Sales — Invoice value,
+   Quotation value, Sales activities, kỳ trước Month / Quarter / H1 / H2 / Year. Không đưa số
+   kiểm tra (HCM Sales Team 1 = 32,450,000 ₫).
+
+   Cập nhật lần 5 (user-guide-admin (3).zip, 29/12/2026): §14 Quotations — Value (Accepted › sao
+   Consider › option đầu tiên, trước VAT, sau chiết khấu; SRM-2332, đã deploy 29/12); §9 Proposal
+   amount dùng Value. Không đưa lên: SRM-2326 (Applications per paid posting sắp chỉ đếm đơn vào
+   job trả phí, lịch sử tính lại) — [Đang xác minh]; số kiểm tra staging (16 báo giá, 98,900,000 ₫).
+
    Cập nhật lần 4 (user-guide-update.zip, câu trả lời của Phong): nhãn IT lấy bản hiện tại khi
    bản đầu chưa có nhãn, gắn nhãn CV cũ bằng AI; ghi chú CV đã xoá ở New CVs per day đã sửa;
    CVs used to apply đã sửa; phễu Reached / Current; Decided và Rejected đếm lượt duyệt; mốc
@@ -55,6 +64,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
       'Thấy hai số lệch nhau: đọc cột **Phải khớp với · chênh lệch đúng** của chỉ số đó, rồi **§8** (bảng đối chiếu) trước khi báo lỗi.',
     ],
     siteLinks: [
+      { label: 'Sales', path: '/dashboards/sales' },
       { label: 'Sales planning', path: '/dashboards/sales-planning' },
       { label: 'Service', path: '/dashboards/service' },
       { label: 'Applications', path: '/recruitment/applications' },
@@ -65,6 +75,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
       { label: 'Company users', path: '/users/company-users' },
       { label: 'Jobs', path: '/recruitment/jobs' },
       { label: 'Companies', path: '/crm/companies' },
+      { label: 'Quotations', path: '/crm/quotations' },
     ],
     blocks: [
       { kind: 'h', text: '§1 · Tóm lại' },
@@ -85,6 +96,8 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           ['Company users', '7 card tài khoản nhà tuyển dụng, Invite expired', '§11'],
           ['Content', 'Lượt xem Notices & events, số job trong Collections, mục menu bị ẩn', '§12'],
           ['Jobs và Companies', 'Card Open, no applicants; card khách New / Existing / Churn risk / Unassigned', '§13'],
+          ['Quotations', 'Value của báo giá (một option, trước VAT)', '§14'],
+          ['Dashboard Sales', 'Invoice value, Quotation value, Sales activities; kỳ trước Month / Quarter / H1 / H2 / Year', '§15'],
         ],
       },
 
@@ -282,7 +295,7 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
           [kw('**Day-offs** · **Working days** · **Days worked**', 'ngày nghỉ, ngày công'), 'Ranking (cột Day-offs), KPI targets', 'Working days: ngày làm việc của tháng. Days off: nhập tay, có thể lẻ 0.5. Days worked = Working days − Days off', 'Người có Working days = **N/A** chưa được nhập, nên **không có chỉ tiêu**'],
           [kw('**KPI Rev** · **Rev** · **Rev %**', 'chỉ tiêu doanh thu, doanh thu sales, tỷ lệ đạt'), 'Ranking › Business results', '**KPI Rev**: chỉ tiêu doanh thu cá nhân trong kỳ (*Revenue allocated* ở KPI targets). **Rev**: doanh thu đã xuất hoá đơn, chưa VAT. **Rev %** = Rev ÷ KPI Rev', 'Tổng Rev của mọi team = doanh thu hoá đơn trong kỳ (§3 · Revenue by job category). **Allocated** ở KPI targets = tổng KPI Rev của các thành viên; *Team commitment* là cam kết của cả team'],
           [kw('**Billing revenue › Quantity** · **New customer**', 'số hoá đơn, khách hàng mới'), 'Ranking › Business results', '**Quantity**: số hoá đơn đã xuất trong kỳ. **New customer**: số hoá đơn cho khách mới', '—'],
-          [kw('**Opportunities › Quantity** · **Proposal amount**', 'cơ hội bán hàng, báo giá, giá trị đề xuất'), 'Ranking › Business results', 'Số cơ hội bán hàng (báo giá) trong kỳ và tổng giá trị đề xuất. Ô **TOTAL** để chọn xem theo loại / trạng thái', '—'],
+          [kw('**Opportunities › Quantity** · **Proposal amount**', 'cơ hội bán hàng, báo giá, giá trị đề xuất'), 'Ranking › Business results', 'Số báo giá **tạo trong kỳ** của từng người. **Proposal amount** = tổng **Value** của các báo giá đó (§14): mỗi báo giá lấy một option, trước VAT, sau chiết khấu. Ô **TOTAL** để chọn xem theo loại / trạng thái', 'Sales dashboard › Quotation của cùng team, cùng kỳ'],
           [kw('**Purchase Order › Quantity** · **Amount (excl. VAT)**', 'PO, đơn đặt hàng'), 'Ranking › Purchase Order', 'Số đơn đặt hàng và tổng giá trị chưa VAT trong kỳ', 'Khác Billing revenue: PO là đơn đặt hàng, hoá đơn có thể xuất ở kỳ khác'],
         ],
       },
@@ -334,7 +347,31 @@ export const METRICS_PAGE_DOCS: Record<string, PageDoc> = {
         ],
       },
 
-      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
+      /* ── §14 ────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§14 · Quotations', path: '/crm/quotations' },
+      {
+        kind: 'table',
+        cols: COLS,
+        rows: [
+          [kw('**Value (excl. VAT)** — báo giá', 'giá trị báo giá, quotation value, ngôi sao Consider, option được chọn'), 'CRM › Quotations (cột Value, ô Value trang chi tiết) · thẻ Pipeline · Dashboard Sales › Quotation (§15) · Ranking › Proposal amount', 'Giá trị của **một** option, chọn theo thứ tự: option **Accepted** (đã Issue PO) › option **có sao Consider** › **option đầu tiên**. Các option là phương án thay thế, không cộng dồn. Tính **trước VAT, sau chiết khấu** (dòng *After discount*). Sắp xếp Highest / Lowest value, bộ lọc số tiền và dòng tổng của danh sách dùng cùng số này. Áp dụng từ 29/12/2026; số báo giá cũ đã tính lại', 'Cột Value = ô Value trang chi tiết = thẻ Pipeline của cùng báo giá. **Khác** *Total after VAT* của option (đã cộng VAT 8%)'],
+        ],
+      },
+
+      /* ── §15 ────────────────────────────────────────────────────────────── */
+      { kind: 'h', text: '§15 · Dashboard Sales', path: '/dashboards/sales' },
+      {
+        kind: 'table',
+        note: 'Người đã nghỉ tính vào **team cũ** của họ, ở cả ba phần và file Export Excel — nên card trái và tổng card phải của cùng team luôn bằng nhau.',
+        cols: COLS,
+        rows: [
+          [kw('**Invoice value** · **Invoices by day**', 'doanh thu hoá đơn, hoá đơn theo ngày, invoice'), 'Sales › Invoice', 'Tổng hoá đơn **đã xuất** trong kỳ, **trước VAT, sau chiết khấu**, theo **ngày xuất** (giờ Việt Nam). Không tính hoá đơn đã huỷ và hoá đơn 0 ₫', 'Invoice value (*This period*) = Total của Invoices by day, cùng team, cùng kỳ'],
+          [kw('**Quotation value** · **Quotations by day**', 'giá trị báo giá, báo giá theo ngày, quotation'), 'Sales › Quotation', 'Tổng **Value** (§14) của báo giá **tạo trong kỳ**, mọi trạng thái (*Draft · Sent · Declined · Accepted · Expired*). Nhiều báo giá cho cùng khách thì **cộng dồn**', 'Quotation value = Total của Quotations by day = tổng các dòng **By status** = **Ranking › Proposal amount** (cùng team, cùng kỳ)'],
+          [kw('**Sales activities** · **Sales activities by day**', 'hoạt động bán hàng, cuộc gọi, chat, gặp khách'), 'Sales › Sales Activities', 'Số hoạt động bán hàng trong kỳ: cuộc gọi, chat mạng xã hội, gặp khách', 'Sales activities (*This period*) = Total của Sales activities by day, cùng team, cùng loại hoạt động, cùng kỳ'],
+          [kw('**Previous period** (*Month · Quarter · H1 · H2 · Year*)', 'kỳ trước, so sánh kỳ'), '3 card bên trái của Sales', '**Month · Quarter · Year**: so với **cùng số ngày** của kỳ liền trước (01/12–29/12 so với 01/11–29/11). **H1** so với H2 năm trước; **H2** so với H1 cùng năm', '—'],
+        ],
+      },
+
+      { kind: 'p', text: 'Cập nhật 29/12/2026.' },
     ],
   },
 }

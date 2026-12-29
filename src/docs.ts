@@ -704,7 +704,7 @@ export const MODULE_DOCS: Record<string, ModuleDoc> = {
         heading: 'Bốn bảng và câu hỏi mỗi bảng trả lời',
         cols: ['Bảng', 'Trả lời câu hỏi', 'Quyền'],
         rows: [
-          ['**Sales**', 'Ai bán được bao nhiêu, đang ở chặng nào', '`dashboard_sales:read`'],
+          ['**Sales**', 'Hoá đơn, báo giá và hoạt động bán hàng của từng team / người, so kỳ trước và theo ngày', '`dashboard_sales:read`'],
           ['**Sales planning**', 'Đơn, CV mới, job đang mở mỗi ngày so kỳ trước; doanh thu theo danh mục ngành nghề', '`dashboard_sales_planning:read`'],
           ['**Service**', 'Tài khoản ứng viên, CV, đơn, job và nguồn truy cập của cả hệ thống (trước đây tên là *Product*)', '`dashboard_product:read`'],
           ['**Ranking**', 'Xếp hạng nhân viên sales theo hoạt động bán hàng; doanh thu, PO và mức đạt chỉ tiêu của từng người', '`telephony_call:read`'],
@@ -1237,9 +1237,4 @@ export const PAGE_DOCS: Record<string, PageDoc> = {
   },
 
   /* ── Dashboards (new group) ──────────────────────────────────────────────── */
-  'dashboard-sales': {
-    logic: ['Phễu bán, cơ cấu hoạt động và các chỉ số chính của đội Sales, cộng doanh thu theo nhóm ngành.'],
-    how: ['Chọn kỳ → đọc phễu để biết cơ hội đang đọng ở chặng nào.', 'Đối chiếu với **Pipeline** nếu một chặng phình bất thường.'],
-    watch: ['Doanh thu ở đây đọc theo **ngày hoá đơn**, không theo ngày PO.'],
-  },
 }

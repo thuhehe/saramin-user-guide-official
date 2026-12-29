@@ -6,7 +6,7 @@
   "path": "/dashboards/sales",
   "perm": "dashboard_sales:read",
   "flag": "",
-  "what": "Bảng theo dõi của đội Sales: ai bán được bao nhiêu, đang ở chặng nào.",
+  "what": "Hoá đơn, báo giá và hoạt động bán hàng (gọi, chat, gặp khách) của các team Sales — so kỳ trước và theo từng ngày, theo team hoặc từng người.",
   "sub": []
  },
  {

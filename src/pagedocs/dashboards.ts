@@ -21,11 +21,21 @@ import type { PageDoc } from '../docs'
    lưu ý tháng 12/2026 ở §7. Ranking › New customer chưa xác nhận quy tắc 12 tháng cho Ranking
    (chỉ xác nhận cho card Companies) — bỏ quy tắc khỏi §3 của Ranking cho tới khi dev xác nhận.
 
+   29/12/2026 (user-guide-admin (3).zip): Ranking › Proposal amount dùng quy tắc Value của báo giá
+   (SRM-2332). Không đưa lên: SRM-2326 (Applications per paid posting sắp chỉ đếm đơn vào job trả
+   phí) — [Đang xác minh], chưa deploy.
+
    Ranking (call-ranking) viết 25/12/2026 từ user-guide-admin (1).zip, file 09, ảnh
    public/shots/ranking/. Cố ý KHÔNG đưa lên trang: công thức Total sales activity
    (theo số trên màn hình = Call + Social chat + Meeting × 10, chỉ tiêu = chỉ tiêu Call +
    chỉ tiêu Social chat, không cộng Meeting, không có Talk) — đang chờ dev xác nhận. Khi
-   chốt thì thêm vào §4 và vào Từ điển chỉ số. */
+   chốt thì thêm vào §4 và vào Từ điển chỉ số.
+
+   Sales (dashboard-sales) viết 29/12/2026 từ user-guide-admin (4).zip, file 14 (ảnh production
+   29/12/2026, tên đã làm mờ sẵn: public/shots/dashboards/sd-*). Thay trang tóm tắt cũ trong
+   docs.ts (phễu bán, cơ cấu hoạt động — không còn trên dashboard mới). Người đã nghỉ tính vào
+   team cũ: SRM-2329, từ 29/12/2026. By status: nhãn Declined chưa rõ ứng với trạng thái nào của
+   báo giá (trang Quotations không có Declined) — không giải thích. */
 
 const shotIn = (dir: string) => (file: string, caption: string, note?: string) => ({
   kind: 'shot' as const,
@@ -38,6 +48,129 @@ const shot = shotIn('dashboards')
 const rshot = shotIn('ranking')
 
 export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
+  /* ══ Sales ═════════════════════════════════════════════════════════════════ */
+  'dashboard-sales': {
+    story:
+      'Là người đọc tài liệu này, tôi muốn biết **Sales dashboard đếm hoá đơn, báo giá và hoạt động bán hàng thế nào**, so kỳ trước ra sao, để đọc đúng số của từng team và từng người.',
+    logic: [
+      'Ba phần — **Invoice**, **Quotation**, **Sales Activities** — mỗi phần hai card: bên trái **so với kỳ trước**, bên phải **theo từng ngày**, chồng cột theo team hoặc theo người.',
+      'Tiền luôn là **trước VAT, sau chiết khấu**. Hoá đơn tính theo **ngày xuất**; báo giá theo **ngày tạo**, mỗi báo giá lấy **một** option (§6).',
+      '**Người đã nghỉ vẫn tính vào team cũ**, nên card bên trái và tổng card bên phải của cùng team luôn bằng nhau (§4).',
+    ],
+    how: [
+      'Chọn **Period** và team ở thanh trên cùng — mọi card đổi theo.',
+      'Muốn so với kỳ trước theo quý / nửa năm / năm: đổi ô **Month** trên card bên trái (§2).',
+      'Muốn xem từng người: chọn một team ở thanh trên cùng, hoặc ở ô team của từng card (§3, §4).',
+      'Cần số để gửi đi: **Export Excel** trên card đó (§8).',
+    ],
+    blocks: [
+      { kind: 'h', text: '§1 · Tóm lại' },
+      {
+        kind: 'table',
+        note: 'Định nghĩa và cách đối chiếu từng số: **Metrics dictionary** §15.',
+        cols: ['Phần', 'Card bên trái (so kỳ trước)', 'Card bên phải (theo ngày)', 'Đếm cái gì', 'Đọc chi tiết ở'],
+        rows: [
+          ['Invoice', 'Invoice value', 'Invoices by day', 'Hoá đơn đã xuất, theo ngày xuất', '§5'],
+          ['Quotation', 'Quotation value', 'Quotations by day', 'Báo giá tạo trong kỳ, mỗi báo giá một option', '§6'],
+          ['Sales Activities', 'Sales activities', 'Sales activities by day', 'Cuộc gọi, chat mạng xã hội, gặp khách', '§7'],
+        ],
+      },
+
+      { kind: 'h', text: '§2 · Bộ lọc chung và so kỳ trước', path: '/dashboards/sales' },
+      shot('sd-1-invoice.jpg', 'Đầu trang Sales: **Period** và **All teams**, nút **Print** góc phải. Phần **Invoice**: *Invoice value* (trái, kỳ này đỏ, kỳ trước xanh) và *Invoices by day* (phải, chồng cột theo team).', 'Ảnh production 29/12/2026, kỳ This month. Tên tài khoản đã làm mờ.'),
+      {
+        kind: 'list',
+        heading: 'Thanh trên cùng',
+        items: [
+          '**Period** — kỳ chung của cả trang, mặc định **This month**. Chọn *Today · This month · This quarter · Year to date*, hoặc **Time range** (từ ngày → đến ngày, bấm *Apply*).',
+          '**All teams** — xem tất cả, hoặc một team (*HCM Sales Team 1 · HCM Sales Team 2 · KR Sales Team*).',
+          'Đổi Period hoặc team ở đây thì **mọi card đổi theo**. Mỗi card vẫn có bộ lọc riêng để xem khác đi mà không ảnh hưởng card khác.',
+          'Ngày tính theo **giờ Việt Nam**; một tuần tính **từ thứ Năm đến thứ Tư**. Dòng **As of …** dưới tên card là thời điểm số được đọc.',
+        ],
+      },
+      { ...shot('sd-4-period.jpg', 'Ô **Period**: các kỳ có sẵn và **Time range**.'), size: 'sm' as const },
+      {
+        kind: 'table',
+        heading: 'Card bên trái: ô chọn kiểu so sánh',
+        note: 'Trên card: **This period · Previous period · Change** (tăng xanh, giảm đỏ). Hai đường vẽ chồng theo cùng vị trí ngày. **Month** vẽ theo ngày, **Quarter** theo tuần, **H1 · H2 · Year** theo tháng.',
+        cols: ['Lựa chọn', 'Kỳ này', 'Kỳ trước'],
+        rows: [
+          ['**Month**', 'Tháng này đến hôm nay', 'Cùng số ngày của tháng trước (01/12–29/12 so với 01/11–29/11)'],
+          ['**Quarter**', 'Quý này đến hôm nay', 'Cùng số ngày của quý trước'],
+          ['**H1**', '01/01–30/06 năm nay', 'Nửa năm liền trước: 01/07–31/12 năm trước'],
+          ['**H2**', '01/07–31/12 năm nay', 'Nửa năm liền trước: 01/01–30/06 cùng năm'],
+          ['**Year**', 'Năm nay đến hôm nay', 'Cùng số ngày của năm trước'],
+        ],
+      },
+      { ...shot('sd-5-so-sanh-ky.jpg', 'Ô chọn kiểu so sánh trên card bên trái.'), size: 'sm' as const },
+
+      { kind: 'h', text: '§3 · Card theo ngày (bên phải)' },
+      {
+        kind: 'list',
+        items: [
+          'Cột chồng theo **team** khi xem All teams, theo **người** khi chọn một team.',
+          '**Total · Teams** (hoặc **People**) **· Highest**: tổng kỳ, số team / người, team / người cao nhất. Dưới chart, **Total for the period** là thanh tổng của từng team / người.',
+          'Bấm tên trong chú thích để ẩn / hiện team hoặc người đó.',
+          'Màu: các sắc xanh dương; **No team** màu xám — người không thuộc team nào, ví dụ tài khoản Admin.',
+          'Ô team của card: Invoice và Quotation chọn **theo team**; Sales Activities chọn được **team hoặc từng người** trong team.',
+        ],
+      },
+      { ...shot('sd-6-chon-team-nguoi.jpg', '**Sales activities by day**: ô team mở ra, chọn được cả team lẫn từng người trong team.', 'Tên nhân viên đã làm mờ.'), size: 'md' as const },
+
+      { kind: 'h', text: '§4 · Xem một team' },
+      shot('sd-7-loc-team.jpg', 'Chọn **HCM Sales Team 1** ở thanh trên cùng: card bên phải chia theo **6 người** của team. *Invoice value* = *Invoices by day* = **32.5 M ₫**.', 'Tên nhân viên đã làm mờ.'),
+      {
+        kind: 'list',
+        items: [
+          'Người xếp theo tên (A → Z). Thành viên **không có số trong kỳ vẫn hiện**, với 0 ₫.',
+          '**Người đã nghỉ** (tài khoản ngưng hoạt động) vẫn tính vào **team cũ**: có số trong kỳ thì hiện một dòng theo tên, chung danh sách với các thành viên; không có số thì không hiện. Áp dụng cho cả ba phần và file Export Excel.',
+          'Nhờ vậy, với cùng team và cùng kỳ, **card bên trái luôn bằng tổng card bên phải**. Lệch nhau mới là lỗi.',
+        ],
+      },
+
+      { kind: 'h', text: '§5 · Invoice' },
+      {
+        kind: 'list',
+        items: [
+          '**Invoice value**: tổng hoá đơn **đã xuất** trong kỳ, **trước VAT, sau chiết khấu**, theo **ngày xuất hoá đơn**.',
+          'Không tính hoá đơn **đã huỷ** và hoá đơn **0 ₫**.',
+        ],
+      },
+
+      { kind: 'h', text: '§6 · Quotation' },
+      shot('sd-2-quotation.jpg', 'Phần **Quotation**: *Quotation value* (trái) và *Quotations by day* (phải), có thêm bảng **By status** (*Draft · Sent · Declined · Accepted · Expired*) — tổng các dòng bằng Total.'),
+      {
+        kind: 'list',
+        items: [
+          '**Quotation value**: tổng giá trị báo giá **tạo trong kỳ**, mọi trạng thái, **trước VAT, sau chiết khấu**.',
+          'Mỗi báo giá lấy **một** option: *Accepted* (đã Issue PO) › option **có sao Consider** › **option đầu tiên** — xem **Quotations §3**. Các option không bao giờ cộng lại.',
+          'Nhiều báo giá cho cùng một khách thì **cộng dồn** — báo giá v1 và v2 cho cùng deal đều được tính.',
+          'Cùng team, cùng kỳ: Quotation value = **Ranking › Proposal amount**.',
+        ],
+      },
+
+      { kind: 'h', text: '§7 · Sales Activities' },
+      shot('sd-3-sales-activities.jpg', 'Phần **Sales Activities**: *Sales activities* (trái) và *Sales activities by day* (phải), ô **All activities** để xem từng loại.'),
+      {
+        kind: 'list',
+        items: [
+          'Đếm số hoạt động bán hàng: **cuộc gọi, chat mạng xã hội, gặp khách**. Ô **All activities** để xem tất cả hoặc từng loại.',
+          'Card bên phải chồng cột được theo team, theo người hoặc theo loại hoạt động.',
+        ],
+      },
+
+      { kind: 'h', text: '§8 · Export Excel và in' },
+      {
+        kind: 'list',
+        items: [
+          '**Export Excel** trên mỗi card: tải dữ liệu của card theo bộ lọc đang chọn, cùng quy tắc người đã nghỉ ở §4.',
+          'Nút in trên mỗi card in riêng card đó; **Print** góc trên in cả trang.',
+        ],
+      },
+      { kind: 'p', text: 'Cập nhật 29/12/2026.' },
+    ],
+  },
+
   /* ══ Sales planning ══════════════════════════════════════════════════════ */
   'dashboard-sales-planning': {
     story:
@@ -378,7 +511,7 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
           ['**Day-offs**', 'Số ngày nghỉ trong kỳ, nhập ở KPI targets, có thể lẻ 0.5.'],
           ['**KPI Rev**', 'Chỉ tiêu doanh thu của người đó trong kỳ — chính là **Revenue allocated** nhập ở KPI targets.'],
           ['**Opportunities › Quantity**', 'Số cơ hội bán hàng (báo giá) trong kỳ. Ô **TOTAL** để chọn xem theo từng loại / trạng thái cơ hội.'],
-          ['**Opportunities › Proposal amount**', 'Tổng giá trị đề xuất của các cơ hội đó.'],
+          ['**Opportunities › Proposal amount**', 'Tổng **Value** của các báo giá đó — mỗi báo giá lấy **một** option: Accepted › có sao Consider › option đầu tiên, trước VAT, sau chiết khấu (xem **Quotations §3**). Khớp với số báo giá trên Sales dashboard của cùng team, cùng kỳ.'],
           ['**Billing revenue › Quantity**', 'Số hoá đơn đã xuất trong kỳ.'],
           ['**Billing revenue › New customer**', 'Số hoá đơn cho **khách mới**.'],
           ['**Billing revenue › Rev**', 'Doanh thu đã xuất hoá đơn, **chưa VAT**.'],
@@ -447,7 +580,7 @@ export const DASHBOARDS_PAGE_DOCS: Record<string, PageDoc> = {
         kind: 'warn',
         text: 'Bấm **Save** để lưu. Người có Working days = **N/A** là chưa được nhập cho tháng đó và **không có chỉ tiêu** — các cột % của họ không có nghĩa cho tới khi nhập.',
       },
-      { kind: 'p', text: 'Cập nhật 25/12/2026.' },
+      { kind: 'p', text: 'Cập nhật 29/12/2026.' },
     ],
   },
 }
